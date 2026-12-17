@@ -94,6 +94,13 @@ input,select{background:var(--bg2);border:1px solid var(--line);border-radius:3p
 .mark::before{content:"";position:absolute;top:0;left:-7px;border:8px solid transparent;border-top-color:var(--acc)}
 .strip{position:absolute;left:0;top:10px;display:flex;gap:8px;will-change:transform}
 .strip .tile{width:160px;flex:none;height:176px;justify-content:flex-end}
+.strip .tile.rt{width:150px;height:184px;padding:0;gap:0;justify-content:flex-start;border-radius:30px;overflow:hidden;background:radial-gradient(circle 92px at 50% 40%,color-mix(in srgb,var(--gc) 45%,transparent),transparent 100%),linear-gradient(180deg,#1f2530,#0d1015);box-shadow:inset 0 -6px 0 var(--gc),inset 0 0 0 1px rgba(255,255,255,.06)}
+.strip .tile.rt .art{width:86%;height:auto;margin:14px auto 0;display:block}
+.strip .tile.rt .tn{text-align:center;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:0 6px;margin-top:auto}
+.strip .tile.rt .ts{text-align:center;font-size:13px;font-weight:700;padding:0 6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark::before,.mark::after{content:"";position:absolute;left:-7px;border:7px solid transparent}
+.mark::before{top:-2px;border-top:9px solid var(--acc);border-bottom:0}
+.mark::after{bottom:-2px;border-bottom:9px solid var(--acc);border-top:0}
 .openrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .cnt{display:flex;gap:6px;align-items:center}
 .cnt .btn.on{background:var(--acc);color:#000}
@@ -103,6 +110,23 @@ input,select{background:var(--bg2);border:1px solid var(--line);border-radius:3p
 .cell.on{border-style:solid;animation:cellIn .35s ease-out}
 @keyframes cellIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
 .opt{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:14px}
+.casehero{display:grid;place-items:center;padding:6px 0 2px}
+.clid{transform-box:view-box;transform-origin:60px 36px;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.cglow{opacity:0;transition:opacity .6s .2s}
+.casehero.open .clid{transform:translateY(-26px) scaleY(.35)}
+.casehero.open .cglow{opacity:.9}
+@media(prefers-reduced-motion:reduce){.clid,.cglow{transition:none}}
+.casehero .cart{width:min(230px,62vw);height:auto;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+.dropcard h3{margin-bottom:8px}
+.dfilt{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.dfilt::-webkit-scrollbar{display:none}
+.dfilt button{flex:none;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer}
+.dfilt button.on{border-color:var(--gc,var(--acc));box-shadow:inset 0 0 0 1px var(--gc,var(--acc))}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.dt{background:var(--panel2);border:0;border-radius:8px;padding:3px;box-shadow:inset 0 -3px 0 var(--gc),inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;min-width:0;cursor:pointer}
+.dt.on{box-shadow:inset 0 -3px 0 var(--gc),inset 0 0 0 2px var(--fg)}
+.dt .art{width:100%;height:auto;display:block}
+.dsel{min-height:22px;margin-top:10px;font-size:13px;text-align:center}
 .cgroup{margin-top:18px}
 .cgroup h3{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .cgroup h3 i{width:12px;height:12px;display:inline-block;background:var(--gc)}
@@ -139,6 +163,22 @@ input,select{background:var(--bg2);border:1px solid var(--line);border-radius:3p
 .bub.me{background:linear-gradient(135deg,#b8741f,#e4ae39);color:#1a1206;border-radius:16px 16px 4px 16px;box-shadow:0 2px 10px rgba(228,174,57,.25)}
 .bub.me small{color:#3a2a0c}
 @keyframes bubIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.ochat{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:linear-gradient(180deg,var(--panel2),var(--panel));border:0;padding:12px 14px;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:10px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);cursor:pointer;transition:box-shadow .15s}
+.ochat:hover{box-shadow:inset 0 0 0 1px var(--acc)}
+.ochat.new{animation:offerIn .5s cubic-bezier(.2,.8,.2,1)}
+.ochat .ava{flex:none}
+.dlg{padding:14px}
+.dlg-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.dlg-item{display:flex;gap:12px;align-items:center;background:var(--bg2);padding:8px 10px;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.dlg-item .art{width:96px;height:auto;flex:none}
+.thread{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto;padding:4px 2px 10px}
+.thread .bub{max-width:82%;align-self:flex-start}
+.thread .bub.me{align-self:flex-end}
+.bub.typing{display:flex;gap:4px;padding:12px 14px;align-self:flex-start}
+.bub.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:tdot 1s infinite ease-in-out}
+.bub.typing i:nth-child(2){animation-delay:.15s}.bub.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.qr{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .roul.spin{box-shadow:inset 0 0 46px rgba(242,163,58,.28);animation:rspin 1.1s ease-in-out infinite alternate}
 @keyframes rspin{from{box-shadow:inset 0 0 26px rgba(242,163,58,.12)}to{box-shadow:inset 0 0 60px rgba(242,163,58,.34)}}
 .roul.shake{animation:rshake .5s ease-in-out}
@@ -204,6 +244,8 @@ p{margin:.4em 0}
 .clkwrap{position:relative;display:grid;place-items:center;padding:20px 0 14px}
 .clkbtn{width:210px;height:210px;max-width:70vw;max-height:70vw;border-radius:50%;border:4px solid var(--acc);background:radial-gradient(circle at 35% 30%,var(--panel2),var(--bg2));color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 0 6px rgba(242,163,58,.12),0 10px 30px rgba(0,0,0,.5);transition:transform .06s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .clkbtn:active{transform:scale(.94)}
+.clkbtn:disabled{opacity:.4;filter:grayscale(.7);cursor:not-allowed;transform:none}
+.clkst{text-align:center;display:grid;gap:4px;justify-items:center;margin:0 0 10px}
 .clkbtn .cart{width:100px;height:76px}
 .clkbtn span{font-family:var(--mono);font-weight:600;color:var(--good)}
 .clkfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
@@ -318,6 +360,16 @@ body.ny::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;o
 .ctile span{min-width:0}
 .ctile:not(.own){opacity:.45}
 .ctile.own{background:var(--panel2)}
+/* зимние кнопки "Кейсы / Капсулы": компактнее, со снежной шапкой и падающим снегом */
+#secs{grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 8px}
+#secs .sec{margin-top:0;min-height:0;padding:16px 12px 10px;gap:1px;border-radius:12px;overflow:visible;background:linear-gradient(170deg,#24344f,#121a2a);border:1px solid #2f4262;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.35)}
+#secs .sec.on{border-color:var(--acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px var(--acc),0 6px 16px rgba(242,163,58,.18)}
+#secs .sec::before{content:"";position:absolute;left:-2px;right:-2px;top:-12px;height:24px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2030%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2022%20C2%2012%208%208%2014%2013%20C20%203%2034%200%2042%2010%20C48%202%2062%201%2068%2011%20C76%204%2090%202%2096%2012%20C104%203%20118%200%20126%2010%20C132%202%20146%201%20152%2011%20C160%204%20174%203%20180%2012%20C186%206%20194%209%20200%2016%20L200%2030%20L0%2030Z%27%20fill%3D%27white%27%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+#secs .sec::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.9;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,#dbe8ff 0.9px,transparent 1.4px);background-size:23px 27px,17px 27px;background-position:0 0,7px 9px;animation:snowfall 5s linear infinite;opacity:.6}
+@keyframes snowfall{to{background-position:0 27px,7px 36px}}
+#secs .sect{font-size:17px;line-height:1.1;letter-spacing:.03em}
+#secs .secd{font-size:11.5px;line-height:1.25;color:#b9c9e6}
+@media(prefers-reduced-motion:reduce){#secs .sec::after{animation:none}}
 </style>
 
 <div class="wrap">
@@ -355,11 +407,11 @@ let uid=0;
 
 /* ============ data ============ */
 const GRADES=[
- {k:'mil',n:'Обычное',p:.78,c:'g0'},
- {k:'res',n:'Необычное',p:.1598,c:'g1'},
- {k:'cls',n:'Редкое',p:.045,c:'g2'},
- {k:'cov',n:'Эпическое',p:.011,c:'g3'},
- {k:'gold',n:'Легендарный предмет',p:.0042,c:'g4'}];
+ {k:'mil',n:'Обычное',p:.74,c:'g0'},
+ {k:'res',n:'Необычное',p:.17,c:'g1'},
+ {k:'cls',n:'Редкое',p:.064,c:'g2'},
+ {k:'cov',n:'Эпическое',p:.018,c:'g3'},
+ {k:'gold',n:'Легендарный предмет',p:.008,c:'g4'}];
 const WEARS=[['A1','Идеальное'],['A2','Почти идеальное'],['A3','Лёгкий износ'],['A4','Заметный износ'],['A5','Сильный износ']];
 const WCAT={'AK-47':'rifle','M4A4':'rifle','M4A1-S':'rifle','Galil AR':'rifle','FAMAS':'rifle','SG 553':'rifle','AUG':'rifle','AWP':'sniper','SSG 08':'sniper','SCAR-20':'sniper','G3SG1':'sniper','Glock-18':'pistol','USP-S':'pistol','P2000':'pistol','P250':'pistol','Desert Eagle':'pistol','Five-SeveN':'pistol','Tec-9':'pistol','CZ75-Auto':'pistol','R8 Revolver':'pistol','Dual Berettas':'pistol','MAC-10':'smg','MP9':'smg','MP7':'smg','MP5-SD':'smg','UMP-45':'smg','PP-Bizon':'smg','P90':'smg','Nova':'shotgun','XM1014':'shotgun','Sawed-Off':'shotgun','MAG-7':'shotgun','M249':'mg','Negev':'mg'};
 const CATM={rifle:1.3,sniper:1.5,pistol:1,smg:.85,shotgun:.7,mg:.7};
@@ -454,12 +506,12 @@ const HIGHS=[[8000,'AWP','Обсидиановый Гребень','sniper'],[95
 const highTable=()=>HIGHT||(HIGHT=HIGHS.map(([pr,w,sn,cat])=>{const key=w+'/'+sn; P[key]=pr; const sid=addSkin({w,s:sn,g:4,cat}); BYG[4]=BYG[4].filter(x=>x!==sid); return {pr,sid}}));
 let HIGHT=null;
 const PREM={
-  pr1:{bands:[[45,75],[75,160],[160,330],[330,720]], p:[.6,.3,.08,.02,0]},
-  pr2:{bands:[[40,110],[110,220],[220,480],[480,950]], p:[.5,.32,.14,.04,0]},
-  pr3:{bands:[[55,140],[140,280],[280,560],[560,1100]], p:[.45,.33,.16,.06,0]},
-  lux1:{bands:[[70,150],[150,300],[300,600],[600,1200]], p:[.33,.35,.21,.11,0]},
-  lux2:{bands:[[150,250],[250,450],[450,900],[900,1800]], p:[.28,.35,.25,.12,0]},
-  lux3:{bands:[[340,400],[400,800],[800,1500],[1500,3000]], p:[.25,.35,.27,.125,.005]}
+  pr1:{bands:[[45,75],[75,160],[160,330],[330,720]], p:[.56,.3,.1,.027,.013]},
+  pr2:{bands:[[40,110],[110,220],[220,480],[480,950]], p:[.46,.32,.16,.045,.015]},
+  pr3:{bands:[[55,140],[140,280],[280,560],[560,1100]], p:[.41,.33,.18,.06,.02]},
+  lux1:{bands:[[70,150],[150,300],[300,600],[600,1200]], p:[.3,.34,.22,.11,.03]},
+  lux2:{bands:[[150,250],[250,450],[450,900],[900,1800]], p:[.24,.34,.26,.12,.04]},
+  lux3:{bands:[[340,400],[400,800],[800,1500],[1500,3000]], p:[.22,.33,.27,.14,.04]}
 };
 const CASENAME={pr1:'Кейс «Стальной рассвет»',pr2:'Кейс «Ночной патруль»',pr3:'Кейс «Северное сияние»',lux1:'Люкс «Золотой дракон»',lux2:'Люкс «Королевская коллекция»',lux3:'Люкс «Чёрный рынок»',ny1:'Кейс «Ёлочная гирлянда»',ny2:'Кейс «Снежный шар»',ny3:'Кейс «Подарочная коробка»',ny4:'Кейс «Морозная звезда»',cobble:'Кейс «Речная галька»',bravo:'Кейс «Ледяной рубеж»',phoenix:'Кейс «Пепельный сокол»',breakout:'Кейс «Тёмный прорыв»',vanguard:'Кейс «Утренний дозор»',huntsman:'Кейс «Лесной следопыт»',wildfire:'Кейс «Степной ветер»',hydra:'Кейс «Болотный змей»',chroma:'Кейс «Лунный свет»',chroma2:'Кейс «Лунный свет II»',chroma3:'Кейс «Лунный свет III»',gamma:'Кейс «Северный фронт»',gamma2:'Кейс «Северный фронт II»',glove:'Кейс «Ремесленные перчатки»',spectrum:'Кейс «Радуга полудня»',spectrum2:'Кейс «Радуга полудня II»',clutch:'Кейс «Последний рывок»',horizon:'Кейс «Край неба»',danger:'Кейс «Запретная полоса»',prisma:'Кейс «Кристалл»',prisma2:'Кейс «Кристалл II»',cs20:'Кейс «Двадцатка ветра»',shatter:'Кейс «Осколки бури»',fracture:'Кейс «Расколотое небо»',bfang:'Кейс «Клык дракона»',snake:'Кейс «Ядовитая лоза»',dream:'Кейс «Сон и тень»',recoil:'Кейс «Отголосок»',revolution:'Кейс «Новый рассвет»',kilowatt:'Кейс «Громовая сила»'};
 const CSEC={};
@@ -476,7 +528,7 @@ function DWN(w){ if(w.startsWith('★ ')){const f=w.slice(2); return '★ '+(KN[
 const FADJ=['Ночной','Пепельный','Лунный','Ржавый','Стальной','Янтарный','Морской','Ледяной','Багровый','Изумрудный','Золотой','Кобальтовый','Пустынный','Грозовой','Туманный'];
 const FNOUN=['Гребень','Клинок','Шторм','Вихрь','Осколок','Ястреб','Миф','Сигнал','Призрак','Гром','Отблеск','Пламень','Компас','Маяк','Сокол'];
 const FM=new Map();
-function DFN(s){ if(s==='Vanilla') return 'Классика'; if(!FM.has(s)){const i=FM.size; FM.set(s,FADJ[i%15]+' '+FNOUN[Math.floor(i/15)%15])} return FM.get(s)}
+function DFN(s){ if(s==='Vanilla') return 'Классика'; if(NEWNAMES.has(s)) return s; if(!FM.has(s)){const i=FM.size; FM.set(s,FADJ[i%15]+' '+FNOUN[Math.floor(i/15)%15])} return FM.get(s)}
 const TEAMA=['Вольные','Ледяные','Горные','Северные','Лесные','Огненные','Речные','Стальные','Дикие','Тихие'];
 const TEAMN=['Волки','Соколы','Драконы','Медведи','Ястребы','Рыси','Кречеты','Барсы','Совы','Гончие'];
 const TM=new Map();
@@ -501,6 +553,12 @@ function addSkin(o){
   const sk={id:SKINS.length,key,ow:o.w,os:o.s,w:DWN(o.w),s:DFN(o.s),n,g:o.g,cat:o.cat,base,min,max,pat,ws,fa,contra:key==='M4A4/Howl'};
   SKINS.push(sk); SK[key]=sk.id; BYG[o.g].push(sk.id); return sk.id;
 }
+const NEWSK=[['P250','Туманная Дюна',0],['MP9','Песчаный Прилив',0],['Glock-18','Ржавый Закат',0],['MAC-10','Стальная Пыль',0],['Tec-9','Зелёный Шторм',0],['Nova','Пепельный Компас',0],['UMP-45','Серый Гранит',0],['PP-Bizon','Осенний Лист',0],
+['AK-47','Лунный Прилив',1],['M4A4','Ледяной Туман',1],['Galil AR','Угольная Жила',1],['FAMAS','Бирюзовый Дым',1],['MP7','Медный Вихрь',1],['USP-S','Пурпурный Шёлк',1],['SG 553','Оливковая Сеть',1],['Desert Eagle','Алмазная Пыль',1],['CZ75-Auto','Кобальтовый Луч',1],['AUG','Песчаный Гром',1],
+['M4A1-S','Багровый Туман',2],['AWP','Призрачный Шёлк',2],['P90','Изумрудная Волна',2],['SSG 08','Неоновый Разлом',2],['AK-47','Золотая Игла',2],['Five-SeveN','Закатный Гром',2],['XM1014','Звёздная Пыль',2],['Dual Berettas','Фиолетовый Шторм',2],['R8 Revolver','Тигриный Глиф',2],['M249','Северное Сияние',2],
+['AWP','Королевский Коготь',3],['Desert Eagle','Вулканический Глиф',3],['AK-47','Небесный Осколок',3],['M4A4','Хромовый Лотос',3],['USP-S','Тёмный Агат',3],['P90','Кварцевый Шторм',3],['SCAR-20','Кораллы Ночи',3],['MAC-10','Янтарный Дым',3],
+['AWP','Солнечный Гром',4],['AK-47','Кибер Рассвет',4],['M4A1-S','Ночной Маяк',4],['Desert Eagle','Сапфировый Вихрь',4],['Glock-18','Громовая Ртуть',4]];
+const NEWNAMES=new Set(NEWSK.map(x=>x[1]));
 const CASES=CASEDEF.map(d=>{
   const [id,name,price,a,b,c,e,gs]=d, cs={id,name:CASENAME[id]||name,price,pools:[[],[],[],[],[]]};
   [a,b,c,e].forEach((str,g)=>str.split(',').map(s=>s.trim()).filter(Boolean).forEach(k=>{
@@ -513,7 +571,7 @@ const CASES=CASEDEF.map(d=>{
   if(PREM[id]){
     // premium cases draw from their own price bands of the premium skin table, with their own grade odds
     const bandOf=(lo,hi)=>premTable().filter(x=>x.pr>=lo&&x.pr<hi).map(x=>x.sid);
-    cs.pools=PREM[id].bands.map(([lo,hi])=>bandOf(lo,hi)).concat([id==='lux3'?[highTable()[0].sid]:[]]);
+    cs.pools=PREM[id].bands.map(([lo,hi])=>bandOf(lo,hi)).concat([highTable().map(x=>x.sid)]);
     cs.p=PREM[id].p;
     return cs;
   }
@@ -522,6 +580,9 @@ const CASES=CASEDEF.map(d=>{
   if(!cs.pools.some(p=>p.length)) cs.pools=before;
   return cs;
 });
+const NEWIDS=NEWSK.map(([w,s,g])=>addSkin({w,s,g,cat:WCAT[w]||'pistol'}));
+CASES.forEach(c=>{ if(PREM[c.id]) return; const FLs=[.12,.12,.2,.3]; NEWIDS.forEach(id=>{const sk=SKINS[id]; if(sk.g>3) return; if(sk.base>=FLs[sk.g]*c.price && h32(c.id+id)%3!==0) c.pools[sk.g].push(id)}) });
+CASES.forEach(c=>{if(PREM[c.id]) c.pools[4]=c.pools[4].concat(BYG[4].filter(sid=>SKINS[sid].w.startsWith('★')))});
 const CASEBY={}; CASES.forEach(c=>CASEBY[c.id]=c);
 const KEY=2.49;
 
@@ -659,6 +720,19 @@ function beep(fr,d=.05,v=.035,type='square'){
     g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d);}catch(e){}
 }
 const tick=()=>beep(520+Math.random()*60,.03,.025);
+// металлический щелчок при проходе карточки, как в рулетке CS:GO
+function tickCS(){
+  if(!S||!S.sound) return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t0=AC.currentTime;
+    const len=Math.floor(AC.sampleRate*.03), buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,7);
+    const src=AC.createBufferSource(); src.buffer=buf;
+    const bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2400+Math.random()*900; bp.Q.value=1.6;
+    const g=AC.createGain(); g.gain.value=.55; src.connect(bp); bp.connect(g); g.connect(AC.destination); src.start(t0);
+    const o=AC.createOscillator(), og=AC.createGain(); o.type='triangle'; o.frequency.value=1700+Math.random()*200;
+    og.gain.setValueAtTime(.09,t0); og.gain.exponentialRampToValueAtTime(.0001,t0+.022); o.connect(og); og.connect(AC.destination); o.start(t0); o.stop(t0+.025);
+  }catch(e){}
+}
 /* звук нового сообщения: три коротких тона, как у системного SMS */
 function smsSound(){
   if(!S||!S.sound) return;
@@ -721,29 +795,54 @@ function art(sk,it){
   return `<svg viewBox="0 0 220 100" class="art" role="img" aria-label="${esc(sk.n)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset=".45" stop-color="${pal[1]}"/><stop offset=".62" stop-color="${pal[2]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient><linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>${pats[pt]}${sheen}</defs><g stroke="rgba(0,0,0,.7)" stroke-width="1.4" stroke-linejoin="round" transform="translate(0,3)" filter="url(#${id}f)">${draw(`url(#${id})`)}${pt?draw(`url(#${id}p)`):''}</g><g transform="translate(0,3)" stroke="none">${draw(`url(#${id}m)`)}</g><g transform="translate(0,2)" fill="none" stroke="rgba(255,255,255,.4)" stroke-width=".8">${draw('none','none')}</g></svg>`;
 }
 function hsl(h,s,l){return `hsl(${h} ${s}% ${l}%)`}
+const CSTY=['hazard','circuit','camo','gold','frost','ember'];
 function caseArt(c){
-  const id='c'+(++uid), h=h32(c.id)%360, top=hsl(h,58,62), left=hsl(h,55,45), right=hsl(h,58,34);
-  return `<svg viewBox="0 0 120 90" class="cart" aria-hidden="true"><defs><linearGradient id="${id}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${left}"/></linearGradient><linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${left}"/><stop offset="1" stop-color="${hsl(h,52,30)}"/></linearGradient><linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${right}"/><stop offset="1" stop-color="${hsl(h,58,22)}"/></linearGradient><linearGradient id="${id}e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><pattern id="${id}x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="#fff" fill-opacity=".1"/></pattern><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity="0"/></radialGradient><filter id="${id}s" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
-  <ellipse cx="60" cy="48" rx="58" ry="42" fill="url(#${id}g)"/>
-  <ellipse cx="60" cy="86" rx="44" ry="5" fill="#000" opacity=".4" filter="url(#${id}s)"/>
-  <path d="M10 28 L60 48 L60 86 L10 66Z" fill="url(#${id}l)"/>
-  <path d="M60 48 L110 28 L110 66 L60 86Z" fill="url(#${id}r)"/>
-  <path d="M10 28 L60 8 L110 28 L60 48Z" fill="url(#${id}t)"/>
-  <path d="M10 28 L60 8 L110 28 L60 48Z" fill="url(#${id}x)"/>
-  <path d="M10 28 L60 8 L110 28 L60 48Z" fill="url(#${id}e)"/>
-  <path d="M10 28 L60 48 L110 28 M60 48 L60 86" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
-  <path d="M10 28 L60 8 L110 28 L60 48Z M10 28 L10 66 L60 86 L110 66 L110 28" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M10 66 L60 86 L110 66" fill="none" style="stroke:var(--acc)" stroke-width="1.2" opacity=".75"/>
-  <ellipse cx="60" cy="28" rx="13" ry="6.5" fill="none" stroke="#e6d49a" stroke-width="1" opacity=".8"/>
-  <polygon points="60,24.5 61.2,27.2 64,27.4 61.8,29.2 62.6,32 60,30.4 57.4,32 58.2,29.2 56,27.4 58.8,27.2" fill="#e6d49a" opacity=".9"/>
-  <polygon points="62,56 108,43 108,50 62,63" style="fill:var(--acc)" opacity=".9"/>
-  <polygon points="62,63 108,50 108,52 62,65" fill="#000" opacity=".3"/>
-  <rect x="53" y="52" width="14" height="14" rx="2.5" fill="#e6d49a" stroke="#4d3d16" stroke-width="1"/>
-  <rect x="58" y="56" width="4" height="6" rx="1" fill="#4d3d16"/>
-  <circle cx="13" cy="31" r="1.4" fill="#d8dde6"/><circle cx="107" cy="31" r="1.4" fill="#d8dde6"/><circle cx="60" cy="11" r="1.4" fill="#d8dde6"/>
-  <path d="M100 6 L101 9 L104 10 L101 11 L100 14 L99 11 L96 10 L99 9Z" fill="#fff" opacity=".85"/>
-  <path d="M16 70 L17.2 72.8 L20 74 L17.2 75.2 L16 78 L14.8 75.2 L12 74 L14.8 72.8Z" fill="#fff" opacity=".7"/>
-  <path d="M112 80 L112.8 82.2 L115 83 L112.8 83.8 L112 86 L111.2 83.8 L109 83 L111.2 82.2Z" fill="#fff" opacity=".6"/>
+  const id='c'+(++uid), k=h32(c.id)%6, st=CSTY[k];
+  const P={hazard:[46,88,54],circuit:[196,72,44],camo:[104,34,36],gold:[40,58,46],frost:[206,60,64],ember:[16,84,48]}[st];
+  const [h,sa,l]=P, top=hsl(h,sa-12,l+14), mid=hsl(h,sa,l), dark=hsl(h,sa+5,l-22), deep=hsl(h,sa,l-34);
+  let deco='', emb='';
+  if(st==='hazard'){
+    deco=`<rect x="18" y="36" width="78" height="8" fill="url(#${id}hz)"/><rect x="18" y="74" width="78" height="8" fill="url(#${id}hz)"/>`;
+    emb=`<polygon points="60,49 73,71 47,71" fill="url(#${id}s)" stroke="#0a0c10" stroke-width="1.4" stroke-linejoin="round"/><rect x="58.8" y="55" width="2.4" height="8" fill="#0b0d11"/><rect x="58.8" y="65" width="2.4" height="2.6" fill="#0b0d11"/>`;
+  } else if(st==='circuit'){
+    deco=`<path d="M24 46 H42 V54 H52 M68 66 H84 V58 H94 M24 70 H36 V63 H46" style="stroke:var(--acc)" stroke-width="1.3" fill="none" opacity=".75"/><circle cx="42" cy="54" r="1.6" style="fill:var(--acc)"/><circle cx="84" cy="58" r="1.6" style="fill:var(--acc)"/>`;
+    emb=`<rect x="51" y="50" width="18" height="18" rx="2.5" fill="url(#${id}s)" stroke="#0a0c10" stroke-width="1.3"/><rect x="55" y="54" width="10" height="10" rx="1" fill="${deep}" style="stroke:var(--acc)" stroke-width="1"/><path d="M47 54 H51 M47 60 H51 M47 66 H51 M69 54 H73 M69 60 H73 M69 66 H73" stroke="#cfd6e0" stroke-width="1.4"/>`;
+  } else if(st==='camo'){
+    deco=`<ellipse cx="34" cy="50" rx="11" ry="7" fill="${deep}" opacity=".55"/><ellipse cx="80" cy="46" rx="9" ry="6" fill="${deep}" opacity=".5"/><ellipse cx="60" cy="72" rx="14" ry="5" fill="${dark}" opacity=".6"/><ellipse cx="26" cy="72" rx="7" ry="4" fill="${deep}" opacity=".5"/><ellipse cx="90" cy="68" rx="8" ry="5" fill="${dark}" opacity=".55"/>`;
+    emb=`<circle cx="60" cy="61" r="9" fill="${mid}" stroke="#0a0c10" stroke-width="1.2"/><circle cx="60" cy="61" r="4" fill="none" style="stroke:var(--acc)" stroke-width="1.4"/><path d="M60 47 V52 M60 70 V75 M46 61 H51 M69 61 H74" stroke="#0a0c10" stroke-width="1.6" stroke-linecap="round"/>`;
+  } else if(st==='gold'){
+    deco=`<rect x="23" y="41" width="68" height="36" rx="2" fill="none" stroke="url(#${id}s)" stroke-width="1.4"/>`;
+    emb=`<path d="M60 47 L71 51.5 V62 Q71 70 60 75 Q49 70 49 62 V51.5Z" fill="url(#${id}s)" stroke="#0a0c10" stroke-width="1.3" stroke-linejoin="round"/><path d="M60 53 V69" stroke="#0a0c10" stroke-opacity=".5" stroke-width="1.2"/>`;
+  } else if(st==='frost'){
+    deco=`<path d="M22 40 L42 80 M50 38 L70 80 M80 38 L96 72" stroke="#fff" stroke-opacity=".13" stroke-width="5"/>`;
+    emb=`<path d="M60 47 V73 M47.6 54 L71.4 66 M47.6 66 L71.4 54" stroke="#eaf6ff" stroke-width="2.2" stroke-linecap="round"/><path d="M60 50 L62 53 M60 50 L58 53 M60 70 L62 67 M60 70 L58 67" stroke="#eaf6ff" stroke-width="1.6" stroke-linecap="round"/>`;
+  } else {
+    deco=`<path d="M20 60 Q30 54 40 60 T60 60 T80 60 T96 60" style="stroke:var(--acc)" stroke-width="1.4" fill="none" opacity=".65"/><path d="M20 70 Q30 64 40 70 T60 70 T80 70 T96 70" style="stroke:var(--acc)" stroke-width="1.2" fill="none" opacity=".4"/>`;
+    emb=`<path d="M60 47 C66 55 70 59 68 66 C67 72 53 72 52 66 C50 60 55 57 56 52 C58 55 58 57 60 57 C60 53 59 50 60 47Z" fill="url(#${id}s)" stroke="#0a0c10" stroke-width="1.3" stroke-linejoin="round"/>`;
+  }
+  return `<svg viewBox="0 0 120 90" class="cart" aria-hidden="true"><defs>
+  <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+  <linearGradient id="${id}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${mid}"/></linearGradient>
+  <radialGradient id="${id}g"><stop offset="0" stop-color="${mid}" stop-opacity=".55"/><stop offset="1" stop-color="${mid}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".5" stop-color="#8d96a6"/><stop offset="1" stop-color="#3a414d"/></linearGradient>
+  <linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+  <pattern id="${id}hz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#0b0d11" opacity=".6"/></pattern>
+  <filter id="${id}b" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="2"/></filter></defs>
+  <ellipse cx="60" cy="48" rx="56" ry="40" fill="url(#${id}g)"/>
+  <ellipse cx="60" cy="84" rx="46" ry="4.5" fill="#000" opacity=".45" filter="url(#${id}b)"/>
+  <path d="M96 36 L112 26 L112 74 L98 82Z" fill="${dark}" stroke="#0a0c10" stroke-width="1"/>
+  <rect x="18" y="36" width="78" height="46" rx="4" fill="url(#${id}f)" stroke="#0a0c10" stroke-width="1.2"/>
+  ${deco}
+  <rect x="18" y="36" width="78" height="46" rx="4" fill="url(#${id}p)"/>
+  <ellipse class="cglow" cx="60" cy="36" rx="38" ry="8" fill="#ffe9b0"/>
+  <g class="clid"><path d="M14 36 L24 18 L102 18 L110 30 L104 36Z" fill="url(#${id}t)" stroke="#0a0c10" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="24" y="22" width="76" height="3.5" style="fill:var(--acc)" opacity=".9"/>
+  <path d="M30 30 L96 30" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/></g>
+  <rect x="20" y="38" width="8" height="6" rx="1" fill="url(#${id}s)"/><rect x="88" y="38" width="8" height="6" rx="1" fill="url(#${id}s)"/>
+  <rect x="20" y="72" width="8" height="6" rx="1" fill="url(#${id}s)"/><rect x="88" y="72" width="8" height="6" rx="1" fill="url(#${id}s)"/>
+  ${emb}
+  <path d="M18 82 L96 82" style="stroke:var(--acc)" stroke-width="1.6" opacity=".85"/>
+  <circle cx="23" cy="41" r="1.1" fill="#cfd6e0"/><circle cx="91" cy="41" r="1.1" fill="#cfd6e0"/>
   </svg>`;
 }
 
@@ -835,18 +934,18 @@ function newOffer(){
   else{p0=b.total*(1+rnd()*.08); mx=b.total*(1.12+rnd()*.15)}
   p0=Math.max(.03,+p0.toFixed(2)); mx=Math.max(p0,+mx.toFixed(2));
   const o={id:S.oid++,buyer:pick(NAMES),hue:ri(0,359),type,iid:it.id,cur:p0,max:mx,round:0,state:'open',exp:Date.now()+150000,msgs:[]};
-  const stc=it.sl&&it.sl.length; o.msgs.push({me:false,t:fill((stc&&(type==='collector'||type==='trader')&&rnd()<.6)?pick(STPL):pick(TPL[type]),o,p0)});
+  o.style=(type==='whale'||type==='collector')?'big':pick(Object.keys(OFFASK).filter(k=>k!=='big')); o.stage='ask'; o.msgs.push({me:false,t:pick(OFFASK[o.style]).replace('{item}',SKINS[it.sid].n+(it.st?' (Трекер™)':''))});
   S.offers.push(o); saveSoon();
-  smsSound(); toast(`Новое сообщение от ${esc(o.buyer)}: ${money(p0)} за ${esc(SKINS[it.sid].n)}`);
+  smsSound(); toast(`Новое сообщение от ${esc(o.buyer)} про ${esc(SKINS[it.sid].n)}`);
   updBadge(); if(V.tab==='offers') renderView();
 }
 function closeOffer(o,state,text){o.state=state; if(text) o.msgs.push({me:false,t:text}); o.closedAt=Date.now()}
 function sellTo(o,price){
   const it=getItem(o.iid); if(!it) return;
-  removeItem(it.id); addBal(price); S.stats.earned+=price; S.stats.sold++;
+  o.state='sold'; removeItem(it.id); addBal(price); S.stats.earned+=price; S.stats.sold++;
   o.state='sold'; o.final=price; o.msgs.push({me:false,t:pick(['Договорились, забираю!','Ок, сделка. Спасибо!','Отлично, принимаю.'])});
   toast(`Продано ${esc(SKINS[it.sid].n)} за ${money(price)}`,'good'); beep(700,.12,.05,'triangle'); logEv(`<em>${esc(o.buyer)}</em> купил у тебя ${esc(SKINS[it.sid].n)} за <em>${money(price)}</em>`);
-  if(V.tab==='inv') renderView();
+  if(V.tab==='inv'||V.tab==='offers') renderView();
 }
 function counterOffer(o,ask){
   const it=getItem(o.iid); if(!it||o.state!=='open') return;
@@ -960,7 +1059,7 @@ function renderView(){
   else if(V.tab==='profile') v.innerHTML=profileView()+ideasOwnerHtml();
   else v.innerHTML=guideView();
 }
-function setTab(t){V.tab=t; if(t==='cases'&&!V.busy) V.caseId=null; if(t==='caps'&&!V.busy) V.capId=null; renderTabs(); renderView(); window.scrollTo({top:0})}
+function setTab(t){V.tab=t; if(t!=='offers') V.dlg=null; if(t==='cases'&&!V.busy) V.caseId=null; if(t==='caps'&&!V.busy) V.capId=null; renderTabs(); renderView(); window.scrollTo({top:0})}
 
 /* ---- кейсы ---- */
 function caseCard(c){return `<button class="case" data-case="${c.id}">${caseArt(c)}<div class="cn">${esc(c.name)}</div><div class="price">${money(casePrice(c)+KEY)}</div><div class="mute" style="font-size:12px">кейс ${money(casePrice(c))} + ключ ${money(KEY)}</div></button>`}
@@ -973,26 +1072,29 @@ function casesList(){
     return `<section class="sec"><div class="sech"><h3>${sec}</h3><span class="mute num">${items.length}</span><span class="arrows"><button class="btn sm" data-scroll="${id}" data-dir="-1" aria-label="Влево">‹</button><button class="btn sm" data-scroll="${id}" data-dir="1" aria-label="Вправо">›</button></span></div><div class="shelf" id="sh-${id}">${items.map(caseCard).join('')}</div><div class="plank"></div></section>`}).join('');
   return `<div class="bar"><h2>Кейсы</h2><input type="search" id="cq" placeholder="Поиск кейса" value="${esc(V.cq)}" aria-label="Поиск кейса"></div>
   <div class="chips">${chips}</div>${body||'<div class="empty">Ничего не найдено</div>'}
-  <p class="mute" style="margin-top:18px;font-size:13px">В базе ${CASES.length} кейсов и ${SKINS.length} предметов. Шансы: 79,92 / 15,98 / 3,2 / 0,64 / 0,26%.</p>`;
+  <p class="mute" style="margin-top:18px;font-size:13px">В базе ${CASES.length} кейсов и ${SKINS.length} предметов. Шансы: ${GRADES.map(g=>(g.p*100).toFixed(2).replace(".",",")).join(" / ")}%.</p>`;
 }
 function odds(c,g){const n=c.pools[g].length; return n?(GRADES[g].p*100/n):0}
 function caseScreen(){
   const c=CASEBY[V.caseId], cost=casePrice(c)+KEY;
-  const groups=[4,3,2,1,0].map(g=>{
-    const ids=c.pools[g]; if(!ids.length) return '';
-    const items=g===4?ids.slice().sort((a,b)=>SKINS[a].base-SKINS[b].base):ids;
-    return `<div class="cgroup g${g}"><h3><i></i>${GRADES[g].n} <span class="mute num" style="font-size:13px;font-family:var(--mono);text-transform:none">${ids.length} шт · по ${odds(c,g).toFixed(3)}% каждый</span></h3><div class="grid">${items.map(id=>`<div class="tile g${g}">${art(SKINS[id])}<div class="tn">${esc(SKINS[id].w)}</div><div class="ts">${esc(SKINS[id].s==='Vanilla'?'Классика':SKINS[id].s)}</div></div>`).join('')}</div></div>`;
-  }).join('');
+  if(V.dropCase!==c.id){V.dropCase=c.id; V.dropF='all'; V.dropSel=null; V.rouOn=false}
+  const all=[4,3,2,1,0].flatMap(g=>c.pools[g].map(id=>({id:String(id),g})));
+  const f=String(V.dropF||'all'), list=f==='all'?all:all.filter(x=>String(x.g)===f);
+  const sel=V.dropSel&&all.find(x=>x.id===String(V.dropSel)), selG=sel?sel.g:null;
+  const chips=`<button class="${f==='all'?'on':''}" data-act="dropf" data-g="all">Все ${all.length}</button>`+[4,3,2,1,0].filter(g=>c.pools[g].length).map(g=>`<button class="${f===String(g)?'on':''}" data-act="dropf" data-g="${g}" style="--gc:var(--g${g})">${GRADES[g].n} · ${c.pools[g].length}</button>`).join('');
+  const tiles=list.map(x=>`<button class="dt ${sel&&sel.id===x.id?'on':''}" data-act="dropsel" data-sid="${x.id}" style="--gc:var(--g${x.g})" title="${esc(SKINS[x.id].w+' | '+SKINS[x.id].s)}">${art(SKINS[x.id])}</button>`).join('');
+  const info=sel?`<b>${esc(SKINS[sel.id].w)}</b> <span class="mute">${esc(SKINS[sel.id].s==='Vanilla'?'Классика':SKINS[sel.id].s)}</span> · <span style="color:var(--g${selG})">${GRADES[selG].n}</span> · шанс ${(odds(c,selG)/c.pools[selG].length).toFixed(3)}%`:'<span class="mute">Нажми на скин, чтобы увидеть название и шанс</span>';
   return `<div class="bar"><button class="btn" data-act="back">← Все кейсы</button><h2>${esc(c.name)}</h2></div>
   <div class="cut card"><div class="openrow"><div class="price" style="font-size:20px">${money(cost)}</div><span class="mute">кейс ${money(casePrice(c))} + ключ ${money(KEY)}</span>
   <button class="btn pri" data-act="open" ${V.busy?'disabled':''}>Открыть кейс</button>
   <label class="opt"><input type="checkbox" id="fast" ${S.fast?'checked':''}> быстро</label></div>
-  <div class="roul" id="roul"><div class="mark"></div><div class="strip" id="strip">${previewStrip(c)}</div></div>
+  <div class="casehero" id="casehero" style="${V.rouOn?'display:none':''}">${caseArt(c)}</div>
+  <div class="roul" id="roul" style="${V.rouOn?'':'display:none'}"><div class="mark"></div><div class="strip" id="strip">${previewStrip(c)}</div></div>
   <div class="mute" style="font-size:13px">Float, паттерн и Трекер™ определяются в момент выпадения. Цена зависит от всего сразу.</div></div>
-  ${groups}`;
+  <div class="cut card dropcard"><h3>Что может выпасть</h3><div class="dfilt">${chips}</div><div class="dgrid">${tiles}</div><div class="dsel">${info}</div></div>`;
 }
 function stripTile(sid,g,win){
-  const sk=SKINS[sid]; return `<div class="tile g${g} ${win?'win':''}">${art(sk)}<div class="tn">${esc(sk.w)}</div><div class="ts">${esc(sk.s==='Vanilla'?'Классика':sk.s)}</div></div>`;
+  const sk=SKINS[sid]; return `<div class="tile rt g${g} ${win?'win':''}" style="--gc:var(--g${g})">${art(sk)}<div class="tn">${esc(sk.w)}</div><div class="ts">${esc(sk.s==='Vanilla'?'Классика':sk.s)}</div></div>`;
 }
 function rollGrade(c){const u=rnd(); const PP=c.p||GRADES.map(x=>x.p); let a=0; for(let g=0;g<5;g++){a+=PP[g]; if(u<a&&c.pools[g].length) return g} for(let g=0;g<5;g++) if(c.pools[g].length) return g; return 0}
 function randDisplay(c){const u=rnd(), g=u<.7?0:u<.86?1:u<.94?2:u<.98?3:4; const gg=c.pools[g].length?g:rollGrade(c); return [pick(c.pools[gg]),gg]}
@@ -1084,25 +1186,85 @@ function renderLots(){
   box.innerHTML=a.map(l=>tile(l.it,{price:l.price,lot:l.id,act:'lot'})).join('')||'<div class="empty">Лотов нет, подожди новых.</div>';
 }
 
-/* ---- сообщения ---- */
+/* ---- сообщения: список и отдельный чат с покупателем ---- */
+const OFFASK={
+ polite:['Добрый день. Вы продаёте {item}?','Здравствуйте! Не подскажете, {item} ещё в продаже?','Приветствую, вы случайно не продаёте {item}?'],
+ short:['Продаёте?','Есть {item}?','{item} продашь?'],
+ slang:['здарова, {item} продашь?','ей, есть {item}? беру','йо, продаёшь {item} или нет?'],
+ joker:['Ооо, {item}! Это мечта. Продаёте или я пошёл домой?','Слушай, {item}... за деньги отдашь или за поцелуй?','Я тут коллекционирую разные штуки. {item} продаётся?'],
+ pro:['Продаёте {item}? Смотрю рынок, могу взять сегодня.','Доброе. Есть {item} на продажу? Готов сразу.','Вопрос по {item}: продаёте или нет?'],
+ rude:['продаёшь {item} или нет?','Эй. {item}. Продашь?']};
+const OFFQ={casual:['Дам {p}, по рукам?','Могу {p}. Устроит?','Давай {p}, и забираю.','Беру за {p}, без лишних слов.'],trader:['Предлагаю {p}. Сделка?','По рынку выходит {p}, согласен?','Готов дать {p} сейчас.','Смотрю по float: {p} моя цена.'],sniper:['Беру за {p}, быстро.','{p}, и сразу переводлю.','Дам {p}, больше не выйдет.'],collector:['Для коллекции готов дать {p}.','Этот экземпляр стоит {p} для меня.','Мне нужен такой. {p}, по рукам?'],whale:['Без торга: {p}.','{p}, и больше не спрашивай.','Беру за {p}, деньги сразу.']};
+OFFASK.big=['Добрый день. Интересует {item}. Какая итоговая цена?','Здравствуйте. Рассматриваю {item} для коллекции. Вы продаёте?','Добрый день. Ищу {item} в коллекцию. Готовы обсудить условия?'];
+const OFFINFO=['Вот: {d}','Ну смотри: {d}','Держи: {d}','Это {d}'];
+const OFFSRC_Q=['А откуда скин? С кейса или с рынка?','Скажи честно, откуда он у тебя? С кейса или купил?','Интересно, где взял? С кейса или с маркета?','Откуда скин-то? С кейса или с рынка?'];
+const OFFNO=['Ок, понял.','Жаль. Если передумаете, пишите.','Ладно, удачи.','Понял, без проблем.'];
+const OFFSRC={case:{me:['С кейса.','Выпал с кейса.'],bu:['С кейса, понятно.','Ну, с кейса, бывает.','О, с кейса. Везучий.']},market:{me:['Купил на рынке.','С маркета взял.'],bu:['Понятно, с рынка. Цена там известна.','Ага, с маркета. Ну да.']},hide:{me:['Не скажу.','Секрет.'],bu:['Хм... не хотите говорить. Ну, ладно, но цену сниму.','Ладно, секрет так секрет. Тогда скину немного.']}};
+function offSay(o,t,delay,fn){
+  o.typing=true; if(V.tab==='offers') renderView();
+  setTimeout(()=>{
+    o.typing=false; if(!S.offers.includes(o)) return;
+    o.msgs.push({me:false,t}); if(fn) fn();
+    saveSoon(); if(V.tab==='offers') renderView(); updBadge();
+  },delay||450);
+}
+function dlgAnswer(id,k){
+  const o=S.offers.find(x=>x.id===id); if(!o||o.state!=='open'||o.typing) return;
+  const it=getItem(o.iid); if(!it) return;
+  const sk=SKINS[it.sid], stage=o.stage||'price';
+  o.exp=Date.now()+150000;
+  if(stage==='ask'){
+    if(k==='yes'){ o.msgs.push({me:true,t:pick(['Да, продаю.','Да.','Продаю, да.'])}); o.stage='src'; offSay(o,pick(OFFSRC_Q),450) }
+    else if(k==='info'){ o.msgs.push({me:true,t:pick(['Что за скин?','Что это за скин?','Расскажи подробнее'])}); const d=sk.n+(it.st?' (Трекер™)':'')+', float '+it.f.toFixed(5)+', паттерн #'+it.seed+(it.sl&&it.sl.length?'. Наклейки: '+stkNames(it):''); offSay(o,pick(OFFINFO).replace('{d}',d),450) }
+    else if(k==='no'){ o.msgs.push({me:true,t:pick(['Нет, не продаю.','Нет.','Не, не продаю.'])}); offSay(o,pick(OFFNO),450,()=>closeOffer(o,'declined')) }
+  } else if(stage==='src'){
+    const m=OFFSRC[k]; if(!m) return;
+    o.src=k; o.msgs.push({me:true,t:pick(m.me)}); if(k==='hide') o.cur=+(o.cur*.95).toFixed(2);
+    o.stage='price';
+    offSay(o,pick(m.bu),350,()=>offSay(o,pick(OFFQ[o.type]||['Предлагаю {p}.']).replace('{p}',money(o.cur)),400));
+  }
+  saveSoon(); renderView();
+}
 function offerHtml(o,isNew){
   const it=getItem(o.iid), sk=it?SKINS[it.sid]:null, open=o.state==='open';
+  const status=o.state==='sold'?`<span class="pill listed">Продано ${money(o.final)}</span>`:o.state==='left'?'<span class="pill">Покупатель ушёл</span>':o.state==='gone'?'<span class="pill">Предмет недоступен</span>':o.state==='declined'?'<span class="pill">Отклонено</span>':o.state==='expired'?'<span class="pill">Истекло</span>':'<span class="pill hot">новое</span>';
+  const last=o.msgs[o.msgs.length-1];
+  return `<button class="ochat${isNew?' new':''}" data-act="opendlg" data-oid="${o.id}">
+  <span class="ava" style="background:hsl(${o.hue} 55% 55%)">${esc(o.buyer.charAt(0).toUpperCase())}</span>
+  <span style="min-width:0;flex:1"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(o.buyer)}</b>${open?(o.typing?'<span class="mute" style="font-size:12px">печатает…</span>':''):status}</span>
+  <span class="mute" style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${esc(last?last.t:'')}</span></span>
+  ${sk?`<span class="mute" style="font-size:12px;flex:none;text-align:right">${esc(sk.w)}</span>`:''}</button>`;
+}
+function dlgHtml(o){
+  const it=getItem(o.iid), sk=it?SKINS[it.sid]:null, open=o.state==='open', stage=o.stage||'price';
   const left=Math.max(0,Math.ceil((o.exp-Date.now())/1000));
-  const status=o.state==='sold'?`<span class="pill listed">Продано ${money(o.final)}</span>`:o.state==='left'?'<span class="pill">Покупатель ушёл</span>':o.state==='gone'?'<span class="pill">Предмет недоступен</span>':o.state==='declined'?'<span class="pill">Отклонено</span>':o.state==='expired'?'<span class="pill">Истекло</span>':'';
-  return `<div class="cut offer${isNew?' new':''}" data-oid="${o.id}">
-  <div>${it?`<div class="tile g${it.g}" style="pointer-events:none">${art(sk,it)}<div class="tn">${esc(sk.w)}</div><div class="ts">${esc(sk.s==='Vanilla'?'Классика':sk.s)}</div><div class="tm"><span class="num mute">${it.f.toFixed(4)}</span></div></div>`:'<div class="empty">—</div>'}</div>
-  <div style="min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ava" style="background:hsl(${o.hue} 55% 55%)">${esc(o.buyer.charAt(0).toUpperCase())}</span><b>${esc(o.buyer)}</b><span class="pill ${o.type==='collector'||o.type==='whale'?'hot':''}">${ptypes[o.type]}</span>${open?`<span class="mute num" style="font-size:12px" data-exp="${o.id}">${left}с</span>`:status}</div>
-  <div class="chat">${o.msgs.map(m=>`<div class="bub ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}</div>
-  ${open?`<div class="actions" style="margin-top:6px"><button class="btn good" data-act="accept" data-oid="${o.id}">Принять ${money(o.cur)}</button>
-  <input type="number" min="0.03" step="0.01" data-ci="${o.id}" placeholder="Твоя цена" aria-label="Встречная цена"><button class="btn" data-act="counter" data-oid="${o.id}">Предложить</button><button class="btn bad" data-act="decline" data-oid="${o.id}">Отказать</button></div>`:`<div class="actions"><button class="btn sm" data-act="dismiss" data-oid="${o.id}">Убрать</button></div>`}</div></div>`;
+  const qr=(list)=>`<div class="qr">${list.map(([k,t,c])=>`<button class="btn ${c||''}" data-act="dlg" data-oid="${o.id}" data-k="${k}">${t}</button>`).join('')}</div>`;
+  let acts='';
+  if(!open) acts=`<div class="actions"><button class="btn" data-act="dlgback">Назад к сообщениям</button><button class="btn sm" data-act="dismiss" data-oid="${o.id}">Убрать чат</button></div>`;
+  else if(o.typing) acts='<div class="mute" style="font-size:13px">печатает…</div>';
+  else if(stage==='ask') acts=qr([['yes','Да, продаю','good'],['info','Что за скин?'],['no','Нет, не продаю','bad']]);
+  else if(stage==='src') acts=qr([['case','С кейса'],['market','Купил на рынке'],['hide','Не скажу']]);
+  else acts=`<div class="actions"><button class="btn good" data-act="accept" data-oid="${o.id}">Принять ${money(o.cur)}</button><input type="number" min="0.03" step="0.01" data-ci="${o.id}" placeholder="Твоя цена" aria-label="Встречная цена"><button class="btn" data-act="counter" data-oid="${o.id}">Предложить</button><button class="btn bad" data-act="decline" data-oid="${o.id}">Отказать</button></div>`;
+  return `<div class="bar"><button class="btn" data-act="dlgback">← Сообщения</button></div>
+  <div class="cut card dlg">
+    <div class="dlg-top"><span class="ava big" style="background:hsl(${o.hue} 55% 55%)">${esc(o.buyer.charAt(0).toUpperCase())}</span><div style="min-width:0;flex:1"><b style="font-size:17px">${esc(o.buyer)}</b><div class="mute" style="font-size:12px">${ptypes[o.type]}${open?' · ответ через '+left+' с':' · '+(o.state==='sold'?'продано за '+money(o.final):'чат закрыт')}</div></div></div>
+    ${it?`<div class="dlg-item">${art(sk,it)}<div style="min-width:0"><b>${esc(sk.n)}</b><div class="mute num" style="font-size:12px">float ${it.f.toFixed(4)}${it.st?' · Трекер™':''}</div></div></div>`:''}
+    <div class="thread" id="thread">${o.msgs.map(m=>`<div class="bub ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}${o.typing?'<div class="bub typing"><i></i><i></i><i></i></div>':''}</div>
+    ${acts}
+  </div>`;
 }
 function renderOffers(){
   const v=$('#view'), vals={}; $$('input[data-ci]').forEach(i=>vals[i.dataset.ci]=i.value);
-  const list=S.offers.slice().sort((a,b)=>(b.state==='open')-(a.state==='open')||b.id-a.id);
   if(!V.seenOff) V.seenOff=new Set(S.offers.map(o=>o.id));
+  if(V.dlg){
+    const o=S.offers.find(x=>x.id===V.dlg);
+    if(o){ v.innerHTML=dlgHtml(o); const th=$('#thread'); if(th) th.scrollTop=th.scrollHeight; $$('input[data-ci]').forEach(i=>{if(vals[i.dataset.ci]!=null)i.value=vals[i.dataset.ci]}); return }
+    V.dlg=null;
+  }
+  const list=S.offers.slice().sort((a,b)=>(b.state==='open')-(a.state==='open')||b.id-a.id);
   const newIds=new Set(S.offers.filter(o=>!V.seenOff.has(o.id)).map(o=>o.id));
-  v.innerHTML=`<div class="bar"><h2>Сообщения</h2><span class="mute">Покупатели пишут сами, даже если скин не на рынке. Торгуйся. Коллекционеры платят больше за редкие вещи.</span></div>${list.map(o=>offerHtml(o,newIds.has(o.id))).join('')||'<div class="empty cut">Пока тихо. Предложения приходят каждые 15–30 секунд, когда в инвентаре есть что продать.</div>'}`;
-  $$('input[data-ci]').forEach(i=>{if(vals[i.dataset.ci]!=null)i.value=vals[i.dataset.ci]}); newIds.forEach(id=>V.seenOff.add(id));
+  v.innerHTML=`<div class="bar"><h2>Сообщения</h2><span class="mute">Покупатели пишут первыми. Открой чат, ответь на вопросы и торгуйся. Коллекционеры платят больше за редкие вещи.</span></div>${list.map(o=>offerHtml(o,newIds.has(o.id))).join('')||'<div class="empty cut">Пока тихо. Предложения приходят каждые 15–30 секунд, когда в инвентаре есть что продать.</div>'}`;
+  newIds.forEach(id=>V.seenOff.add(id));
 }
 
 /* ---- профиль ---- */
@@ -1127,7 +1289,7 @@ function profileView(){
    <div class="stat" style="grid-column:1/-1"><div class="k">Лучший дроп</div><div class="v" style="font-size:16px">${st.best?esc(st.best)+' · '+money(st.bestV):'ещё нет'}</div></div></div>
   ${loginView()}${achView()}${colView()}
   <div class="cut card"><h3>Данные</h3><p class="mute" style="font-size:13px">Прогресс хранится в браузере на этом устройстве. Рынок и предложения ИИ живут только пока страница открыта.</p>
-  <div class="actions"><button class="btn" data-act="fast">Быстрое открытие: ${S.fast?'вкл':'выкл'}</button><button class="btn bad" data-act="reset">${V.resetAsk?'Точно стереть всё?':'Сбросить игру'}</button></div></div>`;
+  <div class="actions">${OWNER?'<button class="btn bad" data-act="zerobal">'+(V.zeroAsk?'Точно обнулить?':'Обнулить баланс')+'</button>':''}<button class="btn" data-act="fast">Быстрое открытие: ${S.fast?'вкл':'выкл'}</button><button class="btn bad" data-act="reset">${V.resetAsk?'Точно стереть всё?':'Сбросить игру'}</button></div></div>`;
 }
 
 /* ---- гайд ---- */
@@ -1172,9 +1334,20 @@ function stkMini(k){
   return `<i class="sdot" title="${esc(s.n)} · ${money(s.price)}" style="background:${bg}"></i>`;
 }
 function capArt(c){
-  const id='q'+(++uid), h=h32(c.id)%360;
-  return `<svg viewBox="0 0 120 90" class="cart" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 50% 44%)"/><stop offset="1" stop-color="hsl(${(h+50)%360} 55% 20%)"/></linearGradient></defs><rect x="20" y="12" width="80" height="66" rx="26" fill="url(#${id})" stroke="rgba(255,255,255,.22)"/><rect x="20" y="38" width="80" height="14" fill="rgba(0,0,0,.28)"/><circle cx="60" cy="45" r="8" fill="${c.retro?'var(--g4)':'var(--acc)'}"/></svg>`;
+  const id='q'+(++uid), h=h32(c.id)%360, a=c.retro?'#ffd46b':'#f2a33a', hb=(h+40)%360;
+  return `<svg viewBox="0 0 120 90" class="cart" aria-hidden="true"><defs><linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 62% 66%)"/><stop offset="1" stop-color="hsl(${h} 58% 42%)"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hb} 50% 30%)"/><stop offset="1" stop-color="hsl(${hb} 55% 14%)"/></linearGradient><clipPath id="${id}k"><rect x="22" y="20" width="76" height="46" rx="23"/></clipPath><radialGradient id="${id}g"><stop offset="0" stop-color="${a}" stop-opacity=".55"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient><radialGradient id="${id}h" cx=".35" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="60" cy="46" rx="54" ry="38" fill="url(#${id}g)"/>
+  <ellipse cx="60" cy="76" rx="30" ry="4" fill="#000" opacity=".4"/>
+  <g clip-path="url(#${id}k)"><rect x="22" y="20" width="76" height="23" fill="url(#${id}t)"/><rect x="22" y="43" width="76" height="23" fill="url(#${id}b)"/></g>
+  <rect x="22" y="20" width="76" height="46" rx="23" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="1.2"/>
+  <rect x="22" y="40" width="76" height="6" fill="#dfe5ee" opacity=".6"/><rect x="22" y="41" width="76" height="1.5" fill="#fff" opacity=".8"/>
+  <ellipse cx="48" cy="28" rx="18" ry="5" fill="url(#${id}h)"/>
+  <circle cx="60" cy="43" r="9" fill="${c.retro?'var(--g4)':a}" stroke="rgba(0,0,0,.45)" stroke-width="1"/>
+  <circle cx="60" cy="43" r="4.5" fill="none" stroke="#fff" stroke-opacity=".5"/>
+  <path d="M60 39 L61 42 L64 42 L61.5 44 L62.5 47 L60 45 L57.5 47 L58.5 44 L56 42 L59 42Z" fill="#fff" opacity=".85"/>
+  </svg>`;
 }
+
 function stkTile(k,o={}){
   const s=STK[k], t=o.tag||'button';
   return `<${t} class="tile g${SGC[s.g]} ${o.sel?'sel':''} ${o.win?'win':''}" ${t==='button'?`data-act="${o.act||'stkinspect'}" ${o.attrs||''}`:''}><div class="sartw">${stkArt(s)}</div><div class="tn">${esc(s.cap)}</div><div class="ts">${esc(stN(s))}</div>${o.price===false?'':`<div class="tm"><span class="mute" style="font-size:11px">${SGN[s.g]}</span><span class="tp">${money(s.price)}</span></div>`}</${t}>`;
@@ -1207,7 +1380,7 @@ function spinStrip(o){
   let last=-1; const t0=performance.now();
   const loop=()=>{ if(!V.busy) return;
     const m=new DOMMatrix(getComputedStyle(strip).transform), idx=Math.floor((-m.m41+rw/2)/W);
-    if(idx!==last){last=idx; tick()} if(performance.now()-t0<dur*1000+300) requestAnimationFrame(loop)};
+    if(idx!==last){last=idx; tickCS()} if(performance.now()-t0<dur*1000+300) requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
   setTimeout(()=>{
     if(!o.flip){o.done(); return}
@@ -1228,10 +1401,13 @@ function openCase(){
   const g=rollGrade(c), sid=pick(c.pools[g]), it=mkItem(sid,{g}); it.fresh=true; S.inv.push(it);
   const fv=fair(it); if(fv>S.stats.bestV){S.stats.bestV=fv;S.stats.best=SKINS[sid].n+(it.st?' (ST)':'')}
   if(g===4)S.stats.gold++; if(g===3)S.stats.cov++;
-  V.busy=true; saveSoon();
-  const btn=$('[data-act=open]'); if(btn) btn.disabled=true; $('#roul')?.classList.add('spin');
+  V.busy=true; V.rouOn=true; saveSoon();
+  const btn=$('[data-act=open]'); if(btn) btn.disabled=true;
+  const ch=$('#casehero'); if(ch) ch.classList.add('open');
+  setTimeout(()=>{ if(ch) ch.style.display='none'; const rl=$('#roul'); if(rl) rl.style.display=''; $('#roul')?.classList.add('spin');
   spinStrip({flip:g===4||isBG(it)||fv>2*cost, label:isBG(it)?'BLUE GEM':'ТОП-ДРОП', mkTile:()=>{const [s,gg]=randDisplay(c); return stripTile(s,gg)}, mkWin:()=>stripTile(sid,g,true),
-    done:()=>{V.busy=false; delete it.fresh; it.quiet=Date.now()+150000; saveSoon(); fanfare(g); burstFx(g); $('#roul')?.classList.remove('spin'); showResult(it,'case'); updTop(); const b=$('[data-act=open]'); if(b) b.disabled=false}});
+    done:()=>{V.busy=false; V.rouOn=false; delete it.fresh; it.quiet=Date.now()+150000; saveSoon(); fanfare(g); burstFx(g); $('#roul')?.classList.remove('spin'); const ch2=$('#casehero'); if(ch2){ch2.style.display=''; ch2.classList.remove('open')} const rl2=$('#roul'); if(rl2) rl2.style.display='none'; showResult(it,'case'); updTop(); const b=$('[data-act=open]'); if(b) b.disabled=false}});
+  }, ch?(S.fast?350:1100):0);
 }
 function showResult(it,mode){
   const sk=SKINS[it.sid]; mode=mode||'case';
@@ -1247,9 +1423,10 @@ function showResult(it,mode){
 function capsView(){
   if(V.capId) return capScreen();
   return `<div class="bar"><h2>Капсулы с наклейками</h2><span class="mute">Наклейки клеятся на оружие и поднимают цену. Из одинаковых получается крафт.</span></div>
-  <div class="cgrid">${CAPS.map(c=>`<button class="case" data-cap="${c.id}">${capArt(c)}<div class="cn">${esc(c.name)}</div><div class="price">${money(c.price)}</div>${c.retro?'<span class="pill hot">ретро</span>':'<span class="pill">'+c.pools[0].length+' команд</span>'}</button>`).join('')}</div>
+  <div class="sec"><div class="sech"><h3>Все капсулы</h3><span class="mute num">${CAPS.length}</span><span class="arrows"><button class="btn sm" data-scroll="caps" data-dir="-1" aria-label="Влево">‹</button><button class="btn sm" data-scroll="caps" data-dir="1" aria-label="Вправо">›</button></span></div><div class="shelf" id="sh-caps">${CAPS.map(c=>`<button class="case" data-cap="${c.id}">${capArt(c)}<div class="cn">${esc(c.name)}</div><div class="price">${money(c.price)}</div>${c.retro?'<span class="pill hot">ретро</span>':'<span class="pill">'+c.pools[0].length+' команд</span>'}</button>`).join('')}</div><div class="plank"></div></div>
   <p class="mute" style="margin-top:14px;font-size:13px">Составы и цены приблизительные. Ретро-капсулы дорогие, зато в них бывают наклейки за десятки тысяч долларов.</p>`;
 }
+
 function capPreview(c){let h=''; for(let i=0;i<14;i++) h+=stkStrip(rollSticker(c)); return h}
 function capScreen(){
   const c=CAPBY[V.capId];
@@ -1434,7 +1611,7 @@ function ensureS(){
   if(S.pot===undefined) S.pot=null;
   S.upcfg=Object.assign({x:[1.5,2,3,5,10],p:[25,50,75]},S.upcfg||{});
   S.stats=Object.assign({ups:0,upw:0,con:0,caps:0,mp:0,mw:0,mprofit:0,clk:0},S.stats||{});
-  S.clk=Object.assign({pw:0,au:0,cr:0,acc:0,clicks:0,last:Date.now()},S.clk||{});
+  S.clk=Object.assign({pw:0,au:0,cr:0,acc:0,clicks:0,last:Date.now(),day:'',used:0,sess:0},S.clk||{});
   S.streak=S.streak||0; S.bestStreak=S.bestStreak||0; if(S.mn===undefined) S.mn=null;
   if(S.dailyAt===undefined) S.dailyAt=0;
   S.login=Object.assign({last:'',n:0},S.login||{});
@@ -1443,11 +1620,26 @@ function ensureS(){
 const clkPow=()=>.02*(1+S.clk.pw), clkAuto=()=>0, clkCrit=()=>Math.min(.5,.05+S.clk.cr*.03);
 const CLKUP={pw:{n:'Сила клика',d:l=>`+${money(.02)} за клик`,cost:l=>+(.5*Math.pow(1.2,l)).toFixed(2)},
              cr:{n:'Критический клик',d:l=>'+3% шанса, крит ×5 (до 50%)',cost:l=>+(3*Math.pow(1.3,l)).toFixed(2),max:15}};
+const CLK_CAP=30, CLK_DAILY=4, CLK_SESS=60000;
+const clkDayKey=()=>{const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function clkDay(){const c=S.clk; if(c.day!==clkDayKey()){c.day=clkDayKey(); c.used=0; c.sess=0}}
+const clkLeft=()=>Math.max(0,+(CLK_CAP-S.balance).toFixed(2));
+const clkActive=()=>S.clk.sess>Date.now();
+function clkStart(){
+  clkDay(); const c=S.clk;
+  if(clkActive()) return;
+  if(clkLeft()<=0){toast('Кликер доступен, когда на балансе меньше '+money(CLK_CAP),'bad'); return}
+  if(c.used>=CLK_DAILY){toast('Сеансы на сегодня закончились','bad'); return}
+  c.used++; c.sess=Date.now()+CLK_SESS; saveSoon(); renderClkLive();
+}
 function clkGain(x){
-  const c=S.clk; c.acc+=x; const cents=Math.floor(c.acc*100+1e-9);
-  if(cents>0){c.acc-=cents/100; addBal(cents/100); S.stats.clk=+((S.stats.clk||0)+cents/100).toFixed(2)}
+  const c=S.clk, room=clkLeft(); if(room<=0) return;
+  c.acc+=x; const cents=Math.floor(c.acc*100+1e-9);
+  const g=Math.min(cents/100, Math.floor(room*100+1e-9)/100);
+  if(g>0){c.acc-=g; addBal(g); S.stats.clk=+((S.stats.clk||0)+g).toFixed(2)}
 }
 function clickHit(e,el){
+  if(!clkActive()||clkLeft()<=0) return;
   const crit=rnd()<clkCrit(), v=clkPow()*(crit?5:1); S.clk.clicks++; clkGain(v);
   const fx=$('#clkfx'); if(fx&&fx.getBoundingClientRect){
     const r=fx.getBoundingClientRect(), b=el.getBoundingClientRect();
@@ -1458,6 +1650,7 @@ function clickHit(e,el){
 }
 function clkTick(){
   const r=clkAuto(); if(r>0) clkGain(r); S.clk.last=Date.now();
+  if(S.clk.sess&&!clkActive()){S.clk.sess=0; saveSoon(); toast('Сеанс кликера окончен','good')}
   if(V.tab==='play'&&V.pl==='click'){
     V.gold=null;
     if(V.gold&&Date.now()>V.gold.exp) V.gold=null;
@@ -1470,7 +1663,7 @@ function clkOffline(){
   c.last=Date.now();
 }
 function playView(){
-  return `<div class="bar"><h2>Заработок</h2><div class="seg"><button class="btn ${V.pl==='daily'?'on':''}" data-act="plsub" data-sub="daily">Колесо</button><button class="btn ${V.pl==='mines'?'on':''}" data-act="plsub" data-sub="mines">Мины</button></div></div><div id="plbody"></div>`;
+  return `<div class="bar"><h2>Заработок</h2><div class="seg"><button class="btn ${V.pl==='daily'?'on':''}" data-act="plsub" data-sub="daily">Колесо</button><button class="btn ${V.pl==='click'?'on':''}" data-act="plsub" data-sub="click">Кликер</button><button class="btn ${V.pl==='mines'?'on':''}" data-act="plsub" data-sub="mines">Мины</button></div></div><div id="plbody"></div>`;
 }
 const DAY=864e5;
 const DW_MONEY=[[30,35],[50,25],[75,18],[100,12],[150,5]], DW_SKIN_W=5;
@@ -1503,7 +1696,7 @@ function renderPlay(){
   if(V.pl==='daily'){ b.innerHTML=dailyView(); }
   else if(V.pl==='click'){
     b.innerHTML=`<div class="col2"><div class="cut card" style="text-align:center"><div class="mute">Жми и зарабатывай на кейсы. Улучшения поднимают доход за клик.</div>
-    <div class="clkwrap"><div id="clkfx" class="clkfx"></div><div id="clkgold"></div><button class="clkbtn" id="clkbtn" data-act="clk" aria-label="Кликнуть">${caseArt(CASES[ri(0,CASES.length-1)])}<span id="clkv"></span></button></div><div id="clkinfo"></div></div>
+    <div class="clkwrap"><div id="clkfx" class="clkfx"></div><div id="clkgold"></div><button class="clkbtn" id="clkbtn" data-act="clk" aria-label="Кликнуть">${caseArt(CASES[ri(0,CASES.length-1)])}<span id="clkv"></span></button></div><div id="clkst" class="clkst"></div><div id="clkinfo"></div></div>
     <div class="cut card"><h3>Улучшения</h3><div id="clkup"></div></div></div>`;
     renderClkUp(); renderClkInfo(); renderClkLive();
   } else renderMines();
@@ -1511,7 +1704,7 @@ function renderPlay(){
 function renderClkInfo(){
   const i=$('#clkinfo'); if(!i) return; const c=S.clk;
   $('#clkv').textContent='+'+money(clkPow());
-  i.innerHTML=`<div class="row"><span class="mute">За клик</span><b class="num">${money(clkPow())}</b></div><div class="row"><span class="mute">Шанс крита (×5)</span><b class="num">${(clkCrit()*100).toFixed(0)}%</b></div><div class="row"><span class="mute">Кликов всего</span><b class="num">${c.clicks}</b></div><div class="row"><span class="mute">Заработано на кликере</span><b class="num">${money(S.stats.clk||0)}</b></div>`;
+  i.innerHTML=`<div class="row"><span class="mute">За клик</span><b class="num">${money(clkPow())}</b></div><div class="row"><span class="mute">Шанс крита (×5)</span><b class="num">${(clkCrit()*100).toFixed(0)}%</b></div><div class="row"><span class="mute">Кликов всего</span><b class="num">${c.clicks}</b></div><div class="row"><span class="mute">Осталось до лимита ${money(CLK_CAP)}</span><b class="num">${money(clkLeft())}</b></div><div class="row"><span class="mute">Заработано на кликере</span><b class="num">${money(S.stats.clk||0)}</b></div>`;
   $$('[data-up]').forEach(b=>{b.disabled=S.balance<+b.dataset.cost});
 }
 function renderClkUp(){
@@ -1520,9 +1713,21 @@ function renderClkUp(){
     return `<div class="upr"><div style="min-width:0"><b>${d.n}</b> <span class="mute num" style="font-size:12px">ур. ${l}</span><div class="mute" style="font-size:13px">${d.d(l)}</div></div>${mx?'<span class="pill">макс.</span>':`<button class="btn sm" data-act="clkbuy" data-up="${k}" data-cost="${c}" ${S.balance<c?'disabled':''}>${money(c)}</button>`}</div>`}).join('');
 }
 function renderClkLive(){
+  renderClkState();
   const g=$('#clkgold'); if(!g) return;
   g.innerHTML=V.gold?`<button class="gold" data-act="clkgold" style="left:${V.gold.x}%;top:${V.gold.y}%">Бонус +${money(V.gold.val)}</button>`:'';
   const i=$('#clkinfo'); if(i) renderClkInfo();
+}
+function renderClkState(){
+  const b=$('#clkbtn'), st=$('#clkst'); if(!b||!st) return; clkDay();
+  const act=clkActive(), left=CLK_DAILY-S.clk.used, rich=clkLeft()<=0;
+  b.disabled=!act||rich;
+  let h;
+  if(rich) h='<b>Кликер недоступен</b><div class="mute">Работает, когда на балансе меньше '+money(CLK_CAP)+'</div>';
+  else if(act) h='<b class="num">Сеанс: '+Math.ceil((S.clk.sess-Date.now())/1000)+' с</b><div class="mute">Жми по кругу</div>';
+  else if(left>0) h='<button class="btn" data-act="clkstart">Начать сеанс (60 с)</button><div class="mute">Сеансов сегодня осталось: '+left+' из '+CLK_DAILY+'</div>';
+  else h='<b>Сеансы на сегодня закончились</b><div class="mute">Лимит '+CLK_DAILY+' сеанса в день. Возвращайся завтра</div>';
+  if(st.dataset.k!==h){st.dataset.k=h; st.innerHTML=h}
 }
 /* ---- мины ---- */
 const mnMult=(m,k)=>{let x=1; for(let i=0;i<k;i++) x*=(25-i)/(25-m-i); return x*.97};
@@ -1765,6 +1970,9 @@ document.addEventListener('click',e=>{
     case 'dspin': { if(V.busy||S.dailyAt+DAY>Date.now()) break; const p=dwRoll(); S.dailyAt=Date.now(); saveSoon(); V.busy=true; const bt=$('[data-act=dspin]'); if(bt) bt.disabled=true;
       spinStrip({roul:$('#dwroul'), mkTile:()=>dwTile(dwRoll(),false), mkWin:()=>dwTile(p,true), done:()=>{V.busy=false; dwPay(p); if(V.tab==='play'&&V.pl==='daily') renderPlay()}}); break }
     case 'clk': clickHit(e,el); break;
+    case 'clkstart': clkStart(); break;
+    case 'dropf': if(V.busy) break; V.dropF=el.dataset.g; renderView(); break;
+    case 'dropsel': if(V.busy) break; V.dropSel=el.dataset.sid; renderView(); break;
     case 'clkbuy': {const k=el.dataset.up, d=CLKUP[k], l=S.clk[k], c=d.cost(l); if(d.max&&l>=d.max) break; if(S.balance<c){toast('Не хватает средств','bad');break} addBal(-c); S.clk[k]++; saveSoon(); beep(600,.08,.04,'triangle'); renderClkUp(); renderClkInfo(); break}
     case 'clkgold': if(V.gold){addBal(V.gold.val); S.stats.clk=+((S.stats.clk||0)+V.gold.val).toFixed(2); toast(`Золотой бонус +${money(V.gold.val)}`,'good'); beep(900,.12,.05,'triangle'); V.gold=null; renderClkLive()} break;
     case 'mnstart': mnStart(); break;
@@ -1810,9 +2018,17 @@ document.addEventListener('click',e=>{
         o.msgs.push({me:false,t:pick(['Подожди! Мне правда нужен этот предмет. Заберу за '+money(X)+'.','Не уходи. Для коллекции он бесценен, отдам за '+money(X)+'.','Ладно, назови цену сам... Ну хорошо, '+money(X)+' и ни копейки больше.'])});
         saveSoon(); toast(`${esc(o.buyer)} передумал: ${money(X)} за ${esc(SKINS[it.sid].n)}`,'good'); beep(880,.09,.04,'triangle'); renderView(); break}
       closeOffer(o,'declined','Ок, если передумаешь, пиши.'); updBadge(); saveSoon(); renderView()} break}
+    case 'opendlg': V.dlg=+el.dataset.oid; renderView(); window.scrollTo({top:0}); break;
+    case 'dlgback': V.dlg=null; renderView(); break;
+    case 'dlg': dlgAnswer(+el.dataset.oid, el.dataset.k); break;
     case 'dismiss': S.offers=S.offers.filter(x=>x.id!==+el.dataset.oid); saveSoon(); renderView(); break;
     case 'rename': {const n=$('#pname').value.trim().slice(0,20); if(n){S.name=n; S.mark=n.charAt(0).toUpperCase(); saveSoon(); updTop(); renderView(); toast('Имя обновлено','good')} break}
     case 'fast': S.fast=!S.fast; saveSoon(); renderView(); break;
+    case 'zerobal': {
+      if(!OWNER) break;
+      if(V.zeroAsk){V.zeroAsk=false; S.balance=0; saveSoon(); updTop(); toast('Баланс обнулён','good'); renderView()}
+      else {V.zeroAsk=true; renderView(); setTimeout(()=>{V.zeroAsk=false; if(V.tab==='profile') renderView()},4000)}
+      break}
     case 'reset': if(V.resetAsk){localStorage.removeItem(SAVE_KEY); location.reload()} else {V.resetAsk=true; renderView(); setTimeout(()=>{V.resetAsk=false; if(V.tab==='profile')renderView()},4000)} break;
   }
 });
