@@ -123,8 +123,9 @@ input,select{background:var(--bg2);border:1px solid var(--line);border-radius:3p
 .dfilt button{flex:none;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer}
 .dfilt button.on{border-color:var(--gc,var(--acc));box-shadow:inset 0 0 0 1px var(--gc,var(--acc))}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
-.dt{background:var(--panel2);border:0;border-radius:8px;padding:3px;box-shadow:inset 0 -3px 0 var(--gc),inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;min-width:0;cursor:pointer}
+.dt{position:relative;background:var(--panel2);border:0;border-radius:8px;padding:3px;box-shadow:inset 0 -3px 0 var(--gc),inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;min-width:0;cursor:pointer}
 .dt.on{box-shadow:inset 0 -3px 0 var(--gc),inset 0 0 0 2px var(--fg)}
+.bgb{position:absolute;left:4px;right:4px;bottom:4px;font:700 8px/1 system-ui,sans-serif;letter-spacing:.08em;text-align:center;color:#fff;background:linear-gradient(90deg,#1d5fc4,#3fc1ff);border-radius:4px;padding:3px 0;font-style:normal;box-shadow:0 0 8px rgba(63,193,255,.6)}
 .dt .art{width:100%;height:auto;display:block}
 .dsel{min-height:22px;margin-top:10px;font-size:13px;text-align:center}
 .cgroup{margin-top:18px}
@@ -411,7 +412,7 @@ const GRADES=[
  {k:'res',n:'Необычное',p:.17,c:'g1'},
  {k:'cls',n:'Редкое',p:.064,c:'g2'},
  {k:'cov',n:'Эпическое',p:.018,c:'g3'},
- {k:'gold',n:'Легендарный предмет',p:.008,c:'g4'}];
+ {k:'gold',n:'Мифический предмет',p:.008,c:'g4'}];
 const WEARS=[['A1','Идеальное'],['A2','Почти идеальное'],['A3','Лёгкий износ'],['A4','Заметный износ'],['A5','Сильный износ']];
 const WCAT={'AK-47':'rifle','M4A4':'rifle','M4A1-S':'rifle','Galil AR':'rifle','FAMAS':'rifle','SG 553':'rifle','AUG':'rifle','AWP':'sniper','SSG 08':'sniper','SCAR-20':'sniper','G3SG1':'sniper','Glock-18':'pistol','USP-S':'pistol','P2000':'pistol','P250':'pistol','Desert Eagle':'pistol','Five-SeveN':'pistol','Tec-9':'pistol','CZ75-Auto':'pistol','R8 Revolver':'pistol','Dual Berettas':'pistol','MAC-10':'smg','MP9':'smg','MP7':'smg','MP5-SD':'smg','UMP-45':'smg','PP-Bizon':'smg','P90':'smg','Nova':'shotgun','XM1014':'shotgun','Sawed-Off':'shotgun','MAG-7':'shotgun','M249':'mg','Negev':'mg'};
 const CATM={rifle:1.3,sniper:1.5,pistol:1,smg:.85,shotgun:.7,mg:.7};
@@ -501,7 +502,7 @@ const TNM={'Stockholm 2021':'Северный 2021','Antwerp 2022':'Портов
 const PREMS=[[25,'MAC-10','Звёздная Пыль'],[35,'Nova','Лесной Туман'],[45,'SG 553','Рубиновый Дым'],[55,'Five-SeveN','Ледяная Ночь'],[75,'AK-47','Шторм Стали'],[85,'P90','Северный Шелк'],[95,'M4A4','Пламя Клятвы'],[110,'MP9','Янтарный Туман'],[120,'USP-S','Тёмный Прибой'],[140,'Desert Eagle','Ночной Гром'],[160,'M4A1-S','Серебряный Ястреб'],[190,'Glock-18','Седой Ветер'],[220,'AWP','Рассветный Клинок'],[280,'Glock-18','Гулкий Гребень'],[330,'SG 553','Солнечный Клинок'],[380,'M4A1-S','Багряный Рассвет'],[480,'AWP','Лунная Тень'],[560,'AK-47','Королевский Гром'],[720,'M4A4','Ледяной Монарх'],[950,'AWP','Небесный Ястреб'],[1300,'AK-47','Золотой Шторм'],[1800,'AWP','Владыка Бурь'],[2600,'M4A1-S','Императорский Закат']];
 // each premium skin gets a fixed price, so every case can be tuned by price band
 let PREMT=null; // built on first use, once the skin registry exists
-const premTable=()=>PREMT||(PREMT=PREMS.map(([pr,w,sn])=>{P[w+'/'+sn]=pr; return {pr, sid:addSkin({w,s:sn,g:0,cat:'rifle'})}}));
+const premTable=()=>PREMT||(PREMT=PREMS.map(([pr,w,sn])=>{P[w+'/'+sn]=pr; return {pr, sid:addSkin({w,s:sn,g:0,cat:WCAT[w]||'rifle'})}}));
 const HIGHS=[[8000,'AWP','Обсидиановый Гребень','sniper'],[9500,'Desert Eagle','Полночный Сокол','pistol'],[11000,'AK-47','Багровый Монарх','rifle'],[12500,'M4A4','Ледяной Шпиль','rifle'],[14000,'AWP','Золотой Шторм','sniper'],[16000,'Desert Eagle','Изумрудный Рассвет','pistol'],[18000,'AK-47','Небесный Клинок','rifle'],[20000,'AWP','Королевский Ястреб','sniper']];
 const highTable=()=>HIGHT||(HIGHT=HIGHS.map(([pr,w,sn,cat])=>{const key=w+'/'+sn; P[key]=pr; const sid=addSkin({w,s:sn,g:4,cat}); BYG[4]=BYG[4].filter(x=>x!==sid); return {pr,sid}}));
 let HIGHT=null;
@@ -521,6 +522,7 @@ const CSEC={};
 ['ny1','ny2','ny3','ny4'].forEach(k=>CSEC[k]='Новый год');
 ['lux1','lux2','lux3'].forEach(k=>CSEC[k]='Люкс');
 ['pr1','pr2','pr3'].forEach(k=>CSEC[k]='Премиум');
+CSEC.bluegem='Коллекционные';
 CSEC.glove='Особые';
 const KN={'Bayonet':'Штык Сумрак','M9 Bayonet':'Штык Лис','Karambit':'Коготь Ночи','Flip Knife':'Складной Вихрь','Gut Knife':'Нож Разделитель','Huntsman Knife':'Нож Егеря','Falchion Knife':'Тесак Степи','Bowie Knife':'Нож Сплав','Butterfly Knife':'Крылья Заката','Shadow Daggers':'Кинжалы Сумерек','Navaja Knife':'Нож Южного Лезвия','Stiletto Knife':'Стилет Игл','Talon Knife':'Нож Орлиный Коготь','Ursus Knife':'Нож Медведя','Classic Knife':'Классический Ворон','Paracord Knife':'Нож Шнур','Survival Knife':'Нож Лагеря','Skeleton Knife':'Нож Костяной','Nomad Knife':'Нож Кочевника','Kukri Knife':'Кукри Горца'};
 const GN={'Sport Gloves':'Перчатки Атлета','Specialist Gloves':'Перчатки Наблюдателя','Moto Gloves':'Перчатки Курьера','Driver Gloves':'Перчатки Водителя','Hand Wraps':'Бинты','Bloodhound Gloves':'Перчатки Гончей','Hydra Gloves':'Перчатки Змея','Broken Fang Gloves':'Перчатки Клыка'};
@@ -543,6 +545,7 @@ function addSkin(o){
   let base,min=0,max=1,pat=null,ws=1;
   if(o.cat==='knife'){const f=FIN[o.s]; base=+(FB[o.f]*f[0]).toFixed(2); min=f[1]; max=f[2]; pat=f[3]||null; ws=.45}
   else if(o.cat==='glove'){base=GL[o.f][o.s]; min=.06; max=.8; pat=GPAT[o.s]||null; ws=.6}
+  if(o.cat==='knife'||o.cat==='glove') base=+(base*3).toFixed(2);
   else{
     base=P[key]!=null?P[key]:+(GB[o.g]*CATM[o.cat]*(.6+h01(key)*1.1)).toFixed(2);
     if(R[key]){min=R[key][0];max=R[key][1]}
@@ -559,6 +562,8 @@ const NEWSK=[['P250','Туманная Дюна',0],['MP9','Песчаный П�
 ['AWP','Королевский Коготь',3],['Desert Eagle','Вулканический Глиф',3],['AK-47','Небесный Осколок',3],['M4A4','Хромовый Лотос',3],['USP-S','Тёмный Агат',3],['P90','Кварцевый Шторм',3],['SCAR-20','Кораллы Ночи',3],['MAC-10','Янтарный Дым',3],
 ['AWP','Солнечный Гром',4],['AK-47','Кибер Рассвет',4],['M4A1-S','Ночной Маяк',4],['Desert Eagle','Сапфировый Вихрь',4],['Glock-18','Громовая Ртуть',4]];
 const NEWNAMES=new Set(NEWSK.map(x=>x[1]));
+// кейс Blue Gem: обычные скины из пулов Gamma, в редком слоте только Case Hardened с блю гем номером
+CASEDEF.push(['bluegem','Blue Gem Case',200,...CASEDEF.find(d=>d[0]==='gamma').slice(3,7)]);
 const CASES=CASEDEF.map(d=>{
   const [id,name,price,a,b,c,e,gs]=d, cs={id,name:CASENAME[id]||name,price,pools:[[],[],[],[],[]]};
   [a,b,c,e].forEach((str,g)=>str.split(',').map(s=>s.trim()).filter(Boolean).forEach(k=>{
@@ -567,6 +572,7 @@ const CASES=CASEDEF.map(d=>{
   if(gs){
     if(GSETS[gs]) GSETS[gs].forEach(fam=>Object.keys(GL[fam]).forEach(fin=>cs.pools[4].push(addSkin({w:'★ '+fam,s:fin,f:fam,g:4,cat:'glove'}))));
     else{const [fs,set]=gs.split(':'); fs.split(',').forEach(fk=>FSETS[set].forEach(fin=>cs.pools[4].push(addSkin({w:'★ '+FAM[fk],s:fin,f:fk,g:4,cat:'knife'}))));}
+    cs.pools[4]=cs.pools[4].sort((a,b)=>SKINS[a].base-SKINS[b].base).slice(0,price<5?4:price<50?10:99);
   }
   if(PREM[id]){
     // premium cases draw from their own price bands of the premium skin table, with their own grade odds
@@ -582,7 +588,11 @@ const CASES=CASEDEF.map(d=>{
 });
 const NEWIDS=NEWSK.map(([w,s,g])=>addSkin({w,s,g,cat:WCAT[w]||'pistol'}));
 CASES.forEach(c=>{ if(PREM[c.id]) return; const FLs=[.12,.12,.2,.3]; NEWIDS.forEach(id=>{const sk=SKINS[id]; if(sk.g>3) return; if(sk.base>=FLs[sk.g]*c.price && h32(c.id+id)%3!==0) c.pools[sk.g].push(id)}) });
-CASES.forEach(c=>{if(PREM[c.id]) c.pools[4]=c.pools[4].concat(BYG[4].filter(sid=>SKINS[sid].w.startsWith('★')))});
+// премиум-кейсы: ровно 10 легендарных на кейс, по возрастанию цены от самого дешёвого кейса к самому дорогому
+const PREMK=['pr1','pr2','pr3','lux1','lux2','lux3'];
+const starAll=BYG[4].filter(sid=>SKINS[sid].w.startsWith('★')).sort((a,b)=>SKINS[a].base-SKINS[b].base);
+CASES.forEach(c=>{ if(!PREM[c.id]) return; const k=PREMK.indexOf(c.id), B=Math.floor(starAll.length/PREMK.length), band=starAll.slice(k*B,(k+1)*B); c.pools[4]=Array.from({length:10},(_,i)=>band[Math.floor(i*band.length/10)]); if(c.id==='lux3') c.pools[4][9]=highTable().find(x=>x.pr===8000).sid; });
+CASES.forEach(c=>{ if(c.id!=='bluegem') return; c.gemOnly=true; c.p=[.6,.26,.1,.02,.02]; c.pools[4]=[addSkin({w:'AK-47',s:'Case Hardened',g:4,cat:'rifle'}),addSkin({w:'Five-SeveN',s:'Case Hardened',g:4,cat:'pistol'})]; });
 const CASEBY={}; CASES.forEach(c=>CASEBY[c.id]=c);
 const KEY=2.49;
 
@@ -629,7 +639,7 @@ function stkVal(it){
 
 
 /* ============ паттерны, float, цена ============ */
-const CHT={'AK-47':{661:220,670:90,955:80,179:55,387:50,321:40,151:16,592:14,828:10,868:10,770:7},'Five-SeveN':{278:50,690:30,363:18,868:9},knife:{387:40,442:12,670:18,853:9,888:8,321:9,151:6,809:6,168:7},glove:{}};
+const CHT={'AK-47':{1:220,661:220,670:90,955:80,179:55,387:50,321:40,151:16,592:14,828:10,868:10,770:7},'Five-SeveN':{1:50,278:50,690:30,363:18,868:9},knife:{387:40,442:12,670:18,853:9,888:8,321:9,151:6,809:6,168:7},glove:{}};
 function patInfo(sk,seed){
   const u=h01('p'+seed+sk.key), r={pm:1,tag:'',sp:null};
   switch(sk.pat){
@@ -668,7 +678,7 @@ function floatPrem(sk,f,w){
   return 1+(m-1)*sk.fa;
 }
 const STM=[1.9,1.8,1.7,1.6,1.45];
-const BG_MIN=432;
+const BG_MIN=1256, BG_MAX=99487;
 function breakdown(it){
   const sk=SKINS[it.sid];
   // upgrader prizes are worth exactly the target price shown when the upgrade was made
@@ -676,8 +686,11 @@ function breakdown(it){
   const w=wearIdx(it.f);
   const wm=wearMult(sk,w), fp=floatPrem(sk,it.f,w), pm=it.pm||1, st=it.st?STM[sk.g]:1, sv=stkVal(it);
   const bg=isBG(it), total=Math.max(.03,sk.base*wm*fp*pm*st+sv), basic=Math.max(.03,sk.base*wm*st);
-  // blue gems never go below their floor price
-  return {base:sk.base,wm,fp,pm,st,sv,total:bg?Math.max(BG_MIN,total):total,basic:bg?Math.max(BG_MIN,basic):basic};
+  // обычные скины кейса Blue Gem не ниже $35
+  let tot=Math.max(it.floor||0,total), bas=Math.max(it.floor||0,basic);
+  // блю гем: от $1256 (худший float и узор) до $99487 (лучший float и паттерн #1)
+  if(bg){ const fN=sk.max>sk.min?Math.min(1,Math.max(0,(it.f-sk.min)/(sk.max-sk.min))):0; const C=CHT[sk.w]||{}, mx=Math.max(...Object.values(C),1); const pQ=(C[it.seed]||0)/mx; const q=.5*(1-fN)+.5*pQ; tot=BG_MIN+(BG_MAX-BG_MIN)*q; bas=tot; }
+  return {base:sk.base,wm,fp,pm,st,sv,total:tot,basic:bas};
 }
 const fair=it=>breakdown(it).total, baseWear=it=>breakdown(it).basic;
 const shown=it=>fair(it);
@@ -988,7 +1001,7 @@ function renderTabs(n){
 }
 
 const GCOL=['#b0c3d9','#5e98d9','#4b69ff','#8847ff','#eb4b4b'];
-const COLSECS=['Операции','Коллекции','Новинки','Особые','Новый год','Премиум','Люкс'];
+const COLSECS=['Операции','Коллекции','Новинки','Особые','Новый год','Премиум','Люкс','Коллекционные'];
 function collAll(){ if(!collAll.s){ collAll.s=new Set(); CASES.forEach(c=>c.pools.forEach(p=>p.forEach(x=>collAll.s.add(+x)))); } return collAll.s }
 function colOwnedN(){ const A=collAll(); return Object.keys(S.col).filter(k=>A.has(+k)).length }
 function knivesOwned(){ return Object.keys(S.col).filter(k=>SKINS[k]&&SKINS[k].cat==='knife').length }
@@ -1064,7 +1077,7 @@ function setTab(t){V.tab=t; if(t!=='offers') V.dlg=null; if(t==='cases'&&!V.busy
 /* ---- кейсы ---- */
 function caseCard(c){return `<button class="case" data-case="${c.id}">${caseArt(c)}<div class="cn">${esc(c.name)}</div><div class="price">${money(casePrice(c)+KEY)}</div><div class="mute" style="font-size:12px">кейс ${money(casePrice(c))} + ключ ${money(KEY)}</div></button>`}
 function casesList(){
-  const q=V.cq.toLowerCase(), secs=['Операции','Коллекции','Новинки','Особые','Новый год','Премиум','Люкс'];
+  const q=V.cq.toLowerCase(), secs=['Операции','Коллекции','Новинки','Особые','Новый год','Премиум','Люкс','Коллекционные'];
   const list=CASES.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(V.csec==='all'||CSEC[c.id]===V.csec));
   const chips=['all',...secs].map(k=>`<button class="chipf ${V.csec===k?'on':''}" data-csec="${k}">${k==='all'?'Все':k}</button>`).join('');
   const body=(V.csec==='all'?secs:[V.csec]).map(sec=>{const items=list.filter(c=>CSEC[c.id]===sec); if(!items.length) return '';
@@ -1081,9 +1094,9 @@ function caseScreen(){
   const all=[4,3,2,1,0].flatMap(g=>c.pools[g].map(id=>({id:String(id),g})));
   const f=String(V.dropF||'all'), list=f==='all'?all:all.filter(x=>String(x.g)===f);
   const sel=V.dropSel&&all.find(x=>x.id===String(V.dropSel)), selG=sel?sel.g:null;
-  const chips=`<button class="${f==='all'?'on':''}" data-act="dropf" data-g="all">Все ${all.length}</button>`+[4,3,2,1,0].filter(g=>c.pools[g].length).map(g=>`<button class="${f===String(g)?'on':''}" data-act="dropf" data-g="${g}" style="--gc:var(--g${g})">${GRADES[g].n} · ${c.pools[g].length}</button>`).join('');
-  const tiles=list.map(x=>`<button class="dt ${sel&&sel.id===x.id?'on':''}" data-act="dropsel" data-sid="${x.id}" style="--gc:var(--g${x.g})" title="${esc(SKINS[x.id].w+' | '+SKINS[x.id].s)}">${art(SKINS[x.id])}</button>`).join('');
-  const info=sel?`<b>${esc(SKINS[sel.id].w)}</b> <span class="mute">${esc(SKINS[sel.id].s==='Vanilla'?'Классика':SKINS[sel.id].s)}</span> · <span style="color:var(--g${selG})">${GRADES[selG].n}</span> · шанс ${(odds(c,selG)/c.pools[selG].length).toFixed(3)}%`:'<span class="mute">Нажми на скин, чтобы увидеть название и шанс</span>';
+  const chips=`<button class="${f==='all'?'on':''}" data-act="dropf" data-g="all">Все ${all.length}</button>`+[4,3,2,1,0].filter(g=>c.pools[g].length).map(g=>`<button class="${f===String(g)?'on':''}" data-act="dropf" data-g="${g}" style="--gc:var(--g${g})">${c.gemOnly&&g===4?'Blue Gem':GRADES[g].n} · ${c.pools[g].length}</button>`).join('');
+  const tiles=list.map(x=>`<button class="dt ${sel&&sel.id===x.id?'on':''}" data-act="dropsel" data-sid="${x.id}" style="--gc:var(--g${x.g})" title="${esc(SKINS[x.id].w+' | '+SKINS[x.id].s)}">${art(SKINS[x.id])}${c.gemOnly&&x.g===4?'<i class="bgb">BLUE GEM</i>':''}</button>`).join('');
+  const info=sel?`<b>${esc(SKINS[sel.id].w)}</b> <span class="mute">${esc(SKINS[sel.id].s==='Vanilla'?'Классика':SKINS[sel.id].s)}</span> · <span style="color:var(--g${selG})">${c.gemOnly&&selG===4?'Blue Gem · от $'+BG_MIN:GRADES[selG].n}</span> · шанс ${(odds(c,selG)/c.pools[selG].length).toFixed(3)}%`:'<span class="mute">Нажми на скин, чтобы увидеть название и шанс</span>';
   return `<div class="bar"><button class="btn" data-act="back">← Все кейсы</button><h2>${esc(c.name)}</h2></div>
   <div class="cut card"><div class="openrow"><div class="price" style="font-size:20px">${money(cost)}</div><span class="mute">кейс ${money(casePrice(c))} + ключ ${money(KEY)}</span>
   <button class="btn pri" data-act="open" ${V.busy?'disabled':''}>Открыть кейс</button>
@@ -1368,6 +1381,8 @@ function skinTile(sk,o={}){
 
 /* ============ рулетка (общая) и открытие ============ */
 function isBG(it){return !!(it&&it.tag&&it.tag.startsWith('Лазурный'))}
+// номер узора, при котором скин становится блю гемом
+function gemSeed(sid){const sk=SKINS[sid], T=CHT[sk.w]||{}; const ks=Object.keys(T).filter(k=>T[k]>=10); return ks.length?+pick(ks):undefined}
 function spinStrip(o){
   const N=64, WI=52, roul=o.roul||$('#roul'), strip=roul.querySelector('.strip'); let h='', W=168;
   for(let i=0;i<N;i++) h+=i===WI?o.mkWin():o.mkTile();
@@ -1398,7 +1413,7 @@ function openCase(){
   if(S.balance<cost){toast('Не хватает средств. Продай скин или забери бонус.','bad');return}
   addBal(-cost); S.stats.spent+=cost; S.stats.opened++; S.xp+=Math.round(cost*10);
   if(c.id.startsWith('ny'))S.stats.nyOpen=1; if(c.id.startsWith('lux'))S.stats.luxOpen=1; if(c.id.startsWith('pr'))S.stats.premOpen=1;
-  const g=rollGrade(c), sid=pick(c.pools[g]), it=mkItem(sid,{g}); it.fresh=true; S.inv.push(it);
+  const g=rollGrade(c), sid=pick(c.pools[g]), it=mkItem(sid,{g,seed:c.gemOnly?gemSeed(sid):undefined}); it.fresh=true; if(c.id==='bluegem') it.floor=35; S.inv.push(it);
   const fv=fair(it); if(fv>S.stats.bestV){S.stats.bestV=fv;S.stats.best=SKINS[sid].n+(it.st?' (ST)':'')}
   if(g===4)S.stats.gold++; if(g===3)S.stats.cov++;
   V.busy=true; V.rouOn=true; saveSoon();
