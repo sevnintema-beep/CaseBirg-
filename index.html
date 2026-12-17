@@ -111,9 +111,10 @@ input,select{background:var(--bg2);border:1px solid var(--line);border-radius:3p
 @keyframes cellIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
 .opt{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:14px}
 .casehero{display:grid;place-items:center;padding:6px 0 2px}
-.clid{transform-box:view-box;transform-origin:60px 36px;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.clid{transform-box:view-box;transform-origin:18px 28px;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.cart{overflow:visible}
 .cglow{opacity:0;transition:opacity .6s .2s}
-.casehero.open .clid{transform:translateY(-26px) scaleY(.35)}
+.casehero.open .clid{transform:rotate(-14deg)}
 .casehero.open .cglow{opacity:.9}
 @media(prefers-reduced-motion:reduce){.clid,.cglow{transition:none}}
 .casehero .cart{width:min(230px,62vw);height:auto;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
@@ -228,9 +229,27 @@ p{margin:.4em 0}
 .slot.empty{color:var(--mute);font-size:13px}
 .flipmsg{position:absolute;left:50%;top:50%;z-index:6;font-family:var(--disp);font-size:46px;font-weight:700;letter-spacing:.1em;color:var(--g4);text-shadow:0 0 22px rgba(228,174,57,.9),0 2px 0 #000;pointer-events:none;white-space:nowrap;animation:flp 1.4s ease-out forwards}
 @keyframes flp{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
-.upgrid{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:center}
+.upgrid{display:grid;grid-template-columns:minmax(0,1fr) 110px;grid-template-areas:"ring spin" "info info";gap:12px;align-items:center}
+.upgrid>.wheel{grid-area:ring}
+.upgrid>.upspinwrap{grid-area:spin}
+.upgrid>div:not(.wheel):not(.upspinwrap){grid-area:info}
+.upspinwrap .btn{width:100%;padding:10px 8px;font-size:15px}
+@media(min-width:821px){.upgrid{grid-template-columns:240px 1fr 120px;grid-template-areas:"ring info spin";gap:18px}}
+.upfrom{display:flex;gap:12px;align-items:center}
+.upfrom .upselrow{flex:1;min-width:0}
+.upslot{flex:0 0 124px;width:124px}
+.upar{flex:0 0 40px;width:40px;filter:drop-shadow(0 0 4px rgba(229,72,77,.45))}
+.upar svg{width:100%;height:auto;display:block}
+.upt{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:8px;border:0;border-radius:14px;background:linear-gradient(160deg,var(--panel2),var(--panel));color:var(--fg);box-shadow:inset 0 0 0 1px var(--line);text-align:center;cursor:pointer}
+.upt:hover{box-shadow:inset 0 0 0 1px var(--acc)}
+.upt svg{width:100%;height:auto;max-width:100px}
+.upt .tn{font-weight:700;font-size:13px}
+.upt .ts,.upt .tp{font-size:12px;color:var(--mute)}
+.upt-empty{padding:40px 8px;color:var(--mute);font-family:var(--disp);font-size:20px;text-transform:uppercase}
+.devbadge{display:inline-block;font-size:11px;font-weight:700;background:#e5484d;color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle;letter-spacing:.02em}
+.upselrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:40px}
+.upselrow .tile{width:124px}
 .upgrid>*{min-width:0}
-@media(max-width:640px){.upgrid{grid-template-columns:1fr}}
 .wheel{position:relative;width:220px;max-width:100%;margin:0 auto}
 .wheel svg{width:100%;height:auto;display:block}
 .wc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--disp);font-size:38px;font-weight:700;pointer-events:none}
@@ -273,21 +292,25 @@ p{margin:.4em 0}
 .zbar{position:relative;height:8px;background:var(--bg2);margin:8px 0 6px;overflow:hidden}.zbar i{position:absolute;top:0;bottom:0;background:var(--good)}
 .zsq{display:inline-block;width:10px;height:10px;background:var(--good);margin-right:6px;vertical-align:-1px}
 
-body{padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))!important}
+body{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}
 .brand b{-webkit-text-fill-color:var(--acc)}
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px max(10px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px));background:linear-gradient(180deg,rgba(23,28,37,.94),rgba(14,17,22,.98));border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px max(10px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px));background:linear-gradient(180deg,rgba(23,28,37,.94),rgba(14,17,22,.98));border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
 .bnav::-webkit-scrollbar{display:none}
+.bnav .tab.glow{color:#ffe7b3;animation:tabglow 2.4s ease-in-out infinite}
+.bnav .tab.glow .ico{filter:drop-shadow(0 0 4px rgba(242,163,58,.9))}
+@keyframes tabglow{0%,100%{box-shadow:inset 0 0 0 1px rgba(242,163,58,.25),0 0 6px rgba(242,163,58,.2)}50%{box-shadow:inset 0 0 0 1px rgba(242,163,58,.75),0 0 16px rgba(242,163,58,.55)}}
+@media(prefers-reduced-motion:reduce){.bnav .tab.glow{animation:none}}
 .secs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px}
 .sec{text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--panel2),var(--panel));color:var(--fg);cursor:pointer;min-height:88px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden;transition:border-color .15s}
 .sec:hover{border-color:var(--mute)}
 .sec.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .sec .sect{font-family:var(--disp);font-size:26px;text-transform:uppercase;letter-spacing:.03em;line-height:1}
 .sec .secd{font-size:12px;color:var(--mute);line-height:1.3}
-.bnav .tab{flex:0 0 auto;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px 5px;background:none;border:0;border-radius:12px;font-family:var(--body);font-size:11px;font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0;position:relative;transition:color .15s,background .15s}
+.bnav .tab{flex:0 0 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px 3px;background:none;border:0;border-radius:12px;font-family:var(--body);font-size:10px;font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0;position:relative;transition:color .15s,background .15s}
 .bnav .tab:hover{color:var(--fg)}
 .bnav .tab.on{color:var(--acc);background:linear-gradient(180deg,rgba(242,163,58,.16),rgba(242,163,58,.04))}
 .bnav .tab.on .ico{transform:translateY(-1px)}
-.bnav .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.bnav .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 .bnav .badge{position:absolute;top:2px;right:12px;background:var(--bad);color:#fff;font-family:var(--mono);font-size:10px;border-radius:10px;padding:0 5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .chipf{padding:7px 14px;border-radius:20px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);border:0;font-size:13px;font-weight:600}
@@ -304,6 +327,15 @@ body{padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))!important}
 .card h3{font-size:20px}
 .mbox .mart{border-radius:4px}
 .upopt{margin:12px 0 4px}
+.shelfwrap{display:flex;gap:6px;align-items:center;margin-top:8px}
+.hshelf{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;scrollbar-width:none}
+.hshelf::-webkit-scrollbar{display:none}
+.hshelf>.tile,.hshelf>.skinTileFix{flex:0 0 118px;scroll-snap-align:start;margin:0}
+.hshelf>.empty{flex:0 0 auto;padding:12px}
+.hshelf .tm{flex-wrap:wrap;gap:2px}
+.arrowset{margin-top:12px}
+.arrowset .sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.arrowset .sw.on{border-color:var(--fg);box-shadow:0 0 0 2px var(--acc)}
 .cfgbox{background:var(--bg2);padding:12px;margin:10px 0;box-shadow:inset 0 0 0 1px var(--line)}
 .cfgrow{display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0 12px}
 .sech .arrows{margin-left:auto;display:flex;gap:6px}
@@ -377,7 +409,7 @@ body.ny::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;o
   <header class="top">
     <div class="brand">Кейс<b>·</b>биржа</div>
     <div class="topr">
-      <span class="bal" id="bal">$0.00</span>
+      <span class="bal" id="bal">$0.00</span><button class="btn sm" data-act="cur" title="Доллары и рубли по курсу ЦБ РФ">Изменить валюту</button>
       <button class="btn sm" id="bonus">Бонус</button>
       <button class="btn sm" id="snd" title="Звук">Звук: вкл</button>
       <button class="btn sm" id="idea" title="Предложить улучшение">Дать идею разработчику</button>
@@ -386,7 +418,6 @@ body.ny::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;o
   </header>
   <div class="ticker" aria-label="Лента рынка"><div class="belt" id="belt"></div></div>
   
-  <nav class="secs" id="secs" aria-label="Кейсы и капсулы"></nav>
   <main id="view"></main>
 </div>
 <nav class="bnav" id="tabs" aria-label="Разделы"></nav>
@@ -398,7 +429,12 @@ body.ny::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;o
 'use strict';
 /* ============ utils ============ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const RATE=83.48; // курс ЦБ РФ на 15.12.2026: 1 $ = 83.48 ₽
+const isRub=()=>!!(S&&S.cur==='rub');
+const cSym=()=>isRub()?'₽':'$';
+const toIn=v=>isRub()?String(Math.round(v*RATE)):(+v).toFixed(2);
+const fromIn=v=>isRub()?v/RATE:v;
+const money=n=>isRub()?Math.round(Number(n)*RATE).toLocaleString('ru-RU')+' ₽':'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function h32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const h01=s=>h32(String(s))/4294967296;
@@ -408,11 +444,11 @@ let uid=0;
 
 /* ============ data ============ */
 const GRADES=[
- {k:'mil',n:'Обычное',p:.74,c:'g0'},
+ {k:'mil',n:'Обычное',p:.735,c:'g0'},
  {k:'res',n:'Необычное',p:.17,c:'g1'},
- {k:'cls',n:'Редкое',p:.064,c:'g2'},
- {k:'cov',n:'Эпическое',p:.018,c:'g3'},
- {k:'gold',n:'Мифический предмет',p:.008,c:'g4'}];
+ {k:'cls',n:'Редкое',p:.066,c:'g2'},
+ {k:'cov',n:'Эпическое',p:.019,c:'g3'},
+ {k:'gold',n:'Мифический предмет',p:.010,c:'g4'}];
 const WEARS=[['A1','Идеальное'],['A2','Почти идеальное'],['A3','Лёгкий износ'],['A4','Заметный износ'],['A5','Сильный износ']];
 const WCAT={'AK-47':'rifle','M4A4':'rifle','M4A1-S':'rifle','Galil AR':'rifle','FAMAS':'rifle','SG 553':'rifle','AUG':'rifle','AWP':'sniper','SSG 08':'sniper','SCAR-20':'sniper','G3SG1':'sniper','Glock-18':'pistol','USP-S':'pistol','P2000':'pistol','P250':'pistol','Desert Eagle':'pistol','Five-SeveN':'pistol','Tec-9':'pistol','CZ75-Auto':'pistol','R8 Revolver':'pistol','Dual Berettas':'pistol','MAC-10':'smg','MP9':'smg','MP7':'smg','MP5-SD':'smg','UMP-45':'smg','PP-Bizon':'smg','P90':'smg','Nova':'shotgun','XM1014':'shotgun','Sawed-Off':'shotgun','MAG-7':'shotgun','M249':'mg','Negev':'mg'};
 const CATM={rifle:1.3,sniper:1.5,pistol:1,smg:.85,shotgun:.7,mg:.7};
@@ -848,9 +884,11 @@ function caseArt(c){
   ${deco}
   <rect x="18" y="36" width="78" height="46" rx="4" fill="url(#${id}p)"/>
   <ellipse class="cglow" cx="60" cy="36" rx="38" ry="8" fill="#ffe9b0"/>
-  <g class="clid"><path d="M14 36 L24 18 L102 18 L110 30 L104 36Z" fill="url(#${id}t)" stroke="#0a0c10" stroke-width="1.2" stroke-linejoin="round"/>
-  <rect x="24" y="22" width="76" height="3.5" style="fill:var(--acc)" opacity=".9"/>
-  <path d="M30 30 L96 30" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/></g>
+  <g class="clid"><path d="M96 28 L112 18 L112 28 L96 38Z" fill="${dark}" stroke="#0a0c10" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M18 28 L34 18 L112 18 L96 28Z" fill="url(#${id}t)" stroke="#0a0c10" stroke-width="1" stroke-linejoin="round"/>
+  <rect x="18" y="28" width="78" height="10" rx="2" fill="url(#${id}f)" stroke="#0a0c10" stroke-width="1.2"/>
+  <rect x="18" y="31" width="78" height="2.4" style="fill:var(--acc)" opacity=".9"/>
+  <path d="M18 28 H96" stroke="#fff" stroke-opacity=".25" stroke-width=".9"/></g>
   <rect x="20" y="38" width="8" height="6" rx="1" fill="url(#${id}s)"/><rect x="88" y="38" width="8" height="6" rx="1" fill="url(#${id}s)"/>
   <rect x="20" y="72" width="8" height="6" rx="1" fill="url(#${id}s)"/><rect x="88" y="72" width="8" height="6" rx="1" fill="url(#${id}s)"/>
   ${emb}
@@ -894,10 +932,10 @@ function marketTick(){
     const l=LOTS[i]; if(now-l.t<3500) continue;
     const ratio=l.price/fair(l.it);
     const p=ratio<.7?.35:ratio<.85?.22:ratio<.97?.1:ratio<1.05?.04:ratio<1.2?.012:.003;
-    if(rnd()<p){LOTS.splice(i,1); if(fair(l.it)>=40) logEv(`<em>${esc(pick(NAMES))}</em> купил ${esc(SKINS[l.it.sid].n)} за <em>${money(l.price)}</em>`);}
+    if(rnd()<p&&!lotBusy(l.id)){LOTS.splice(i,1); if(fair(l.it)>=40) logEv(`<em>${esc(pick(NAMES))}</em> купил ${esc(SKINS[l.it.sid].n)} за <em>${money(l.price)}</em>`);}
   }
   const add=ri(1,3); for(let i=0;i<add;i++){const l=genLot(); LOTS.push(l); if(l.price>=120&&rnd()<.5) logEv(`<em>${esc(l.seller.name)}</em> выставил ${esc(SKINS[l.it.sid].n)} за <em>${money(l.price)}</em>`)}
-  while(LOTS.length>72) LOTS.splice(ri(0,LOTS.length-1),1);
+  for(let k=LOTS.length-1;LOTS.length>72&&k>=0;k--) if(!lotBusy(LOTS[k].id)) LOTS.splice(k,1);
   // продажи твоих лотов
   for(const li of [...S.listings]){
     const it=getItem(li.iid); if(!it){S.listings=S.listings.filter(x=>x!==li);continue}
@@ -980,24 +1018,23 @@ function counterOffer(o,ask){
 
 /* ============ UI: основа ============ */
 const V={tab:'cases',caseId:null,capId:null,csec:'all',pl:'daily',gold:null,mnBet:1,mnM:3,up:{sel:[],money:0,tid:null,q:'',fil:'all',busy:false,opt:null,cfgOpen:false},con:{sel:[],gr:0},busy:false,mf:{q:'',cat:'all',sort:'new'},inf:{q:'',cat:'all',sort:'val'},cq:''};
-const TABS=[['cases','Кейсы'],['caps','Капсулы'],['inv','Инвентарь'],['market','Рынок'],['offers','Сообщения'],['up','Апгрейд'],['con','Контракты'],['play','Игры'],['profile','Профиль'],['guide','Гайд']];
+const TABS=[['cases','Кейсы'],['caps','Капсулы'],['inv','Инвентарь'],['market','Рынок'],['offers','Сообщения'],['up','Апгрейд'],['con','Контракты'],['play','Игры'],['profile','Профиль'],['promo','Промокод'],['guide','Гайд']];
 function toast(html,kind){const t=document.createElement('div');t.className='toast '+(kind||'');t.innerHTML=html;$('#toasts').appendChild(t);setTimeout(()=>{t.classList.add('out'); setTimeout(()=>t.remove(),400)},3800); [...$('#toasts').children].slice(0,-3).forEach(n=>n.remove())}
 function updTop(){
   if(!S) return;
   checkAch();
   $('#bal').textContent=money(S.balance);
-  $('#chip').innerHTML=`<span class="ava" style="background:${S.color}">${esc(S.mark)}</span><span>${esc(S.name)}</span>`;
+  $('#chip').innerHTML=`<span class="ava" style="background:${S.color}">${esc(S.mark)}</span><span>${esc(S.name)}</span>${S.dev?'<span class="devbadge">Разработчик</span>':''}`;
   $('#snd').textContent='Звук: '+(S.sound?'вкл':'выкл');
   const left=Math.max(0,S.bonusAt-Date.now()), b=$('#bonus');
-  b.disabled=left>0; b.textContent=left>0?`Бонус через ${Math.ceil(left/1000)}с`:'Бонус +$5';
+  b.disabled=left>0; b.textContent=left>0?`Бонус через ${Math.ceil(left/1000)}с`:'Бонус +'+money(5);
 }
 function updBadge(){const n=S.offers.filter(o=>o.state==='open').length; renderTabs(n)}
-const IC={cases:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',caps:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/>',inv:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',market:'<path d="M4 9h16l-1-5H5z"/><path d="M5 9v11h14V9"/>',offers:'<path d="M4 5h16v11H9l-5 4z"/>',up:'<path d="M12 4l7 8h-4v8H9v-8H5z"/>',con:'<path d="M5 8h10l-3-3M19 16H9l3 3"/>',play:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h4M10 10v4M15 11h.01M17 13h.01"/>',profile:'<circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 15-4 16 0"/>',guide:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>'};
+const IC={promo:'<path d="M3 9a2 2 0 0 0 0 6v2h18v-2a2 2 0 0 0 0-6V7H3z"/><path d="M14 7v10"/>',cases:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',caps:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/>',inv:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',market:'<path d="M4 9h16l-1-5H5z"/><path d="M5 9v11h14V9"/>',offers:'<path d="M4 5h16v11H9l-5 4z"/>',up:'<path d="M12 4l7 8h-4v8H9v-8H5z"/>',con:'<path d="M5 8h10l-3-3M19 16H9l3 3"/>',play:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h4M10 10v4M15 11h.01M17 13h.01"/>',profile:'<circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 15-4 16 0"/>',guide:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>'};
 const SECS_DEF=[['cases','Кейсы','Открывай кейсы и забирай скины'],['caps','Капсулы','Наклейки для оружия']];
 function renderTabs(n){
   if(n==null) n=S.offers.filter(o=>o.state==='open').length;
-  $('#secs').innerHTML=SECS_DEF.map(([k,l,d])=>`<button class="sec ${V.tab===k?'on':''}" data-tab="${k}" aria-label="${l}"><span class="sect">${l}</span><span class="secd">${d}</span></button>`).join('');
-  $('#tabs').innerHTML=TABS.filter(([k])=>k!=='cases'&&k!=='caps').map(([k,l])=>`<button class="tab ${V.tab===k?'on':''}" data-tab="${k}" aria-label="${l}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg><span>${l}</span>${k==='offers'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
+  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab ${V.tab===k?'on':''} ${k==='cases'||k==='caps'?'glow':''}" data-tab="${k}" aria-label="${l}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg><span>${l}</span>${k==='offers'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
 }
 
 const GCOL=['#b0c3d9','#5e98d9','#4b69ff','#8847ff','#eb4b4b'];
@@ -1063,16 +1100,17 @@ function renderView(){
   const v=$('#view');
   if(V.tab==='cases') v.innerHTML=V.caseId?caseScreen():casesList();
   else if(V.tab==='inv') v.innerHTML=invView();
-  else if(V.tab==='market'){v.innerHTML=marketView(); renderLots()}
+  else if(V.tab==='market'){ if(V.lchat){ v.innerHTML=lotChatHtml(V.lchat); const th=$('#thread'); if(th) th.scrollTop=th.scrollHeight; } else {v.innerHTML=marketView(); renderLots()} }
   else if(V.tab==='offers') renderOffers();
   else if(V.tab==='caps') v.innerHTML=capsView();
   else if(V.tab==='up'){v.innerHTML=upgradeView(); renderUp()}
   else if(V.tab==='con'){v.innerHTML=conView(); renderCon()}
   else if(V.tab==='play') renderPlay();
   else if(V.tab==='profile') v.innerHTML=profileView()+ideasOwnerHtml();
+  else if(V.tab==='promo') v.innerHTML=promoView();
   else v.innerHTML=guideView();
 }
-function setTab(t){V.tab=t; if(t!=='offers') V.dlg=null; if(t==='cases'&&!V.busy) V.caseId=null; if(t==='caps'&&!V.busy) V.capId=null; renderTabs(); renderView(); window.scrollTo({top:0})}
+function setTab(t){V.tab=t; V.lchat=null; if(t!=='offers') V.dlg=null; if(t==='cases'&&!V.busy) V.caseId=null; if(t==='caps'&&!V.busy) V.capId=null; renderTabs(); renderView(); window.scrollTo({top:0})}
 
 /* ---- кейсы ---- */
 function caseCard(c){return `<button class="case" data-case="${c.id}">${caseArt(c)}<div class="cn">${esc(c.name)}</div><div class="price">${money(casePrice(c)+KEY)}</div><div class="mute" style="font-size:12px">кейс ${money(casePrice(c))} + ключ ${money(KEY)}</div></button>`}
@@ -1096,7 +1134,7 @@ function caseScreen(){
   const sel=V.dropSel&&all.find(x=>x.id===String(V.dropSel)), selG=sel?sel.g:null;
   const chips=`<button class="${f==='all'?'on':''}" data-act="dropf" data-g="all">Все ${all.length}</button>`+[4,3,2,1,0].filter(g=>c.pools[g].length).map(g=>`<button class="${f===String(g)?'on':''}" data-act="dropf" data-g="${g}" style="--gc:var(--g${g})">${c.gemOnly&&g===4?'Blue Gem':GRADES[g].n} · ${c.pools[g].length}</button>`).join('');
   const tiles=list.map(x=>`<button class="dt ${sel&&sel.id===x.id?'on':''}" data-act="dropsel" data-sid="${x.id}" style="--gc:var(--g${x.g})" title="${esc(SKINS[x.id].w+' | '+SKINS[x.id].s)}">${art(SKINS[x.id])}${c.gemOnly&&x.g===4?'<i class="bgb">BLUE GEM</i>':''}</button>`).join('');
-  const info=sel?`<b>${esc(SKINS[sel.id].w)}</b> <span class="mute">${esc(SKINS[sel.id].s==='Vanilla'?'Классика':SKINS[sel.id].s)}</span> · <span style="color:var(--g${selG})">${c.gemOnly&&selG===4?'Blue Gem · от $'+BG_MIN:GRADES[selG].n}</span> · шанс ${(odds(c,selG)/c.pools[selG].length).toFixed(3)}%`:'<span class="mute">Нажми на скин, чтобы увидеть название и шанс</span>';
+  const info=sel?`<b>${esc(SKINS[sel.id].w)}</b> <span class="mute">${esc(SKINS[sel.id].s==='Vanilla'?'Классика':SKINS[sel.id].s)}</span> · <span style="color:var(--g${selG})">${c.gemOnly&&selG===4?'Blue Gem · от '+money(BG_MIN):GRADES[selG].n}</span> · шанс ${(odds(c,selG)/c.pools[selG].length).toFixed(3)}%`:'<span class="mute">Нажми на скин, чтобы увидеть название и шанс</span>';
   return `<div class="bar"><button class="btn" data-act="back">← Все кейсы</button><h2>${esc(c.name)}</h2></div>
   <div class="cut card"><div class="openrow"><div class="price" style="font-size:20px">${money(cost)}</div><span class="mute">кейс ${money(casePrice(c))} + ключ ${money(KEY)}</span>
   <button class="btn pri" data-act="open" ${V.busy?'disabled':''}>Открыть кейс</button>
@@ -1132,7 +1170,7 @@ function inspectModal(it,lot){
   const sk=SKINS[it.sid], b=breakdown(it), li=listingOf(it.id);
   let body=`<div class="mute" style="text-transform:uppercase;letter-spacing:.08em;font-size:12px">${GRADES[it.g].n}${sk.contra?' · особый':''}</div>
   <h2 style="padding-right:24px">${esc(sk.n)}${it.st?' <span class="st" style="font-size:16px">Трекер™</span>':''}</h2>
-  ${isBG(it)?`<div class="pill hot" style="margin:6px 0;font-size:14px">BLUE GEM · от $${BG_MIN}</div>`:''}
+  ${isBG(it)?`<div class="pill hot" style="margin:6px 0;font-size:14px">BLUE GEM · от ${money(BG_MIN)}</div>`:''}
   <div class="mart">${art(sk,it)}</div>${itemInfo(it)}
   <div class="row"><span class="mute">Без редких свойств</span><b class="num">${money(b.basic)}</b></div>${stkSlots(it,!!lot)}`;
   {
@@ -1146,12 +1184,12 @@ function inspectModal(it,lot){
   const appBtn='';
   let acts='';
   if(lot){
-    acts=`<span class="price" style="font-size:20px">${money(lot.price)}</span><button class="btn pri" data-act="buy" data-lot="${lot.id}">Купить</button>${appBtn}`;
+    acts=`<span class="price" style="font-size:20px">${money(lot.price)}</span><button class="btn pri" data-act="buy" data-lot="${lot.id}">Купить</button><button class="btn" data-act="lchat" data-lot="${lot.id}">Написать владельцу</button>${appBtn}`;
     body+=`<div class="row"><span class="mute">Продавец</span><b>${esc(lot.seller.name)}</b></div>`;
   } else if(li){
     acts=`<span class="pill listed">На рынке: ${money(li.price)}</span><button class="btn" data-act="unlist" data-id="${it.id}">Снять с продажи</button>${appBtn}`;
   } else {
-    acts=`<input type="number" id="lp" min="0.03" step="0.01" value="${b.basic.toFixed(2)}" aria-label="Цена лота"><button class="btn pri" data-act="list" data-id="${it.id}" style="font-size:16px;padding:8px 14px">Выставить</button>
+    acts=`<input type="number" id="lp" min="0.03" step="0.01" value="${toIn(b.basic)}" aria-label="Цена лота"><button class="btn pri" data-act="list" data-id="${it.id}" style="font-size:16px;padding:8px 14px">Выставить</button>
     <button class="btn bad" data-act="qsellask" data-id="${it.id}">Продать ${money(baseWear(it)*.6)}</button><button class="btn" data-act="keeptog" data-id="${it.id}">${it.keep?'Снять метку «Не продаю»':'Метка «Не продаю»'}</button>${appBtn}`;
   }
   body+=`<div class="actions">${acts}</div>${(!lot&&!li)?`<div class="mute" style="font-size:12px;margin-top:8px">Рыночная комиссия 5%. Бот-скупщик платит 60% оценки по износу и не видит ни float, ни паттерна.</div>`:''}`;
@@ -1280,18 +1318,108 @@ function renderOffers(){
   newIds.forEach(id=>V.seenOff.add(id));
 }
 
+/* ---- чат с владельцем лота на рынке ---- */
+const LCH={};
+const lotBusy=id=>!!(LCH[id]&&LCH[id].msgs.length&&!LCH[id].done);
+const VOWELS='аеёиоуыэюяaeiouy';
+const SELLER_HI=['Здравствуйте. Цена {p}. Что хотели уточнить?','Добрый день. Предмет в наличии, цена {p}. Спрашивайте по делу.','Здравствуйте. Цена {p}, торг возможен в разумных пределах.'];
+const cents=x=>Math.round(x*100)/100;
+const fillP=m=>(m.t||'').replace('{p}',m.v!=null?money(m.v):'').replace('{c}',m.w!=null?money(m.w):'');
+function lotChat(id){
+  let c=LCH[id];
+  if(!c){ const l=LOTS.find(x=>x.id===id); c=LCH[id]={msgs:[],cur:l?l.price:0,typing:false,done:null,seen:false};
+    if(l) c.msgs.push({me:false,t:pick(SELLER_HI),v:l.price}); }
+  return c;
+}
+function isNonsense(t){
+  if(/(.)\1{3,}/i.test(t)) return true;
+  if(!/[a-zа-яё]/i.test(t)) return true;
+  const words=t.toLowerCase().split(/[^a-zа-яё]+/).filter(Boolean);
+  return !words.some(w=>w.length>=2&&[...w].some(ch=>VOWELS.includes(ch))&&!/[bcdfghjklmnpqrstvwxz]{4}|[бвгджзклмнпрстфхцчшщ]{4}/i.test(w));
+}
+function parseOffer(t){
+  const m=t.replace(/\s/g,'').match(/\d+(?:[.,]\d+)?/); if(!m) return null;
+  const n=+m[0].replace(',','.'); if(!(n>0)) return null;
+  if(/₽|руб/i.test(t)) return n/RATE;
+  if(/\$|долл|usd/i.test(t)) return n;
+  return fromIn(n);
+}
+function lotReply(l,c,t){
+  const ask=l.price, it=l.it, sk=SKINS[it.sid], low=t.toLowerCase(), v=parseOffer(t);
+  if(v==null){
+    if(isNonsense(t)) return {t:'Я тут не шутки шучу.',leave:true};
+    if(/беру|давай|по рукам|договор|соглас|(^|\s)(ок|окей)(\s|$|[.!])/.test(low)){
+      if(!c.seen) return {t:'Сначала назовите цену, тогда и договоримся.'};
+      return {t:'По рукам. Оформляю.',deal:c.cur};
+    }
+    if(/продаёт|продает|продаете|продаешь|продаёшь|в продаже|есть ли|ещё есть|еще есть/.test(low)) return {t:'Да, продаю. Цена {p}. Предлагайте.',v:c.cur};
+    if(/откуда|с кейса|с рынка|где взял|где купил|как получил|источник|с маркета/.test(low)){
+      if(h32('src'+l.id)%2===0) return {t:pick(['С кейса. Выпал, открывал сам.','С кейса, бывает. Везучий был.'])};
+      return {t:pick(['Купил на рынке. Цена там известна.','С маркета взял, по нормальной цене.'])};
+    }
+    if(/float|флоат|паттерн|pattern|наклей|стикер|трекер|износ|состоян/.test(low)){
+      const d=sk.n+(it.st?' (Трекер™)':'')+', float '+it.f.toFixed(5)+', паттерн #'+it.seed+(it.sl&&it.sl.length?'. Наклейки: '+stkNames(it):'');
+      return {t:'Вот: '+d+'.'};
+    }
+    if(/привет|здравств|добрый|здарова|хай|hello|йо/.test(low)) return {t:pick(['Здравствуйте. Слушаю.','Добрый день. Что хотите уточнить?'])};
+    return {t:'Не понял. Если хотите купить, напишите свою цену цифрами, например 25.'};
+  }
+  if(v<=1) return {t:'За {p} это несерьёзно. Такой предмет за эти деньги я не продам.',v};
+  c.seen=true;
+  if(v>=c.cur) return {t:'По рукам, за {p}. Оформляю.',v:c.cur,deal:c.cur};
+  if(v>=c.cur*.9) return {t:'Ладно, за {p} согласен. Оформляю.',v,deal:v};
+  if(v>=ask*.6){ c.cur=cents(Math.max(v,c.cur*.93)); return {t:'Ниже {p} не отдам, предмет того стоит. Последнее предложение: если согласны, напишите «беру».',v:c.cur}; }
+  return {t:'За {p} не продам, это далеко от оценки. Предлагайте ближе к {c}.',v,w:c.cur};
+}
+function lotDeal(l,c,price){
+  if(LOTS.indexOf(l)<0){ c.done='gone'; saveSoon(); return }
+  if(S.balance<price){ c.msgs.push({me:false,t:'На {p} у вас не хватает денег. Пополните баланс и напишите снова.',v:price}); saveSoon(); return }
+  addBal(-price); LOTS=LOTS.filter(x=>x!==l); l.it.boughtFor=price; S.inv.push(l.it); S.xp+=Math.round(price); saveSoon();
+  c.done='sold'; c.final=price; c.msgs.push({me:false,t:'Перевод получен. Скин ваш, спасибо за сделку.'});
+  toast(`Куплено: ${esc(SKINS[l.it.sid].n)} за ${money(price)}`,'good'); beep(520,.1,.05,'triangle');
+}
+function lotSend(id,raw){
+  const l=LOTS.find(x=>x.id===id), c=lotChat(id), t=String(raw||'').trim().slice(0,300);
+  if(!t||c.typing||c.done) return;
+  c.msgs.push({me:true,t});
+  if(!l){ c.done='gone'; renderView(); return }
+  const rep=lotReply(l,c,t);
+  c.typing=true; renderView();
+  setTimeout(()=>{
+    c.typing=false; if(c.done) return;
+    c.msgs.push({me:false,t:rep.t,v:rep.v,w:rep.w});
+    if(rep.deal!=null) lotDeal(l,c,rep.deal);
+    if(rep.leave) c.done='left';
+    if(V.tab==='market'&&V.lchat===id) renderView();
+  },700+rnd()*500);
+  renderView();
+}
+function lotChatHtml(id){
+  const l=LOTS.find(x=>x.id===id), c=lotChat(id), it=l?l.it:null, sk=it?SKINS[it.sid]:null;
+  if(!l&&!c.done) c.done='gone';
+  const st=c.done==='sold'?'Сделка · '+money(c.final):c.done==='left'?'Продавец ушёл из чата':c.done==='gone'?'Лот уже продан, чат закрыт':'Цена '+money(l.price)+' · торг';
+  const closed=!!c.done, name=l?l.seller.name:'Продавец', hue=h32('seller'+id)%360;
+  return `<div class="bar"><button class="btn" data-act="lback">← Рынок</button></div>
+  <div class="cut card dlg">
+    <div class="dlg-top"><span class="ava big" style="background:hsl(${hue} 55% 55%)">${esc(name.charAt(0).toUpperCase())}</span><div style="min-width:0;flex:1"><b style="font-size:17px">${esc(name)}</b><div class="mute" style="font-size:12px">${st}</div></div></div>
+    ${it?`<div class="dlg-item">${art(sk,it)}<div style="min-width:0"><b>${esc(sk.n)}</b><div class="mute num" style="font-size:12px">float ${it.f.toFixed(4)}${it.st?' · Трекер™':''}</div></div></div>`:''}
+    <div class="thread" id="thread">${c.msgs.map(m=>`<div class="bub ${m.me?'me':''}">${esc(fillP(m))}</div>`).join('')}${c.typing?'<div class="bub typing"><i></i><i></i><i></i></div>':''}</div>
+    ${closed?'<div class="actions"><button class="btn" data-act="lback">Назад на рынок</button></div>':`<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><input id="lmsg" maxlength="300" placeholder="Напишите владельцу" aria-label="Сообщение владельцу" style="flex:1;min-width:0;width:100%;font-size:15px"><button class="btn sm pri" data-act="lsend">Отправить</button></div><div class="actions" style="margin-top:8px"><button class="btn sm good" data-act="lbuy">Купить ${money(l.price)}</button></div>`}
+  </div>`;
+}
+
 /* ---- профиль ---- */
 const TITLES=['Новичок','Игрок','Трейдер','Коллекционер','Магнат','Легенда'];
 function level(){const l=1+Math.floor(Math.sqrt(S.xp/40)); return {l,cur:S.xp-40*(l-1)*(l-1),need:40*l*l-40*(l-1)*(l-1)}}
 function profileView(){
   const L=level(), st=S.stats, tot=S.inv.reduce((s,i)=>s+shown(i),0), title=TITLES[Math.min(TITLES.length-1,Math.floor((L.l-1)/3))];
   return `<div class="cut card"><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span class="ava big" style="background:${S.color}">${esc(S.mark)}</span>
-  <div style="flex:1 1 240px;min-width:0"><div class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em">${title} · уровень ${L.l}</div><h2 style="overflow-wrap:anywhere">${esc(S.name)}</h2>
+  <div style="flex:1 1 240px;min-width:0"><div class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em">${title} · уровень ${L.l}</div><h2 style="overflow-wrap:anywhere">${esc(S.name)}${S.dev?' <span class="devbadge">Разработчик</span>':''}</h2>
   <div class="xp"><i style="width:${clamp(L.cur/L.need*100,2,100)}%"></i></div><div class="mute num" style="font-size:12px">${L.cur} / ${L.need} XP</div></div></div>
   <div class="actions"><input id="pname" maxlength="20" value="${esc(S.name)}" aria-label="Имя" style="width:200px"><button class="btn" data-act="rename">Сменить имя</button></div>
   <div class="swatches" role="group" aria-label="Цвет аватара">${COLORS.map(c=>`<button class="sw ${S.color===c?'on':''}" style="background:${c}" data-color="${c}" aria-label="Цвет ${c}"></button>`).join('')}</div></div>
   <div class="stats">
-   <div class="stat"><div class="k">Баланс</div><div class="v">${money(S.balance)}</div></div>
+   <div class="stat"><div class="k">Баланс</div><div class="v">${money(S.balance)}</div></div><div class="stat"><div class="k">Курс ЦБ РФ</div><div class="v">$1 = ${RATE} ₽</div></div>
    <div class="stat"><div class="k">Инвентарь (по износу)</div><div class="v">${money(tot)}</div></div>
    <div class="stat"><div class="k">Кейсов открыто</div><div class="v">${st.opened}</div></div>
    <div class="stat"><div class="k">Потрачено на кейсы</div><div class="v">${money(st.spent)}</div></div>
@@ -1375,8 +1503,10 @@ function tile(it,o={}){
   <div class="tm"><span class="num mute">${WEARS[w][0]} ${it.f.toFixed(4)}</span>${o.listed?'<span class="pill listed">лот</span>':''}${it.keep?'<span class="pill">Не продаю</span>':''}</div>
   <div class="tm"><span class="num mute">#${it.seed}</span>${sl.length?`<span class="sdots">${sl.map(k=>stkMini(k)).join('')}</span>`:''}${o.price!=null?`<span class="tp">${''}${money(o.price)}</span>`:''}</div></button>`;
 }
+const fmtCh=c=>{const p=c*100; return (p<1&&p>0?'<1':p.toFixed(p>=10?0:1))+'%'};
+const chanceFor=s=>{const raw=upInvested(); return raw>0?clamp(raw/s.base,0,.75):-1};
 function skinTile(sk,o={}){
-  return `<button class="tile g${sk.g} ${o.sel?'sel':''}" data-act="${o.act}" data-sid="${sk.id}">${art(sk)}<div class="tn">${esc(sk.w)}</div><div class="ts">${esc(sk.s==='Vanilla'?'Классика':sk.s)}</div><div class="tm"><span class="num mute">${o.ratio?'×'+o.ratio.toFixed(1):''}</span><span class="tp">${money(sk.base)}</span></div></button>`;
+  return `<button class="tile g${sk.g} ${o.sel?'sel':''}" data-act="${o.act}" data-sid="${sk.id}">${art(sk)}<div class="tn">${esc(sk.w)}</div><div class="ts">${esc(sk.s==='Vanilla'?'Классика':sk.s)}</div><div class="tm"><span class="num mute">${o.ch!=null?(o.ch<0?'шанс —':'шанс '+fmtCh(o.ch)):(o.ratio?'×'+o.ratio.toFixed(1):'')}</span><span class="tp">${money(sk.base)}</span></div></button>`;
 }
 
 /* ============ рулетка (общая) и открытие ============ */
@@ -1498,14 +1628,26 @@ const upInvested=()=>S.inv.filter(i=>V.up.sel.includes(i.id)).reduce((s,i)=>s+ba
 function upBase(){const u=V.up; if(u.tid==null) return 0; if(u.opt) return u.opt.t==='p'?u.opt.v/100:Math.min(.75,1/u.opt.v); return clamp(upInvested()/SKINS[u.tid].base,0,.75)}
 function upChance(){return upBase()}
 function upgradeView(){
-  return `<div class="bar"><h2>Апгрейд</h2><span class="mute">Вложи предметы и деньги, выбери цель подороже. Шанс = вложено ÷ цена цели. Максимум 75%.</span></div>
-  <div class="cut card" id="upinfo"></div>
-  <div class="col2" ${S.pot?'hidden':''} style="margin-top:14px"><div class="cut card"><h3>Вкладываешь</h3>
-  <div class="bar" style="margin:8px 0"><label class="opt" for="upm">+ $ с баланса</label><input type="number" id="upm" min="0" step="0.5" value="${V.up.money||''}" placeholder="0" style="width:110px"><button class="btn sm" data-act="upclear">Сбросить</button></div><div class="grid" id="upitems"></div></div>
-  <div class="cut card"><h3>Цель</h3><div class="bar" style="margin:8px 0"><input type="search" id="upq" placeholder="Поиск скина" value="${esc(V.up.q)}" aria-label="Поиск цели"><select id="upf" aria-label="Цена цели">${FILS.map(([k,l])=>`<option value="${k}" ${V.up.fil===k?'selected':''}>${l}</option>`).join('')}</select></div><div class="grid" id="uptargets"></div></div></div>
+  return `<div class="bar"><h2>Апгрейд</h2><button class="btn pri" data-act="upadd">Добавить скин</button></div>
+  <div class="cut card" ${S.pot?'hidden':''}><div class="bar" style="margin:4px 0 8px"><label class="opt" for="upm">+ ${cSym()} с баланса</label><input type="number" id="upm" min="0" step="0.5" value="${V.up.money?toIn(V.up.money):''}" placeholder="0" style="width:110px"><button class="btn sm" data-act="upclear">Сбросить</button></div><div class="upfrom"><div class="upselrow" id="upselrow"></div><div class="upar" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M4 25 C 15 5, 37 5, 48 17" fill="none" stroke="#e5484d" stroke-width="3.6" stroke-linecap="round"/><path d="M39 10 L49 17 L41 27" fill="none" stroke="#e5484d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="upslot" id="upt-slot"></div></div></div>
+  <div class="cut card" id="upinfo" style="margin-top:14px"></div>
   <div id="upstreak" style="margin-top:14px"></div>`;
 }
-function renderUp(){renderUpInfo(); renderUpItems(); renderUpTargets()}
+function upSelHtml(){
+  const items=S.inv.filter(i=>V.up.sel.includes(i.id));
+  if(!items.length) return '<span class="mute" style="font-size:13px">Скины не выбраны. Нажми «Добавить скин», чтобы вложить.</span>';
+  return items.map(i=>tile(i,{price:baseWear(i),act:'upsel',sel:true})).join('');
+}
+function renderUpSel(){const b=$('#upselrow'); if(b) b.innerHTML=upSelHtml()}
+function upAddOpen(){
+  openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Добавить скин</h2><p class="mute" style="font-size:13px">Нажми на скин, чтобы вложить. Повторное нажатие убирает.</p><div class="grid" id="upitems" style="margin-top:10px"></div><div class="actions" style="margin-top:12px"><button class="btn pri" data-act="close">Готово</button></div></div>`);
+  renderUpItems();
+}
+function tgtOpen(){
+  openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Выбери скин</h2><div class="bar" style="margin:8px 0"><input type="search" id="upq" placeholder="Поиск скина" value="${esc(V.up.q)}" aria-label="Поиск цели"><select id="upf" aria-label="Цена цели">${FILS.map(([k,l])=>`<option value="${k}" ${V.up.fil===k?'selected':''}>${l}</option>`).join('')}</select></div><div class="grid" id="uptargets"></div></div>`);
+  renderUpTargets();
+}
+function renderUp(){renderUpSel(); renderUpInfo(); renderUpItems(); renderUpTargets()}
 function renderUpItems(){
   const box=$('#upitems'); if(!box) return;
   const a=S.inv.slice().sort((x,y)=>baseWear(y)-baseWear(x));
@@ -1519,7 +1661,7 @@ function renderUpTargets(){
   else a.sort((x,y)=>Math.abs(Math.log(x.base/(inv*2)))-Math.abs(Math.log(y.base/(inv*2))));
   const more=a.length-48; a=a.slice(0,48);
   if(u.fil!=='all'||!q) a.sort((x,y)=>x.base-y.base);
-  box.innerHTML=a.map(s=>skinTile(s,{act:'uptgt',sel:u.tid===s.id,ratio:s.base/inv})).join('')||'<div class="empty">Ничего не найдено</div>';
+  box.innerHTML=a.map(s=>skinTile(s,{act:'uptgt',sel:u.tid===s.id,ch:chanceFor(s)})).join('')||'<div class="empty">Ничего не найдено</div>';
   if(more>0) box.insertAdjacentHTML('beforeend',`<div class="mute" style="grid-column:1/-1;font-size:12px">Показано 48, ещё ${more}. Уточни поиск.</div>`);
 }
 function upSpin(){
@@ -1759,7 +1901,7 @@ function renderMines(){
   }
   const banner=g&&g.over?(g.res==='win'?`<div class="pill listed" style="margin:8px 0">Выигрыш ${money(g.payout)} (×${g.mult.toFixed(2)})</div>`:'<div class="pill hot" style="margin:8px 0;border-color:var(--bad);color:var(--bad)">Мина! Ставка сгорела</div>'):'';
   b.innerHTML=`<div class="cut card"><div class="mute">Открывай клетки и обходи мины. Чем больше мин и открытых клеток, тем выше множитель. Забирай выигрыш в любой момент. Комиссия 3%.</div>
-  <div class="bar" style="margin-top:12px">${active?`<span class="mute">Ставка <b class="num" style="color:var(--fg)">${money(g.bet)}</b> · мин ${g.m}</span>`:`<label class="opt" for="mnbet">Ставка $</label><input type="number" id="mnbet" min="0.1" step="0.1" value="${V.mnBet}" style="width:100px"><button class="btn sm" data-act="mnhalf">½</button><button class="btn sm" data-act="mndbl">×2</button><button class="btn sm" data-act="mnmax">Макс</button><label class="opt" for="mnm">Мин</label><select id="mnm">${[1,2,3,5,8,10,15,20,24].map(n=>`<option value="${n}" ${V.mnM===n?'selected':''}>${n}</option>`).join('')}</select><button class="btn pri" data-act="mnstart">Играть</button>`}
+  <div class="bar" style="margin-top:12px">${active?`<span class="mute">Ставка <b class="num" style="color:var(--fg)">${money(g.bet)}</b> · мин ${g.m}</span>`:`<label class="opt" for="mnbet">Ставка ${cSym()}</label><input type="number" id="mnbet" min="0.1" step="0.1" value="${toIn(V.mnBet)}" style="width:100px"><button class="btn sm" data-act="mnhalf">½</button><button class="btn sm" data-act="mndbl">×2</button><button class="btn sm" data-act="mnmax">Макс</button><label class="opt" for="mnm">Мин</label><select id="mnm">${[1,2,3,5,8,10,15,20,24].map(n=>`<option value="${n}" ${V.mnM===n?'selected':''}>${n}</option>`).join('')}</select><button class="btn pri" data-act="mnstart">Играть</button>`}
   ${active?`<button class="btn pri" data-act="mncash" ${k?'':'disabled'}>Забрать ${money(g.bet*cur)}</button>`:''}</div>
   ${active?`<div class="row"><span class="mute">Множитель</span><b class="num">×${cur.toFixed(2)}</b></div><div class="row"><span class="mute">Следующая клетка</span><b class="num">${nxt?'×'+nxt.toFixed(2):'—'}</b></div>`:`<div class="row"><span class="mute">Первая клетка при ${V.mnM} минах</span><b class="num">×${mnMult(V.mnM,1).toFixed(2)}</b></div>`}
   ${banner}<div class="mngrid">${cells}</div>
@@ -1791,11 +1933,21 @@ const UPZ=.04;
 function inWin(th,ch){const d=Math.abs(((th-180)%360+540)%360-180); return d<=ch*180}
 function inZone(th,z){const d=Math.abs(((th+180)%360+360)%360-180); return d<=z.zw*180}
 function upZone(){return {zs:360-UPZ*180,zw:UPZ}}
+const ARROW_SHAPES={tri:'M110 28 L99 3 L121 3Z',needle:'M108 30 L110 2 L112 30Z',diamond:'M110 32 L102 16 L110 2 L118 16Z',arrow:'M110 30 L100 14 L106 14 L106 2 L114 2 L114 14 L120 14Z'};
+const ARROW_NAMES={tri:'Треугольник',needle:'Игла',diamond:'Ромб',arrow:'Стрелка'};
+const ARROW_COLORS=['#f2a33a','#ff4d6d','#4bd37a','#4b8bff','#b583ff','#ffffff'];
+const arrowCfg=()=>(S&&S.arrow)||{c:'#f2a33a',s:'tri'};
+function arrowHtml(){
+  const a=arrowCfg();
+  return `<div class="arrowset"><div class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em">Стрелка</div>
+  <div class="chips">${Object.keys(ARROW_SHAPES).map(k=>`<button class="chipf ${a.s===k?'on':''}" data-act="arrs" data-v="${k}">${ARROW_NAMES[k]}</button>`).join('')}</div>
+  <div class="chips">${ARROW_COLORS.map(c=>`<button class="sw ${a.c===c?'on':''}" style="background:${c}" data-act="arrc" data-v="${c}" aria-label="Цвет стрелки"></button>`).join('')}</div></div>`;
+}
 function ringHtml(ch,z,mid,cap){
   const C=2*Math.PI*90, arc=(len,a0,w,col)=>`<circle cx="110" cy="110" r="90" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${(len*C).toFixed(2)} ${C.toFixed(2)}" transform="rotate(${(a0-90).toFixed(2)} 110 110)"/>`;
   const a0=180-ch*180;
   const ticks=Array.from({length:60},(_,i)=>{const a=i*Math.PI/30, big=!(i%5), r1=104, r2=big?110:107; return `<line x1="${(110+r1*Math.sin(a)).toFixed(2)}" y1="${(110-r1*Math.cos(a)).toFixed(2)}" x2="${(110+r2*Math.sin(a)).toFixed(2)}" y2="${(110-r2*Math.cos(a)).toFixed(2)}" stroke="${big?'var(--acc)':'var(--fg)'}" stroke-opacity="${big?.9:.3}" stroke-width="${big?1.6:1}"/>`}).join('');
-  return `<div class="wheel"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><radialGradient id="rgl"><stop offset=".62" style="stop-color:var(--acc)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity=".3"/></radialGradient><linearGradient id="rgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><circle cx="110" cy="110" r="108" fill="url(#rgl)"/>${ticks}<g id="ringstatic"><circle cx="110" cy="110" r="90" fill="none" stroke="var(--panel2)" stroke-width="22"/><circle cx="110" cy="110" r="90" fill="none" stroke="url(#rgs)" stroke-width="22"/>${ch>0?arc(ch,a0,22,'#4b8bff'):''}${z?arc(z.zw,z.zs,32,'#06080b')+arc(z.zw,z.zs,26,'var(--good)'):''}</g><g id="ptr" style="transform-origin:110px 110px"><path d="M110 28 L99 3 L121 3Z" fill="var(--acc)" stroke="#000" stroke-width="1"/></g></svg><div class="wc"><div>${mid}<small>${cap||'шанс'}</small></div></div></div>`;
+  return `<div class="wheel"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><radialGradient id="rgl"><stop offset=".62" style="stop-color:var(--acc)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity=".3"/></radialGradient><linearGradient id="rgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><circle cx="110" cy="110" r="108" fill="url(#rgl)"/>${ticks}<g id="ringstatic"><circle cx="110" cy="110" r="90" fill="none" stroke="var(--panel2)" stroke-width="22"/><circle cx="110" cy="110" r="90" fill="none" stroke="url(#rgs)" stroke-width="22"/>${ch>0?arc(ch,a0,22,'#4b8bff'):''}${z?arc(z.zw,z.zs,32,'#06080b')+arc(z.zw,z.zs,26,'var(--good)'):''}</g><g id="ptr" style="transform-origin:110px 110px"><path d="${ARROW_SHAPES[arrowCfg().s]||ARROW_SHAPES.tri}" style="fill:${arrowCfg().c}" stroke="#000" stroke-width="1"/></g></svg><div class="wc"><div>${mid}<small>${cap||'шанс'}</small></div></div></div>`;
 }
 function spinRing(th,cb){
   const ring=$('#ptr'); ring.style.transition='none'; ring.style.transform='rotate(0deg)';
@@ -1866,6 +2018,10 @@ function optsHtml(){
   <div class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em">Шанс</div><div class="chips">${ps||'<span class="mute" style="font-size:13px">нет вариантов, включи в настройках</span>'}</div>
   <div class="actions"><button class="btn sm" data-act="upcfg">${u.cfgOpen?'Скрыть настройки':'Настройки вариантов'}</button></div>${cfg}</div>`;
 }
+function tgtCardHtml(t,inv){
+  const ch=t&&inv>0?clamp(inv/t.base,0,.75):-1;
+  return `<button class="upt" data-act="tgtopen" aria-label="Выбрать скин">${t?art(t)+`<div class="tn">${esc(t.w)}</div><div class="ts">${esc(t.s==='Vanilla'?'Классика':t.s)}</div><div class="tp">${money(t.base)}</div><div class="num" style="font-size:12px">${ch<0?'шанс —':'шанс '+fmtCh(ch)}</div>`:'<div class="upt-empty">Выбрать скин</div>'}<div class="mute" style="font-size:10px">нажми, чтобы сменить</div></button>`;
+}
 function renderUpInfo(){
   const box=$('#upinfo'); if(!box) return;
   if(S.pot){box.innerHTML=potPanel(); const us=$('#upstreak'); if(us) us.innerHTML=streakHtml(upZone()); return}
@@ -1874,10 +2030,11 @@ function renderUpInfo(){
   const endMid=u.endN!=null?'x'+(u.endN+1)+' streak':null;
   const ok=t&&inv>0&&upBase()>=.01&&!u.busy&&!S.pot;
   box.innerHTML=`<div class="upgrid">${endMid?ringHtml(ch,z,endMid,'стрик закрыт'):ringHtml(ch,z,(ch*100).toFixed(1)+'%')}
-  <div style="min-width:0"><div class="row"><span class="mute">Вложено</span><b class="num">${money(inv)} <span class="mute" style="font-weight:400">(${u.sel.length} предм.${u.money>0?' + $':''})</span></b></div>
-  <div class="row"><span class="mute">Цель</span><b>${t?esc(t.n)+' · '+money(t.base):'не выбрана'}</b></div>
+  <div class="upspinwrap"><button class="btn pri" data-act="upspin" ${ok?'':'disabled'}>Крутить</button></div>
+  <div style="min-width:0"><div class="row"><span class="mute">Вложено</span><b class="num">${money(inv)} <span class="mute" style="font-weight:400">(${u.sel.length} предм.${u.money>0?' + '+cSym():''})</span></b></div>
   <div class="row"><span class="mute">Множитель</span><b class="num">${t&&inv>0?'×'+(t.base/inv).toFixed(2):'—'}</b></div>
-  ${optsHtml()}<div class="actions"><button class="btn pri" data-act="upspin" ${ok?'':'disabled'}>Крутить</button><span class="mute" style="font-size:12px">Предметы оцениваются по износу, без float, паттерна и наклеек. Цель выдаётся со случайным float.</span></div></div></div>`;
+  ${optsHtml()}${arrowHtml()}<div class="actions"><span class="mute" style="font-size:12px">Предметы оцениваются по износу, без float, паттерна и наклеек. Цель выдаётся со случайным float.</span></div></div></div>`;
+  const sl=$('#upt-slot'); if(sl) sl.innerHTML=tgtCardHtml(t,inv);
   const us=$('#upstreak'); if(us) us.innerHTML=streakHtml(z);
 }
 function specialCard(){return `<div class="cut card"><h3>Особые номера</h3><p>Номер предмета влияет на цену. Номера 777, 77, 1000, 7, 420, 69 и 1 ценятся коллекционерами: #777 даёт ×4 к цене паттерна, #77 ×2, #1000 ×1.8. Такие предметы помечаются «коллекционный», и коллекционеры пишут за ними первыми.</p><p>Топ-дроп срабатывает и на обычные предметы, если дроп стоит больше чем в 2 раза дороже цены кейса.</p></div>`}
@@ -1922,7 +2079,7 @@ async function sendIdea(){
 }
 function ideasOwnerHtml(){
   if(!OWNER) return '';
-  const dev=`<div class="cut card" style="margin-top:14px"><h3>Панель разработчика</h3><p class="mute" style="font-size:12px">Видишь только ты, как владелец игры</p><div class="bar" style="margin:8px 0"><input type="number" id="devamt" min="1" step="1" placeholder="Сумма, $" style="width:140px" aria-label="Сумма"><button class="btn sm" data-act="devgive">Выдать себе</button></div></div>`;
+  const dev=`<div class="cut card" style="margin-top:14px"><h3>Панель разработчика</h3><p class="mute" style="font-size:12px">Видишь только ты, как владелец игры</p><div class="bar" style="margin:8px 0"><input type="number" id="devamt" min="1" step="1" placeholder="Сумма, ${cSym()}" style="width:140px" aria-label="Сумма"><button class="btn sm" data-act="devgive">Выдать себе</button></div></div>`;
   if(!IDEAS) return dev+`<div class="cut card" style="margin-top:14px"><h3>Идеи игроков</h3><p class="mute">Загружаю…</p></div>`;
   const all=[]; IDEAS.forEach((p,i)=>p.items.forEach(x=>all.push({t:x.t,at:x.at||0,n:i+1})));
   all.sort((a,b)=>b.at-a.at);
@@ -1960,7 +2117,11 @@ document.addEventListener('click',e=>{
       if(V.scr!==key){V.scr=key; inspectModal(it,null); break}
       V.scr=null; const k=(it.sl||[])[slot]; if(k==null) break; it.sl.splice(slot,1); saveSoon(); toast(`${esc(stN(STK[k]))} снята и уничтожена`); inspectModal(it,null); break}
     case 'upsel': {const u=V.up; if(u.busy) break; const i=u.sel.indexOf(id); if(i>=0) u.sel.splice(i,1); else u.sel.push(id); renderUp(); break}
-    case 'uptgt': {if(V.up.busy) break; V.up.tid=+el.dataset.sid; V.up.opt=null; renderUpInfo(); renderUpTargets(); break}
+    case 'arrs': S.arrow={...arrowCfg(), s:el.dataset.v}; saveSoon(); renderUpInfo(); break;
+    case 'arrc': S.arrow={...arrowCfg(), c:el.dataset.v}; saveSoon(); renderUpInfo(); break;
+    case 'uptgt': {if(V.up.busy) break; V.up.tid=+el.dataset.sid; V.up.opt=null; closeModal(); renderUpInfo(); break}
+    case 'upadd': {if(V.up.busy||S.pot) break; upAddOpen(); break}
+    case 'tgtopen': {if(V.up.busy||S.pot) break; tgtOpen(); break}
     case 'upx': case 'upp': {if(V.up.busy) break; V.up.opt={t:el.dataset.act==='upx'?'x':'p', v:+el.dataset.v}; renderUpInfo(); renderUpTargets(); break}
     case 'upcfg': V.up.cfgOpen=!V.up.cfgOpen; renderUpInfo(); break;
     case 'upspin': upSpin(); break;
@@ -1993,9 +2154,9 @@ document.addEventListener('click',e=>{
     case 'mnstart': mnStart(); break;
     case 'mncash': mnCash(); break;
     case 'mnpick': mnPick(+el.dataset.i); break;
-    case 'mnhalf': {V.mnBet=Math.max(.1,+(V.mnBet/2).toFixed(2)); const i=$('#mnbet'); if(i) i.value=V.mnBet; break}
-    case 'mndbl': {V.mnBet=+Math.min(S.balance,V.mnBet*2).toFixed(2); const i=$('#mnbet'); if(i) i.value=V.mnBet; break}
-    case 'mnmax': {V.mnBet=+S.balance.toFixed(2); const i=$('#mnbet'); if(i) i.value=V.mnBet; break}
+    case 'mnhalf': {V.mnBet=Math.max(.1,+(V.mnBet/2).toFixed(2)); const i=$('#mnbet'); if(i) i.value=toIn(V.mnBet); break}
+    case 'mndbl': {V.mnBet=+Math.min(S.balance,V.mnBet*2).toFixed(2); const i=$('#mnbet'); if(i) i.value=toIn(V.mnBet); break}
+    case 'mnmax': {V.mnBet=+S.balance.toFixed(2); const i=$('#mnbet'); if(i) i.value=toIn(V.mnBet); break}
     case 'open': openCase(); break;
     case 'close': closeM(); break;
     case 'ideasend': sendIdea(); break;
@@ -2003,7 +2164,7 @@ document.addEventListener('click',e=>{
     case 'logclaim': { const r=loginClaim(); if(r){ toast('Серия входов: '+r.n+' дн., бонус '+money(r.amt),'good'); renderView() } break }
     case 'achclaim': {const A=achDefs().find(x=>x.id===el.dataset.ach); if(!A||!S.ach.done[A.id]||S.ach.claimed[A.id]) break; S.ach.claimed[A.id]=1; saveSoon(); addBal(A.r); toast(`Достижение «${A.n}»: +${money(A.r)}`,'good'); renderView(); break}
     case 'colsec': V.colSec=el.dataset.cs; renderView(); break;
-    case 'devgive': {const v=Math.floor(+(($('#devamt')||{}).value)); if(!(v>0)){toast('Введи сумму больше нуля','bad'); break} addBal(v); toast(`Выдано ${money(v)}`,'good'); renderView(); break}
+    case 'devgive': {const v=Math.floor(fromIn(+(($('#devamt')||{}).value))); if(!(v>0)){toast('Введи сумму больше нуля','bad'); break} addBal(v); toast(`Выдано ${money(v)}`,'good'); renderView(); break}
     case 'again': closeModal(); if(V.tab==='cases'&&V.caseId) openCase(); else if(V.tab==='caps'&&V.capId) openCap(); break;
     case 'inspect': {const it=getItem(id); if(it) inspectModal(it,null); break}
     case 'lot': {const l=LOTS.find(x=>x.id===+el.dataset.lot); if(l) inspectModal(l.it,l); else toast('Лот уже купили'); break}
@@ -2015,7 +2176,7 @@ document.addEventListener('click',e=>{
       addBal(-l.price); LOTS=LOTS.filter(x=>x!==l); l.it.boughtFor=l.price; S.inv.push(l.it); S.xp+=Math.round(l.price); saveSoon();
       toast(`Куплено: ${esc(SKINS[l.it.sid].n)} за ${money(l.price)}`,'good'); beep(520,.1,.05,'triangle'); closeModal(); if(V.tab==='market') renderLots(); break}
     case 'list': {
-      const it=getItem(id), p=+$('#lp').value; if(!it||!(p>=.03)){toast('Укажи цену от $0.03','bad');break}
+      const it=getItem(id), p=fromIn(+$('#lp').value); if(!it||!(p>=.03)){toast('Укажи цену от '+money(.03),'bad');break}
       S.listings.push({iid:id,price:+p.toFixed(2)}); saveSoon(); toast(`Выставлено за ${money(p)}`); closeModal(); renderView(); break}
     case 'unlist': S.listings=S.listings.filter(l=>l.iid!==id); saveSoon(); closeModal(); renderView(); break;
     case 'qsellask': {const it=getItem(id); if(!it) break; confirmSell(esc(SKINS[it.sid].n), +(baseWear(it)*.6).toFixed(2), 'qsell', id); break}
@@ -2024,7 +2185,7 @@ document.addEventListener('click',e=>{
     case 'qsell': {const it=getItem(id); if(!it) break; const p=+(baseWear(it)*.6).toFixed(2); removeItem(id); addBal(p); S.stats.earned+=p; S.stats.sold++; toast(`Бот выкупил за ${money(p)}`,'good'); closeModal(); renderView(); break}
     case 'junk': {let sum=0,n=0; S.inv.filter(i=>!listingOf(i.id)&&baseWear(i)<.5&&fair(i)<.5&&!isHot(i)&&!i.keep).forEach(i=>{sum+=baseWear(i)*.6;n++; removeItem(i.id)}); sum=+sum.toFixed(2); addBal(sum); S.stats.earned+=sum; toast(`Продано ${n} предметов за ${money(sum)}`,'good'); renderView(); break}
     case 'accept': {const o=S.offers.find(x=>x.id===+el.dataset.oid); if(o&&o.state==='open'){sellTo(o,o.cur); renderView()} break}
-    case 'counter': {const o=S.offers.find(x=>x.id===+el.dataset.oid), inp=$(`input[data-ci="${el.dataset.oid}"]`); if(o&&inp) counterOffer(o,inp.value); break}
+    case 'counter': {const o=S.offers.find(x=>x.id===+el.dataset.oid), inp=$(`input[data-ci="${el.dataset.oid}"]`); if(o&&inp) counterOffer(o,String(fromIn(+inp.value))); break}
     case 'decline': {const o=S.offers.find(x=>x.id===+el.dataset.oid); if(o){
       const it=getItem(o.iid);
       if(it&&!o.rescued&&(o.type==='collector'||o.type==='whale')&&rnd()<.4){
@@ -2033,12 +2194,33 @@ document.addEventListener('click',e=>{
         o.msgs.push({me:false,t:pick(['Подожди! Мне правда нужен этот предмет. Заберу за '+money(X)+'.','Не уходи. Для коллекции он бесценен, отдам за '+money(X)+'.','Ладно, назови цену сам... Ну хорошо, '+money(X)+' и ни копейки больше.'])});
         saveSoon(); toast(`${esc(o.buyer)} передумал: ${money(X)} за ${esc(SKINS[it.sid].n)}`,'good'); beep(880,.09,.04,'triangle'); renderView(); break}
       closeOffer(o,'declined','Ок, если передумаешь, пиши.'); updBadge(); saveSoon(); renderView()} break}
+    case 'lchat': {const l=LOTS.find(x=>x.id===+el.dataset.lot); if(!l){toast('Лот уже купили','bad'); closeModal(); break} closeModal(); V.lchat=l.id; lotChat(l.id); renderView(); window.scrollTo({top:0}); break}
+    case 'lback': V.lchat=null; renderView(); break;
+    case 'lsend': lotSend(V.lchat, ($('#lmsg')||{}).value); break;
+    case 'lbuy': {const l=LOTS.find(x=>x.id===V.lchat); if(l){ lotDeal(l,lotChat(l.id),l.price); renderView() } else renderView(); break}
     case 'opendlg': V.dlg=+el.dataset.oid; renderView(); window.scrollTo({top:0}); break;
     case 'dlgback': V.dlg=null; renderView(); break;
     case 'dlg': dlgAnswer(+el.dataset.oid, el.dataset.k); break;
     case 'dismiss': S.offers=S.offers.filter(x=>x.id!==+el.dataset.oid); saveSoon(); renderView(); break;
     case 'rename': {const n=$('#pname').value.trim().slice(0,20); if(n){S.name=n; S.mark=n.charAt(0).toUpperCase(); saveSoon(); updTop(); renderView(); toast('Имя обновлено','good')} break}
+    case 'cur': S.cur=isRub()?'usd':'rub'; saveSoon(); updTop(); renderView(); toast(isRub()?'Валюта: рубли, курс ЦБ 83.48 ₽':'Валюта: доллары','good'); break;
     case 'fast': S.fast=!S.fast; saveSoon(); renderView(); break;
+    case 'devpwgo': { const pw=($('#devpw')||{}).value||''; if(pw===DEV_PW){ S.dev=true; saveSoon(); updTop(); toast('Вы вошли в меню разработчика','good'); devMenuOpen(); } else toast('Неверный пароль','bad'); break }
+    case 'devmenu': devMenuOpen(); break;
+    case 'devpromo': devPromoOpen(); break;
+    case 'devpromogen': {
+      const code=(($('#pcode')||{}).value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+      const reward=fromIn(+(($('#prew')||{}).value)), uses=Math.floor(+(($('#puses')||{}).value));
+      if(code.length<3){ toast('Текст промокода: минимум 3 латинских буквы или цифры','bad'); break }
+      if(!(reward>0)){ toast('Укажи награду больше нуля','bad'); break }
+      if(!(uses>=1)){ toast('Количество использований: минимум 1','bad'); break }
+      const cents=Math.round(reward*100), key=code+'-'+cents+'-'+uses+'-'+promoCheck(code,cents,uses);
+      if(fbOn()){ fbCreatePromo(key,cents,uses).then(ok=>{ if(!ok){ toast('Не удалось создать на сервере: такой ключ уже есть или нет связи','bad'); return } devPromoShow(key,cents,uses,true) }).catch(()=>toast('Нет связи с сервером','bad')); break }
+      devPromoShow(key,cents,uses,false);
+      break }
+    case 'copykey': { const i=$('#pkeyout'); if(!i) break; i.select(); try{ navigator.clipboard.writeText(i.value).then(()=>toast('Скопировано','good'),()=>{document.execCommand('copy'); toast('Скопировано','good')}) }catch(err){ document.execCommand('copy'); toast('Скопировано','good') } break }
+    case 'devexit': S.dev=false; saveSoon(); updTop(); closeModal(); renderView(); toast('Режим разработчика выключен'); break;
+    case 'promoact': { (async()=>{ const r=await promoUse(($('#pkey')||{}).value); V.promoMsg=r.t; if(r.ok) toast(r.t,'good'); saveSoon(); if(V.tab==='promo') renderView(); updTop() })(); break }
     case 'zerobal': {
       if(!OWNER) break;
       if(V.zeroAsk){V.zeroAsk=false; S.balance=0; saveSoon(); updTop(); toast('Баланс обнулён','good'); renderView()}
@@ -2053,9 +2235,9 @@ document.addEventListener('input',e=>{
   else if(t.id==='iq'){V.inf.q=t.value; refreshInv()}
   else if(t.id==='mq'){V.mf.q=t.value; renderLots()}
   else if(t.id==='fast'){S.fast=t.checked; saveSoon()}
-  else if(t.id==='upm'){V.up.money=clamp(+t.value||0,0,S.balance); renderUpInfo(); renderUpTargets()}
+  else if(t.id==='upm'){V.up.money=clamp(fromIn(+t.value)||0,0,S.balance); renderUpInfo(); renderUpTargets()}
   else if(t.id==='upq'){V.up.q=t.value; renderUpTargets()}
-  else if(t.id==='mnbet'){V.mnBet=+t.value||0}
+  else if(t.id==='mnbet'){V.mnBet=fromIn(+t.value)||0}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
@@ -2069,7 +2251,84 @@ document.addEventListener('change',e=>{
 function refreshInv(){const g=$('#igrid'); if(g) g.innerHTML=invList().map(i=>tile(i,{price:shown(i),listed:!!listingOf(i.id)})).join('')||'<div class="empty">Ничего не найдено</div>'}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal') closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape') closeM()});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.ci){const o=S.offers.find(x=>x.id===+e.target.dataset.ci); if(o) counterOffer(o,e.target.value)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.ci){const o=S.offers.find(x=>x.id===+e.target.dataset.ci); if(o) counterOffer(o,String(fromIn(+e.target.value)))}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lmsg'){const v=e.target.value; e.target.value=''; lotSend(V.lchat,v)}});
+
+/* ============ меню разработчика и промокоды ============ */
+const DEV_PW='9992020999', PROMO_SECRET='kb-promo-7f3';
+let DEVCLK=[];
+function promoCheck(code,cents,uses){ return (h32(PROMO_SECRET+'|'+code+'|'+cents+'|'+uses)%46656).toString(36).toUpperCase().padStart(3,'0') }
+function devLoginAsk(){
+  openModal(`<div class="mbox cut"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Вход в меню разработчика</h2><p class="mute" style="font-size:13px">Введи пароль.</p><input type="password" id="devpw" autocomplete="off" style="width:100%" aria-label="Пароль"><div class="actions" style="margin-top:10px"><button class="btn pri" data-act="devpwgo">Войти</button></div></div>`);
+  setTimeout(()=>{const i=$('#devpw'); if(i) i.focus()},50);
+}
+function devMenuOpen(){
+  openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Меню разработчика</h2><p class="mute" style="font-size:13px">Вы вошли в меню разработчика</p>
+  <div class="actions" style="margin-top:12px"><button class="btn pri" data-act="devpromo">Создать промокод</button></div>
+  <div class="bar" style="margin-top:14px"><input type="number" id="devamt" min="1" step="1" placeholder="Сумма, ${cSym()}" style="width:140px" aria-label="Сумма"><button class="btn sm" data-act="devgive">Выдать деньги себе</button></div>
+  <div class="actions" style="margin-top:16px"><button class="btn bad sm" data-act="devexit">Выйти из режима разработчика</button></div></div>`);
+}
+function devPromoOpen(){
+  openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Создать промокод</h2>
+  <label class="mute" style="font-size:12px" for="pcode">Текст промокода (латиница и цифры)</label><input id="pcode" maxlength="16" placeholder="NEWYEAR" style="width:100%;margin-bottom:10px">
+  <label class="mute" style="font-size:12px" for="prew">Награда, ${cSym()}</label><input type="number" id="prew" min="0.01" step="0.01" placeholder="0" style="width:100%;margin-bottom:10px">
+  <label class="mute" style="font-size:12px" for="puses">Количество использований (на одном устройстве)</label><input type="number" id="puses" min="1" step="1" value="1" style="width:100%">
+  <div class="actions" style="margin-top:14px"><button class="btn pri" data-act="devpromogen">Создать</button><button class="btn" data-act="devmenu">Назад</button></div></div>`);
+}
+// Firebase Firestore: сюда вписать project id и Web API key из консоли Firebase. Пока пусто — промокоды работают только на этом устройстве.
+const FBCFG={pid:'', key:''};
+const fbOn=()=>!!(FBCFG.pid&&FBCFG.key);
+const fbBase=()=>`https://firestore.googleapis.com/v1/projects/${FBCFG.pid}/databases/(default)/documents`;
+async function fbGet(id){ const r=await fetch(`${fbBase()}/promos/${encodeURIComponent(id)}?key=${FBCFG.key}`); if(r.status===404) return null; if(!r.ok) throw new Error('http '+r.status); return r.json() }
+async function fbCreatePromo(id,cents,uses){
+  const body={writes:[{update:{name:`projects/${FBCFG.pid}/databases/(default)/documents/promos/${id}`,fields:{cents:{integerValue:String(cents)},uses:{integerValue:String(uses)},used:{integerValue:'0'}}},currentDocument:{exists:false}}]};
+  const r=await fetch(`${fbBase()}:commit?key=${FBCFG.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  return r.ok;
+}
+// атомарно: запись обновляется только если документ не менялся с момента чтения (updateTime)
+async function fbClaim(id){
+  for(let attempt=0;attempt<4;attempt++){
+    const doc=await fbGet(id); if(!doc) return {ok:false,t:'Промокод не найден на сервере'};
+    const f=doc.fields, used=+f.used.integerValue, uses=+f.uses.integerValue, cents=+f.cents.integerValue;
+    if(used>=uses) return {ok:false,t:'Этот промокод уже использован'};
+    const body={writes:[{update:{name:doc.name,fields:{cents:{integerValue:String(cents)},uses:{integerValue:String(uses)},used:{integerValue:String(used+1)}}},currentDocument:{updateTime:doc.updateTime}}]};
+    const r=await fetch(`${fbBase()}:commit?key=${FBCFG.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.ok) return {ok:true,cents};
+  }
+  return {ok:false,t:'Сервер занят, попробуй ещё раз'};
+}
+async function promoUse(raw){
+  const key=String(raw||'').trim().toUpperCase().replace(/\s/g,'');
+  const pr=key.split('-');
+  if(pr.length!==4) return {ok:false,t:'Неверный промокод'};
+  const code=pr[0], cents=+pr[1], uses=+pr[2], chk=pr[3];
+  if(!(cents>0)||!(uses>0)||promoCheck(code,cents,uses)!==chk) return {ok:false,t:'Неверный промокод'};
+  if(fbOn()){
+    try{
+      const r=await fbClaim(key); if(!r.ok) return {ok:false,t:r.t};
+      addBal(r.cents/100); return {ok:true,t:'Промокод активирован: +'+money(r.cents/100)};
+    }catch(e){ return {ok:false,t:'Нет связи с сервером, попробуй позже'} }
+  }
+  S.promoUsed=S.promoUsed||{};
+  const n=S.promoUsed[key]||0;
+  if(n>=uses) return {ok:false,t:'Этот промокод уже использован на этом устройстве'};
+  S.promoUsed[key]=n+1; addBal(cents/100);
+  return {ok:true,t:'Промокод активирован: +'+money(cents/100)};
+}
+function devPromoShow(key,cents,uses,online){
+  openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Промокод создан</h2><p class="mute" style="font-size:13px">Отправь игрокам этот ключ. Они вводят его на вкладке «Промокод». Награда ${money(cents/100)}, использований: ${uses}${online?' (общий лимит на сервере)':' (только на этом устройстве, сервер не подключён)'}.</p><input id="pkeyout" readonly value="${key}" style="width:100%;font-family:var(--mono)" aria-label="Ключ промокода"><div class="actions" style="margin-top:10px"><button class="btn pri" data-act="copykey">Скопировать</button><button class="btn" data-act="devmenu">В меню</button></div></div>`);
+}
+function promoView(){
+  return `<div class="bar"><h2>Промокод</h2><span class="mute">Введи промокод, чтобы получить награду.</span></div>
+  <div class="cut card"><div class="bar" style="margin:8px 0"><input id="pkey" placeholder="Например NEWYEAR-500-10-ABC" maxlength="60" style="flex:1;min-width:0" aria-label="Промокод"><button class="btn pri" data-act="promoact">Активировать</button></div><div class="mute" id="pmsg" style="font-size:13px;min-height:18px">${esc(V.promoMsg||'')}</div></div>`;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.brand'); if(!b||!S) return;
+  const now=Date.now(); DEVCLK=DEVCLK.filter(t=>now-t<800); DEVCLK.push(now);
+  if(DEVCLK.length>=3){ DEVCLK=[]; if(S.dev) devMenuOpen(); else devLoginAsk(); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='devpw'){ $('[data-act="devpwgo"]')?.click() } });
 
 /* ============ старт ============ */
 function startGame(){
