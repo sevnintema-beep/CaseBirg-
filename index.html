@@ -49,6 +49,7 @@ input,select{background:var(--bg2);border:1px solid var(--line);border-radius:3p
 .chip{display:flex;align-items:center;gap:8px;background:var(--panel);padding:4px 12px 4px 4px;border-radius:30px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;border:0}
 .ava{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:16px;color:#0b0d11;flex:none}
 .ava.big{width:84px;height:84px;font-size:44px}
+.ava{line-height:1}
 .ticker{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);background:var(--bg2);font-size:13px;color:var(--mute);margin-bottom:12px}
 .ticker .belt{display:inline-block;padding-left:100%;animation:belt 80s linear infinite}
 .ticker span.ev{margin-right:42px}
@@ -238,7 +239,13 @@ p{margin:.4em 0}
 .upfrom{display:flex;gap:12px;align-items:center}
 .upfrom .upselrow{flex:1;min-width:0}
 .upslot{flex:0 0 124px;width:124px}
-.upar{flex:0 0 40px;width:40px;filter:drop-shadow(0 0 4px rgba(229,72,77,.45))}
+#upitems,#uptargets{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-template-rows:repeat(2,auto);grid-auto-columns:138px;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+#upitems>*,#uptargets>*{min-width:0;scroll-snap-align:start}
+#upitems .empty{grid-row:1;grid-column:1/4}
+.upar{flex:0 0 48px;width:48px;filter:drop-shadow(0 0 7px rgba(229,72,77,.6))}
+.uac1,.uac2,.uac3{opacity:.25;animation:uaflow 1.2s infinite}.uac2{animation-delay:.2s}.uac3{animation-delay:.4s}
+@keyframes uaflow{0%,100%{opacity:.2}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.uac1,.uac2,.uac3{animation:none;opacity:.8}}
 .upar svg{width:100%;height:auto;display:block}
 .upt{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:8px;border:0;border-radius:14px;background:linear-gradient(160deg,var(--panel2),var(--panel));color:var(--fg);box-shadow:inset 0 0 0 1px var(--line);text-align:center;cursor:pointer}
 .upt:hover{box-shadow:inset 0 0 0 1px var(--acc)}
@@ -246,6 +253,13 @@ p{margin:.4em 0}
 .upt .tn{font-weight:700;font-size:13px}
 .upt .ts,.upt .tp{font-size:12px;color:var(--mute)}
 .upt-empty{padding:40px 8px;color:var(--mute);font-family:var(--disp);font-size:20px;text-transform:uppercase}
+.ttlbadge{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle;letter-spacing:.02em}
+.ttlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ttlc{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--panel2)}
+.ttlc .ttlbadge{margin-left:0}.ttlc.lock{opacity:.7}
+.avgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.avb{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);color:var(--fg);font-size:22px;cursor:pointer;display:grid;place-items:center;padding:0}
+.avb.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .devbadge{display:inline-block;font-size:11px;font-weight:700;background:#e5484d;color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle;letter-spacing:.02em}
 .upselrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:40px}
 .upselrow .tile{width:124px}
@@ -688,11 +702,11 @@ function patInfo(sk,seed){
       const fp=80+((seed*53+17)%2100)/105, t=(fp-80)/20; r.fp=fp; r.pm=.8+Math.pow(t,2.2)*1.3+(fp>=99.5?.45:0);
       r.tag=fp>=99.5?`Полный градиент ${fp.toFixed(1)}%`:`Градиент ${fp.toFixed(1)}%`; if(fp>=99.5) r.sp='fullfade'; break;}
     case 'dop':case 'gam':{
-      const g=sk.pat==='gam';
-      if(u<.012){r.ph=g?'emerald':'ruby'; r.pm=g?12:11; r.tag=g?'Emerald':'Ruby'; r.sp='gem';}
-      else if(!g&&u<.024){r.ph='sapphire'; r.pm=14; r.tag='Sapphire'; r.sp='gem';}
-      else if(!g&&u<.034){r.ph='bp'; r.pm=5; r.tag='Black Pearl'; r.sp='gem';}
-      else{const k=1+Math.floor((u-.034)/.966*4); r.ph=k; r.pm=(g?[1,1.2,.95,1.1]:[1,1.25,.95,1.15])[k-1]; r.tag='Фаза '+k;}
+      const g=sk.pat==='gam', nm=g?'Gamma Doppler':'Doppler';
+      if(u<.012){r.ph=g?'emerald':'ruby'; r.pm=g?12:11; r.tag=nm+' '+(g?'Emerald':'Ruby'); r.sp='gem';}
+      else if(!g&&u<.024){r.ph='sapphire'; r.pm=14; r.tag=nm+' Sapphire'; r.sp='gem';}
+      else if(!g&&u<.034){r.ph='bp'; r.pm=5; r.tag=nm+' Black Pearl'; r.sp='gem';}
+      else{const k=1+Math.floor((u-.034)/.966*4); r.ph=k; r.pm=(g?[1,1.2,.95,1.1]:[1,1.25,.95,1.15])[k-1]; r.tag=nm+' Phase '+k;}
       break;}
     case 'marb':
       if(u<.03){r.pm=6; r.sp='fireice'; r.tag='Пламя и лёд';} else if(u<.1){r.pm=1.7; r.tag='Трёхцветный';} else r.tag='Мрамор';
@@ -749,6 +763,26 @@ function bestSeed(sid,n){
 /* ============ состояние ============ */
 const SAVE_KEY='case-exchange-v1';
 let S=null;
+const AVATARS=['🦊','🐺','🐱','🐼','🦁','🐸','🤖','👾','💎','🔥','⚡','🎯','🐲','👑'];
+const avaGl=()=>(S.avatar!=null&&S.avatar!==''&&AVATARS.includes(S.avatar))?S.avatar:S.mark;
+const TTLDEFS=()=>{const st=S.stats,co=colOwnedN(),kn=knivesOwned();return [
+ {id:'cases',n:'Любитель кейсов',c:'#4b8bff',d:'Открыть 500 кейсов',v:st.opened||0,m:500},
+ {id:'coll',n:'Коллекционер',c:'#9b5cff',d:'Собрать 120 разных скинов',v:co,m:120},
+ {id:'flip',n:'Перекуп',c:'#2faa6c',d:'Продать 250 предметов',v:st.sold||0,m:250},
+ {id:'knife',n:'Ножевик',c:'#e5484d',d:'Собрать 8 разных ножей',v:kn,m:8},
+ {id:'lucky',n:'Везунчик',c:'#d9a521',d:'Выбить 5 ножей или перчаток',v:st.gold||0,m:5},
+ {id:'stk',n:'Стрик-мастер',c:'#e064c8',d:'Дойти до ×16 в апгрейде',v:Math.min(st.maxMul||0,16),m:16},
+ {id:'whale',n:'Кит',c:'#2aa6c8',d:'Заработать $250 000 всего',v:Math.min(Math.floor(st.gain||0),250000),m:250000},
+ {id:'gem',n:'Синий самоцвет',c:'#3b8cff',d:'Выбить Blue Gem',v:st.bgGot?1:0,m:1}]};
+function checkTitles(){
+  if(!S||!S.stats||!S.col) return; S.ttl=S.ttl||{got:{},eq:null};
+  for(const t of TTLDEFS()){ if(t.v>=t.m&&!S.ttl.got[t.id]){S.ttl.got[t.id]=1; saveSoon(); toast('Новый титул: '+t.n+'. Поставь его в профиле','good')} }
+}
+function ttlBadge(){const e=S.ttl&&S.ttl.eq; if(!e||!(S.ttl.got||{})[e]) return ''; const t=TTLDEFS().find(x=>x.id===e); return t?`<span class="ttlbadge" style="background:${t.c}">${esc(t.n)}</span>`:''}
+function ttlView(){
+  checkTitles(); const D=TTLDEFS(), g=S.ttl&&S.ttl.got||{}, eq=S.ttl&&S.ttl.eq;
+  return `<div class="cut card"><h3>Титулы</h3><p class="mute" style="font-size:12px">Титул показывается рядом с ником. Выполни условие, чтобы открыть его, и нажми «Поставить».</p><div class="ttlgrid">${D.map(t=>{const has=!!g[t.id];return `<div class="ttlc ${has?'':'lock'}"><span class="ttlbadge" style="background:${has?t.c:'#4a5166'}">${esc(t.n)}</span><div class="mute" style="font-size:12px">${esc(t.d)}</div>${has?`<button class="btn sm ${eq===t.id?'on':''}" data-act="${eq===t.id?'ttlclr':'ttlset'}" data-v="${t.id}">${eq===t.id?'Снять':'Поставить'}</button>`:`<div class="num mute" style="font-size:12px">${Math.min(t.v,t.m).toLocaleString('en-US')} / ${t.m.toLocaleString('en-US')}</div>`}</div>`}).join('')}</div></div>`
+}
 const COLORS=['#f2a33a','#4b8bff','#4cc38a','#e064c8','#ef5a5a','#9b7bff','#42c6d6','#c9d34a'];
 function newState(name,color){return {v:1,name,color,mark:name.trim().charAt(0).toUpperCase()||'P',balance:60,xp:0,nid:1,inv:[],listings:[],offers:[],oid:1,
   stats:{opened:0,spent:0,earned:0,best:null,bestV:0,gold:0,cov:0,sold:0,ups:0,upw:0,con:0,caps:0},stk:[],sound:true,fast:false,bonusAt:0,cm:{},created:Date.now()}}
@@ -949,6 +983,13 @@ function marketTick(){
       if(V.tab==='inv') renderView();
     }
   }
+  for(const li of [...(S.stkl||[])]){
+    const e=S.stk.find(x=>x.id===li.eid); if(!e){S.stkl=S.stkl.filter(x=>x!==li);continue}
+    const s=STK[e.k], r=li.price/Math.max(.01,s.price), p=r<=.9?.35:r<=1?.18:r<=1.1?.07:r<=1.3?.02:.003;
+    if(rnd()<p){const buyer=pick(NAMES), net=+(li.price*.95).toFixed(2); removeStk(e.id); addBal(net); S.stats.earned+=net; S.stats.sold++;
+      toast(`${esc(buyer)} купил наклейку ${esc(stN(s))}: +${money(net)} (комиссия 5%)`,'good'); beep(660,.12,.05,'triangle'); logEv(`<em>${esc(buyer)}</em> купил у тебя наклейку ${esc(stN(s))} за <em>${money(li.price)}</em>`);
+      if(V.tab==='inv'||V.tab==='market') renderView()}
+  }
   if(V.tab==='market') renderLots();
 }
 function removeItem(id){
@@ -967,8 +1008,9 @@ const TPL={
 const STPL=['Наклейки на {item} интересные: {stk}. Дам {p}.','Беру {item} ради наклеек ({stk}), {p}.','{item} с наклейками {stk}. Предлагаю {p}.'];
 const fill=(t,o,p)=>{const it=getItem(o.iid),sk=SKINS[it.sid];return t.replace('{item}',sk.n+(it.st?' (Трекер™)':'')).replace('{p}',money(p)).replace('{f}',it.f.toFixed(5)).replace('{seed}',it.seed).replace('{tag}',it.tag||'Редкий экземпляр').replace('{stk}',stkNames(it))};
 function newOffer(){
-  if(!S.inv.length) return;
   if(S.offers.filter(o=>o.state==='open').length>=8) return;
+  if(S.stk.length&&(!S.inv.length||rnd()<.25)&&newStkOffer()) return;
+  if(!S.inv.length) return;
   const r=rnd(), type=r<.32?'casual':r<.57?'trader':r<.73?'sniper':r<.91?'collector':'whale';
   let pool=S.inv.filter(i=>fair(i)>=.15&&!i.fresh&&!i.keep&&!(i.quiet>Date.now()));
   if(type==='collector') pool=pool.filter(isHot);
@@ -992,6 +1034,7 @@ function newOffer(){
 }
 function closeOffer(o,state,text){o.state=state; if(text) o.msgs.push({me:false,t:text}); o.closedAt=Date.now()}
 function sellTo(o,price){
+  if(o.kind==='stk'){ const e=stkOf(o); if(!e) return; const s=STK[e.k]; o.state='sold'; removeStk(e.id); addBal(price); S.stats.earned+=price; S.stats.sold++; o.final=price; o.msgs.push({me:false,t:pick(['Договорились, забираю!','Ок, сделка. Спасибо!','Отлично, принимаю.'])}); toast(`Продана наклейка ${esc(stN(s))} за ${money(price)}`,'good'); beep(700,.12,.05,'triangle'); logEv(`<em>${esc(o.buyer)}</em> купил у тебя наклейку ${esc(stN(s))} за <em>${money(price)}</em>`); if(V.tab==='inv'||V.tab==='offers') renderView(); return }
   const it=getItem(o.iid); if(!it) return;
   o.state='sold'; removeItem(it.id); addBal(price); S.stats.earned+=price; S.stats.sold++;
   o.state='sold'; o.final=price; o.msgs.push({me:false,t:pick(['Договорились, забираю!','Ок, сделка. Спасибо!','Отлично, принимаю.'])});
@@ -999,7 +1042,7 @@ function sellTo(o,price){
   if(V.tab==='inv'||V.tab==='offers') renderView();
 }
 function counterOffer(o,ask){
-  const it=getItem(o.iid); if(!it||o.state!=='open') return;
+  const it=o.kind==='stk'?stkOf(o):getItem(o.iid); if(!it||o.state!=='open') return;
   ask=+ask; if(!(ask>0)) return;
   o.msgs.push({me:true,t:`Моя цена: ${money(ask)}`});
   const cur=o.cur;
@@ -1024,7 +1067,7 @@ function updTop(){
   if(!S) return;
   checkAch();
   $('#bal').textContent=money(S.balance);
-  $('#chip').innerHTML=`<span class="ava" style="background:${S.color}">${esc(S.mark)}</span><span>${esc(S.name)}</span>${S.dev?'<span class="devbadge">Разработчик</span>':''}`;
+  checkTitles(); $('#chip').innerHTML=`<span class="ava" style="background:${S.color}">${esc(avaGl())}</span><span>${esc(S.name)}</span>${ttlBadge()}${S.dev?'<span class="devbadge">Разработчик</span>':''}`;
   $('#snd').textContent='Звук: '+(S.sound?'вкл':'выкл');
   const left=Math.max(0,S.bonusAt-Date.now()), b=$('#bonus');
   b.disabled=left>0; b.textContent=left>0?`Бонус через ${Math.ceil(left/1000)}с`:'Бонус +'+money(5);
@@ -1224,8 +1267,9 @@ function invView(){
 /* ---- рынок ---- */
 function marketView(){
   const f=V.mf, mine=S.listings.map(l=>({l,it:getItem(l.iid)})).filter(x=>x.it);
+  stkClean(); const mineS=(S.stkl||[]).map(l=>({l,e:S.stk.find(x=>x.id===l.eid)})).filter(x=>x.e);
   return `<div class="bar"><h2>Рынок</h2><span class="mute">Игроки выставляют скины, цены без подсказок. Смотри float и паттерн.</span></div>
-  ${mine.length?`<div class="cut card" style="margin-bottom:14px"><h3 style="margin-bottom:8px">Мои лоты</h3><div class="grid">${mine.map(({l,it})=>tile(it,{price:l.price,listed:true})).join('')}</div></div>`:''}
+  ${(mine.length||mineS.length)?`<div class="cut card" style="margin-bottom:14px"><h3 style="margin-bottom:8px">Мои лоты</h3><div class="grid">${mine.map(({l,it})=>tile(it,{price:l.price,listed:true})).join('')}${mineS.map(({l,e})=>stkTile(e.k,{attrs:`data-id="${e.id}"`,listed:l.price})).join('')}</div></div>`:''}
   <div class="bar"><input type="search" id="mq" placeholder="Поиск скина" value="${esc(f.q)}" aria-label="Поиск на рынке"><select id="mcat" aria-label="Категория">${catOpts(f.cat)}</select>
   <select id="msort" aria-label="Сортировка"><option value="new" ${f.sort==='new'?'selected':''}>Новые сверху</option><option value="asc" ${f.sort==='asc'?'selected':''}>Сначала дешёвые</option><option value="desc" ${f.sort==='desc'?'selected':''}>Сначала дорогие</option><option value="float" ${f.sort==='float'?'selected':''}>Низкий float</option></select></div>
   <div class="grid" id="lots"></div>`;
@@ -1261,6 +1305,15 @@ function offSay(o,t,delay,fn){
 }
 function dlgAnswer(id,k){
   const o=S.offers.find(x=>x.id===id); if(!o||o.state!=='open'||o.typing) return;
+  if(o.kind==='stk'){
+    const e=stkOf(o); if(!e) return; const s=STK[e.k]; o.exp=Date.now()+150000;
+    if(o.stage==='ask'){
+      if(k==='yes'){ o.msgs.push({me:true,t:pick(['Да, продаю.','Да.','Продаю, да.'])}); o.stage='price'; offSay(o,pick(OFFQ[o.type]||OFFQ.casual).replace('{p}',money(o.cur)),450) }
+      else if(k==='info'){ o.msgs.push({me:true,t:pick(['Что за наклейка?','Расскажи про неё'])}); offSay(o,pick(OFFINFO).replace('{d}',stkName(s)+', '+SGN[s.g].toLowerCase()),450) }
+      else if(k==='no'){ o.msgs.push({me:true,t:pick(['Нет, не продаю.','Нет.','Не, не продаю.'])}); offSay(o,pick(OFFNO),450,()=>closeOffer(o,'declined')) }
+    }
+    saveSoon(); renderView(); return;
+  }
   const it=getItem(o.iid); if(!it) return;
   const sk=SKINS[it.sid], stage=o.stage||'price';
   o.exp=Date.now()+150000;
@@ -1277,17 +1330,17 @@ function dlgAnswer(id,k){
   saveSoon(); renderView();
 }
 function offerHtml(o,isNew){
-  const it=getItem(o.iid), sk=it?SKINS[it.sid]:null, open=o.state==='open';
+  const it=o.kind==='stk'?null:getItem(o.iid), sk=it?SKINS[it.sid]:null, open=o.state==='open';
   const status=o.state==='sold'?`<span class="pill listed">Продано ${money(o.final)}</span>`:o.state==='left'?'<span class="pill">Покупатель ушёл</span>':o.state==='gone'?'<span class="pill">Предмет недоступен</span>':o.state==='declined'?'<span class="pill">Отклонено</span>':o.state==='expired'?'<span class="pill">Истекло</span>':'<span class="pill hot">новое</span>';
   const last=o.msgs[o.msgs.length-1];
   return `<button class="ochat${isNew?' new':''}" data-act="opendlg" data-oid="${o.id}">
   <span class="ava" style="background:hsl(${o.hue} 55% 55%)">${esc(o.buyer.charAt(0).toUpperCase())}</span>
   <span style="min-width:0;flex:1"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(o.buyer)}</b>${open?(o.typing?'<span class="mute" style="font-size:12px">печатает…</span>':''):status}</span>
   <span class="mute" style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${esc(last?last.t:'')}</span></span>
-  ${sk?`<span class="mute" style="font-size:12px;flex:none;text-align:right">${esc(sk.w)}</span>`:''}</button>`;
+  ${sk?`<span class="mute" style="font-size:12px;flex:none;text-align:right">${esc(sk.w)}</span>`:(o.kind==='stk'?'<span class="mute" style="font-size:12px;flex:none;text-align:right">Наклейка</span>':'')}</button>`;
 }
 function dlgHtml(o){
-  const it=getItem(o.iid), sk=it?SKINS[it.sid]:null, open=o.state==='open', stage=o.stage||'price';
+  const it=o.kind==='stk'?null:getItem(o.iid), stE=o.kind==='stk'?stkOf(o):null, sk=it?SKINS[it.sid]:null, open=o.state==='open', stage=o.stage||'price';
   const left=Math.max(0,Math.ceil((o.exp-Date.now())/1000));
   const qr=(list)=>`<div class="qr">${list.map(([k,t,c])=>`<button class="btn ${c||''}" data-act="dlg" data-oid="${o.id}" data-k="${k}">${t}</button>`).join('')}</div>`;
   let acts='';
@@ -1299,7 +1352,7 @@ function dlgHtml(o){
   return `<div class="bar"><button class="btn" data-act="dlgback">← Сообщения</button></div>
   <div class="cut card dlg">
     <div class="dlg-top"><span class="ava big" style="background:hsl(${o.hue} 55% 55%)">${esc(o.buyer.charAt(0).toUpperCase())}</span><div style="min-width:0;flex:1"><b style="font-size:17px">${esc(o.buyer)}</b><div class="mute" style="font-size:12px">${ptypes[o.type]}${open?' · ответ через '+left+' с':' · '+(o.state==='sold'?'продано за '+money(o.final):'чат закрыт')}</div></div></div>
-    ${it?`<div class="dlg-item">${art(sk,it)}<div style="min-width:0"><b>${esc(sk.n)}</b><div class="mute num" style="font-size:12px">float ${it.f.toFixed(4)}${it.st?' · Трекер™':''}</div></div></div>`:''}
+    ${stE?`<div class="dlg-item"><div class="sartw" style="width:64px">${stkArt(STK[stE.k])}</div><div style="min-width:0"><b>${esc(STK[stE.k].n)}</b><div class="mute num" style="font-size:12px">Наклейка · ${money(STK[stE.k].price)}</div></div></div>`:''}${it?`<div class="dlg-item">${art(sk,it)}<div style="min-width:0"><b>${esc(sk.n)}</b><div class="mute num" style="font-size:12px">float ${it.f.toFixed(4)}${it.st?' · Трекер™':''}</div></div></div>`:''}
     <div class="thread" id="thread">${o.msgs.map(m=>`<div class="bub ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}${o.typing?'<div class="bub typing"><i></i><i></i><i></i></div>':''}</div>
     ${acts}
   </div>`;
@@ -1413,11 +1466,13 @@ const TITLES=['Новичок','Игрок','Трейдер','Коллекцио
 function level(){const l=1+Math.floor(Math.sqrt(S.xp/40)); return {l,cur:S.xp-40*(l-1)*(l-1),need:40*l*l-40*(l-1)*(l-1)}}
 function profileView(){
   const L=level(), st=S.stats, tot=S.inv.reduce((s,i)=>s+shown(i),0), title=TITLES[Math.min(TITLES.length-1,Math.floor((L.l-1)/3))];
-  return `<div class="cut card"><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span class="ava big" style="background:${S.color}">${esc(S.mark)}</span>
-  <div style="flex:1 1 240px;min-width:0"><div class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em">${title} · уровень ${L.l}</div><h2 style="overflow-wrap:anywhere">${esc(S.name)}${S.dev?' <span class="devbadge">Разработчик</span>':''}</h2>
+  return `<div class="cut card"><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span class="ava big" style="background:${S.color}">${esc(avaGl())}</span>
+  <div style="flex:1 1 240px;min-width:0"><div class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em">${title} · уровень ${L.l}</div><h2 style="overflow-wrap:anywhere">${esc(S.name)}${ttlBadge()}${S.dev?' <span class="devbadge">Разработчик</span>':''}</h2>
   <div class="xp"><i style="width:${clamp(L.cur/L.need*100,2,100)}%"></i></div><div class="mute num" style="font-size:12px">${L.cur} / ${L.need} XP</div></div></div>
   <div class="actions"><input id="pname" maxlength="20" value="${esc(S.name)}" aria-label="Имя" style="width:200px"><button class="btn" data-act="rename">Сменить имя</button></div>
-  <div class="swatches" role="group" aria-label="Цвет аватара">${COLORS.map(c=>`<button class="sw ${S.color===c?'on':''}" style="background:${c}" data-color="${c}" aria-label="Цвет ${c}"></button>`).join('')}</div></div>
+  <div class="swatches" role="group" aria-label="Цвет аватара">${COLORS.map(c=>`<button class="sw ${S.color===c?'on':''}" style="background:${c}" data-color="${c}" aria-label="Цвет ${c}"></button>`).join('')}</div>
+  <div class="mute" style="font-size:12px;margin-top:10px">Аватар</div><div class="avgrid"><button class="avb ${avaGl()===S.mark&&!(S.avatar&&AVATARS.includes(S.avatar))?'on':''}" data-act="avset" data-v="" aria-label="Буква ника">${esc(S.mark)}</button>${AVATARS.map(a=>`<button class="avb ${S.avatar===a?'on':''}" data-act="avset" data-v="${a}" aria-label="Аватар ${a}">${a}</button>`).join('')}</div></div>
+  ${ttlView()}
   <div class="stats">
    <div class="stat"><div class="k">Баланс</div><div class="v">${money(S.balance)}</div></div><div class="stat"><div class="k">Курс ЦБ РФ</div><div class="v">$1 = ${RATE} ₽</div></div>
    <div class="stat"><div class="k">Инвентарь (по износу)</div><div class="v">${money(tot)}</div></div>
@@ -1491,7 +1546,7 @@ function capArt(c){
 
 function stkTile(k,o={}){
   const s=STK[k], t=o.tag||'button';
-  return `<${t} class="tile g${SGC[s.g]} ${o.sel?'sel':''} ${o.win?'win':''}" ${t==='button'?`data-act="${o.act||'stkinspect'}" ${o.attrs||''}`:''}><div class="sartw">${stkArt(s)}</div><div class="tn">${esc(s.cap)}</div><div class="ts">${esc(stN(s))}</div>${o.price===false?'':`<div class="tm"><span class="mute" style="font-size:11px">${SGN[s.g]}</span><span class="tp">${money(s.price)}</span></div>`}</${t}>`;
+  return `<${t} class="tile g${SGC[s.g]} ${o.sel?'sel':''} ${o.win?'win':''}" ${t==='button'?`data-act="${o.act||'stkinspect'}" ${o.attrs||''}`:''}><div class="sartw">${stkArt(s)}</div><div class="tn">${esc(s.cap)}</div><div class="ts">${esc(stN(s))}</div>${o.price===false?'':`<div class="tm"><span class="mute" style="font-size:11px">${o.listed?'<span class="pill listed">на рынке</span>':SGN[s.g]}</span><span class="tp">${money(o.listed?o.listed:s.price)}</span></div>`}</${t}>`;
 }
 const stkStrip=(k,win)=>stkTile(k,{tag:'div',win,price:false});
 
@@ -1598,6 +1653,7 @@ function stkModal(e,again){
   <div class="mart" style="padding:10px 70px">${stkArt(s)}</div>
   <div class="row"><span class="mute">Цена</span><b class="num">${money(s.price)}</b></div>
   <p class="mute" style="font-size:13px">Клеится на оружие, до четырёх штук. Ножи и перчатки наклейки не принимают.</p>
+  ${(()=>{const L=stkListed(e.id); return L?`<div class="row"><span class="mute">На рынке</span><b class="num">${money(L.price)}</b></div><div class="actions"><button class="btn" data-act="stkunlist" data-id="${e.id}">Снять с рынка</button></div>`:`<div class="bar" style="margin:8px 0"><input type="number" id="slp" min="0.03" step="0.01" value="${toIn(+(s.price*1.1).toFixed(2))}" style="width:110px" aria-label="Цена на рынке"><button class="btn good" data-act="stklist" data-id="${e.id}">Выставить на рынок</button></div><div class="mute" style="font-size:12px">Комиссия рынка 5%.</div>`})()}
   <div class="actions">${again?'<button class="btn pri" data-act="again">Открыть ещё</button>':''}<button class="btn bad" data-act="stksell" data-id="${e.id}">Продать боту ${money(s.price*.7)}</button><button class="btn" data-act="close">В инвентарь</button></div></div>`);
 }
 function stkSlots(it,ro){
@@ -1615,11 +1671,28 @@ function pickStk(iid){
   if(!S.stk.length){toast('Нет наклеек. Открой капсулу на вкладке «Капсулы».','bad');return}
   openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Выбери наклейку</h2><div class="grid" style="margin-top:10px">${S.stk.slice().sort((a,b)=>STK[b.k].price-STK[a.k].price).map(e=>stkTile(e.k,{act:'apply',attrs:`data-id="${e.id}" data-iid="${iid}"`})).join('')}</div></div>`);
 }
+const stkOf=o=>S.stk.find(x=>x.id===o.eid);
+const stkName=s=>'наклейка '+stN(s)+' ('+s.cap+')';
+function removeStk(id){ S.stk=S.stk.filter(x=>x.id!==id); S.stkl=(S.stkl||[]).filter(l=>l.eid!==id); S.offers.forEach(o=>{if(o.kind==='stk'&&o.eid===id&&o.state==='open'){o.state='gone';o.msgs.push({me:false,t:'Наклейки уже нет, сделка не состоялась.'})}}); saveSoon() }
+function stkClean(){ S.stkl=(S.stkl||[]).filter(l=>S.stk.some(x=>x.id===l.eid)); S.offers.forEach(o=>{if(o.kind==='stk'&&o.state==='open'&&!stkOf(o)){o.state='gone'}}) }
+const stkListed=id=>(S.stkl||[]).find(l=>l.eid===id);
+function newStkOffer(){
+  stkClean();
+  let pool=S.stk.filter(e=>!S.offers.some(o=>o.kind==='stk'&&o.eid===e.id&&o.state==='open')); if(!pool.length) return false;
+  const w=pool.map(e=>Math.pow(STK[e.k].price+.05,.5)*(stkListed(e.id)?3:1)), tot=w.reduce((a,b)=>a+b,0);
+  let x=rnd()*tot, e=pool[0]; for(let i=0;i<pool.length;i++){x-=w[i]; if(x<=0){e=pool[i];break}}
+  const s=STK[e.k], pr=s.price, r=rnd(), type=(s.g>=2&&r<.4)?'collector':r<.65?'casual':'trader';
+  let p0,mx; if(type==='casual'){p0=pr*(.58+rnd()*.2); mx=pr*(.85+rnd()*.15)} else if(type==='trader'){p0=pr*(.75+rnd()*.12); mx=pr*(.95+rnd()*.1)} else {p0=pr*(.98+rnd()*.1); mx=pr*(1.25+rnd()*.25)}
+  p0=Math.max(.03,+p0.toFixed(2)); mx=Math.max(p0,+mx.toFixed(2));
+  const o={id:S.oid++,buyer:pick(NAMES),hue:ri(0,359),type,kind:'stk',eid:e.id,cur:p0,max:mx,round:0,state:'open',exp:Date.now()+150000,msgs:[]};
+  o.style=type==='collector'?'pro':pick(['polite','short','slang','joker']); o.stage='ask'; o.msgs.push({me:false,t:pick(OFFASK[o.style]).replace('{item}',stkName(s))});
+  S.offers.push(o); saveSoon(); smsSound(); toast(`Новое сообщение от ${esc(o.buyer)} про наклейку`); updBadge(); if(V.tab==='offers') renderView(); return true;
+}
 function stkInvSection(){
   if(!S.stk.length) return '';
   const tot=S.stk.reduce((s,e)=>s+STK[e.k].price,0);
   return `<div class="bar" style="margin-top:24px"><h2>Наклейки</h2><span class="mute">${S.stk.length} шт · ${money(tot)}</span><button class="btn sm bad" data-act="stksellall">${V.ssAsk?'Точно продать все?':'Продать все боту (70%)'}</button></div>
-  <div class="grid">${S.stk.slice().sort((a,b)=>STK[b.k].price-STK[a.k].price).map(e=>stkTile(e.k,{attrs:`data-id="${e.id}"`})).join('')}</div>`;
+  <div class="grid">${S.stk.slice().sort((a,b)=>STK[b.k].price-STK[a.k].price).map(e=>{const L=stkListed(e.id);return stkTile(e.k,{attrs:`data-id="${e.id}"`,listed:L?L.price:0})}).join('')}</div>`;
 }
 
 /* ============ апгрейдер ============ */
@@ -1629,7 +1702,7 @@ function upBase(){const u=V.up; if(u.tid==null) return 0; if(u.opt) return u.opt
 function upChance(){return upBase()}
 function upgradeView(){
   return `<div class="bar"><h2>Апгрейд</h2><button class="btn pri" data-act="upadd">Добавить скин</button></div>
-  <div class="cut card" ${S.pot?'hidden':''}><div class="bar" style="margin:4px 0 8px"><label class="opt" for="upm">+ ${cSym()} с баланса</label><input type="number" id="upm" min="0" step="0.5" value="${V.up.money?toIn(V.up.money):''}" placeholder="0" style="width:110px"><button class="btn sm" data-act="upclear">Сбросить</button></div><div class="upfrom"><div class="upselrow" id="upselrow"></div><div class="upar" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M4 25 C 15 5, 37 5, 48 17" fill="none" stroke="#e5484d" stroke-width="3.6" stroke-linecap="round"/><path d="M39 10 L49 17 L41 27" fill="none" stroke="#e5484d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="upslot" id="upt-slot"></div></div></div>
+  <div class="cut card" ${S.pot?'hidden':''}><div class="bar" style="margin:4px 0 8px"><label class="opt" for="upm">+ ${cSym()} с баланса</label><input type="number" id="upm" min="0" step="0.5" value="${V.up.money?toIn(V.up.money):''}" placeholder="0" style="width:110px"><button class="btn sm" data-act="upclear">Сбросить</button></div><div class="upfrom"><div class="upselrow" id="upselrow"></div><div class="upar" aria-hidden="true"><svg viewBox="0 0 64 56"><defs><linearGradient id="uag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2a33a"/><stop offset="1" stop-color="#e5484d"/></linearGradient><linearGradient id="uas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M4 21 H36 V7 L61 28 L36 49 V35 H4 Z" fill="url(#uag)" stroke="#2a0d0f" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 23 H38 V11 L55 26 H6 Z" fill="url(#uas)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="uac1" d="M13 22 L20 28 L13 34"/><path class="uac2" d="M22 22 L29 28 L22 34"/><path class="uac3" d="M31 22 L38 28 L31 34"/></g></svg></div><div class="upslot" id="upt-slot"></div></div></div>
   <div class="cut card" id="upinfo" style="margin-top:14px"></div>
   <div id="upstreak" style="margin-top:14px"></div>`;
 }
@@ -1640,11 +1713,11 @@ function upSelHtml(){
 }
 function renderUpSel(){const b=$('#upselrow'); if(b) b.innerHTML=upSelHtml()}
 function upAddOpen(){
-  openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Добавить скин</h2><p class="mute" style="font-size:13px">Нажми на скин, чтобы вложить. Повторное нажатие убирает.</p><div class="grid" id="upitems" style="margin-top:10px"></div><div class="actions" style="margin-top:12px"><button class="btn pri" data-act="close">Готово</button></div></div>`);
+  openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Добавить скин</h2><p class="mute" style="font-size:13px">Нажми на скин, чтобы вложить. Повторное нажатие убирает. Листай вбок.</p><div class="shelfm" id="upitems" style="margin-top:10px"></div><div class="actions" style="margin-top:12px"><button class="btn pri" data-act="close">Готово</button></div></div>`);
   renderUpItems();
 }
 function tgtOpen(){
-  openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Выбери скин</h2><div class="bar" style="margin:8px 0"><input type="search" id="upq" placeholder="Поиск скина" value="${esc(V.up.q)}" aria-label="Поиск цели"><select id="upf" aria-label="Цена цели">${FILS.map(([k,l])=>`<option value="${k}" ${V.up.fil===k?'selected':''}>${l}</option>`).join('')}</select></div><div class="grid" id="uptargets"></div></div>`);
+  openModal(`<div class="mbox cut wide"><button class="x" data-act="close" aria-label="Закрыть">×</button><h2>Выбери скин</h2><div class="bar" style="margin:8px 0"><input type="search" id="upq" placeholder="Поиск скина" value="${esc(V.up.q)}" aria-label="Поиск цели"><select id="upf" aria-label="Цена цели">${FILS.map(([k,l])=>`<option value="${k}" ${V.up.fil===k?'selected':''}>${l}</option>`).join('')}</select></div><div class="shelfm" id="uptargets"></div></div>`);
   renderUpTargets();
 }
 function renderUp(){renderUpSel(); renderUpInfo(); renderUpItems(); renderUpTargets()}
@@ -1662,7 +1735,7 @@ function renderUpTargets(){
   const more=a.length-48; a=a.slice(0,48);
   if(u.fil!=='all'||!q) a.sort((x,y)=>x.base-y.base);
   box.innerHTML=a.map(s=>skinTile(s,{act:'uptgt',sel:u.tid===s.id,ch:chanceFor(s)})).join('')||'<div class="empty">Ничего не найдено</div>';
-  if(more>0) box.insertAdjacentHTML('beforeend',`<div class="mute" style="grid-column:1/-1;font-size:12px">Показано 48, ещё ${more}. Уточни поиск.</div>`);
+  const nt=$('#uptnote'); if(nt) nt.remove(); if(more>0) box.insertAdjacentHTML('afterend',`<div class="mute" id="uptnote" style="font-size:12px">Показано 48, ещё ${more}. Уточни поиск. Листай вбок.</div>`);
 }
 function upSpin(){
   const u=V.up; if(u.busy||S.pot) return; const ch=upChance(), inv=upInvested(); u.endN=null;
@@ -1772,7 +1845,7 @@ function ensureS(){
   S.streak=S.streak||0; S.bestStreak=S.bestStreak||0; if(S.mn===undefined) S.mn=null;
   if(S.dailyAt===undefined) S.dailyAt=0;
   S.login=Object.assign({last:'',n:0},S.login||{});
-  S.col=S.col||{}; S.ach=Object.assign({done:{},claimed:{}},S.ach||{}); ['gain','maxMul','stkApplied','bgGot','lowF','nyOpen','luxOpen','premOpen'].forEach(k=>{if(S.stats[k]===undefined) S.stats[k]=0});
+  S.stkl=S.stkl||[]; S.col=S.col||{}; S.ach=Object.assign({done:{},claimed:{}},S.ach||{}); ['gain','maxMul','stkApplied','bgGot','lowF','nyOpen','luxOpen','premOpen'].forEach(k=>{if(S.stats[k]===undefined) S.stats[k]=0});
 }
 const clkPow=()=>.02*(1+S.clk.pw), clkAuto=()=>0, clkCrit=()=>Math.min(.5,.05+S.clk.cr*.03);
 const CLKUP={pw:{n:'Сила клика',d:l=>`+${money(.02)} за клик`,cost:l=>+(.5*Math.pow(1.2,l)).toFixed(2)},
@@ -1950,7 +2023,7 @@ function ringHtml(ch,z,mid,cap){
   return `<div class="wheel"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><radialGradient id="rgl"><stop offset=".62" style="stop-color:var(--acc)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity=".3"/></radialGradient><linearGradient id="rgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><circle cx="110" cy="110" r="108" fill="url(#rgl)"/>${ticks}<g id="ringstatic"><circle cx="110" cy="110" r="90" fill="none" stroke="var(--panel2)" stroke-width="22"/><circle cx="110" cy="110" r="90" fill="none" stroke="url(#rgs)" stroke-width="22"/>${ch>0?arc(ch,a0,22,'#4b8bff'):''}${z?arc(z.zw,z.zs,32,'#06080b')+arc(z.zw,z.zs,26,'var(--good)'):''}</g><g id="ptr" style="transform-origin:110px 110px"><path d="${ARROW_SHAPES[arrowCfg().s]||ARROW_SHAPES.tri}" style="fill:${arrowCfg().c}" stroke="#000" stroke-width="1"/></g></svg><div class="wc"><div>${mid}<small>${cap||'шанс'}</small></div></div></div>`;
 }
 function spinRing(th,cb){
-  const ring=$('#ptr'); ring.style.transition='none'; ring.style.transform='rotate(0deg)';
+  const ring=$('#ptr'); if(!ring){setTimeout(cb,1200); return} ring.style.transition='none'; ring.style.transform='rotate(0deg)';
   setTimeout(()=>{ring.style.transition='transform 4.6s cubic-bezier(.12,.6,.1,1)'; ring.style.transform=`rotate(${360*6+th}deg)`},40);
   const tk=setInterval(()=>tick(),180); setTimeout(()=>clearInterval(tk),4400);
   setTimeout(cb,4800);
@@ -1971,7 +2044,7 @@ function potPanel(){
   return `<div class="upgrid">${ringHtml(.5,null,'x'+(P.n+1)+' streak','стрик')}<div style="min-width:0"><div class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em">Стрик ×2 · шаг ${P.n}</div>
   <div class="row"><span class="mute">Приз сейчас</span><b>${esc(sk.n)}${P.it.st?' ТР™':''}</b></div>
   <div class="row"><span class="mute">Цена приза</span><b class="num">${money(fair(P.it))}</b></div>
-  <div class="row"><span class="mute">Следующий шаг</span><b class="num">×2 · 50%</b></div>
+  <div class="row"><span class="mute">Следующий шаг</span><b class="num">×2 · 50%, без предела</b></div>
   <div class="spips">${Array.from({length:10},(_,i)=>`<i class="${i<P.n?'on':''}"></i>`).join('')}</div>
   <div class="mute" style="font-size:12px;margin-top:6px">Стрик крутится сам, пока не выпадет проигрыш. Приз не сгорает: последний выигранный скин уходит в инвентарь.</div></div></div>`;
 }
@@ -1981,10 +2054,9 @@ function stkStep(){
   if(P.stop){stkFinish('stop'); return}
   if(V.up.busy) return;
   const nx=nextDouble(SKINS[P.it.sid]);
-  if(!nx){stkFinish('max'); return}
   const win=rnd()<.5, th=win?(180+(rnd()*2-1)*90+360)%360:(270+rnd()*180)%360;
   V.up.busy=true;
-  if(win){P.it=mkItem(nx.id); P.it.pv=nx.base; P.n++; S.bestStreak=Math.max(S.bestStreak||0,P.n); S.stats.maxMul=Math.max(S.stats.maxMul||0,Math.pow(2,P.n))}
+  if(win){ if(nx){P.it=mkItem(nx.id); P.it.pv=nx.base} else {P.it.pv=+((P.it.pv!=null?P.it.pv:baseWear(P.it))*2).toFixed(2); P.it.tag='Стрик ×'+Math.pow(2,P.n+1); P.it.sp='gem'} P.n++; S.bestStreak=Math.max(S.bestStreak||0,P.n); S.stats.maxMul=Math.max(S.stats.maxMul||0,Math.pow(2,P.n))}
   saveSoon(); if(V.tab==='up') renderView();
   spinRing(th,()=>{
     V.up.busy=false;
@@ -2105,14 +2177,16 @@ document.addEventListener('click',e=>{
     case 'back': if(!V.busy){V.caseId=null; renderView()} break;
     case 'capback': if(!V.busy){V.capId=null; renderView()} break;
     case 'capopen': openCap(); break;
+    case 'stklist': {const e2=S.stk.find(x=>x.id===id), p=fromIn(+($('#slp')||{}).value); if(!e2||!(p>=.03)){toast('Укажи цену от '+money(.03),'bad');break} S.stkl=S.stkl||[]; if(!stkListed(id)) S.stkl.push({eid:id,price:+p.toFixed(2)}); saveSoon(); toast(`Наклейка выставлена за ${money(p)}`,'good'); closeModal(); renderView(); break}
+    case 'stkunlist': S.stkl=(S.stkl||[]).filter(l=>l.eid!==id); saveSoon(); closeModal(); renderView(); break;
     case 'stkinspect': {const e2=S.stk.find(x=>x.id===id); if(e2) stkModal(e2,false); break}
-    case 'stksell': {const e2=S.stk.find(x=>x.id===id); if(e2){const p=+(STK[e2.k].price*.7).toFixed(2); S.stk=S.stk.filter(x=>x!==e2); addBal(p); S.stats.earned+=p; toast(`Наклейка продана за ${money(p)}`,'good'); closeM()} break}
+    case 'stksell': {const e2=S.stk.find(x=>x.id===id); if(e2){const p=+(STK[e2.k].price*.7).toFixed(2); removeStk(e2.id); addBal(p); S.stats.earned+=p; toast(`Наклейка продана за ${money(p)}`,'good'); closeM()} break}
     case 'stksellall': {
       if(!V.ssAsk){V.ssAsk=true; renderView(); setTimeout(()=>{V.ssAsk=false; if(V.tab==='inv')renderView()},4000); break}
-      let sum=0; S.stk.forEach(e2=>sum+=STK[e2.k].price*.7); sum=+sum.toFixed(2); const n=S.stk.length; S.stk=[]; V.ssAsk=false; addBal(sum); S.stats.earned+=sum; toast(`Продано ${n} наклеек за ${money(sum)}`,'good'); renderView(); break}
+      let sum=0; S.stk.forEach(e2=>sum+=STK[e2.k].price*.7); sum=+sum.toFixed(2); const n=S.stk.length; S.stk.slice().forEach(e3=>removeStk(e3.id)); V.ssAsk=false; addBal(sum); S.stats.earned+=sum; toast(`Продано ${n} наклеек за ${money(sum)}`,'good'); renderView(); break}
     case 'pickstk': pickStk(id); break;
     case 'apply': {const it=getItem(+el.dataset.iid), e2=S.stk.find(x=>x.id===id); if(!it||!e2) break; it.sl=it.sl||[]; if(it.sl.length>=4){toast('Все слоты заняты','bad');break}
-      it.sl.push(e2.k); S.stk=S.stk.filter(x=>x!==e2); S.stats.stkApplied=(S.stats.stkApplied||0)+1; saveSoon(); toast(`${esc(stN(STK[e2.k]))} на ${esc(SKINS[it.sid].n)}`,'good'); inspectModal(it,null); break}
+      it.sl.push(e2.k); removeStk(e2.id); S.stats.stkApplied=(S.stats.stkApplied||0)+1; saveSoon(); toast(`${esc(stN(STK[e2.k]))} на ${esc(SKINS[it.sid].n)}`,'good'); inspectModal(it,null); break}
     case 'scrape': {const it=getItem(id), slot=+el.dataset.slot, key=id+'-'+slot; if(!it) break;
       if(V.scr!==key){V.scr=key; inspectModal(it,null); break}
       V.scr=null; const k=(it.sl||[])[slot]; if(k==null) break; it.sl.splice(slot,1); saveSoon(); toast(`${esc(stN(STK[k]))} снята и уничтожена`); inspectModal(it,null); break}
@@ -2202,6 +2276,9 @@ document.addEventListener('click',e=>{
     case 'dlgback': V.dlg=null; renderView(); break;
     case 'dlg': dlgAnswer(+el.dataset.oid, el.dataset.k); break;
     case 'dismiss': S.offers=S.offers.filter(x=>x.id!==+el.dataset.oid); saveSoon(); renderView(); break;
+    case 'avset': S.avatar=el.dataset.v||''; saveSoon(); updTop(); renderView(); break;
+    case 'ttlset': S.ttl=S.ttl||{got:{},eq:null}; if(S.ttl.got[el.dataset.v]){S.ttl.eq=el.dataset.v; saveSoon(); updTop(); renderView(); toast('Титул поставлен','good')} break;
+    case 'ttlclr': if(S.ttl){S.ttl.eq=null; saveSoon(); updTop(); renderView()} break;
     case 'rename': {const n=$('#pname').value.trim().slice(0,20); if(n){S.name=n; S.mark=n.charAt(0).toUpperCase(); saveSoon(); updTop(); renderView(); toast('Имя обновлено','good')} break}
     case 'cur': S.cur=isRub()?'usd':'rub'; saveSoon(); updTop(); renderView(); toast(isRub()?'Валюта: рубли, курс ЦБ 83.48 ₽':'Валюта: доллары','good'); break;
     case 'fast': S.fast=!S.fast; saveSoon(); renderView(); break;
