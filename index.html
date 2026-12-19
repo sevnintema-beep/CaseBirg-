@@ -1785,13 +1785,14 @@ function conOutcomes(items,avg,stv){
 function conAvg(items){return items.reduce((s,i)=>{const sk=SKINS[i.sid], r=sk.max-sk.min; return s+(r>0?clamp((i.f-sk.min)/r,0,1):0)},0)/items.length}
 const conOutF=(avg,sk)=>sk.min+avg*(sk.max-sk.min);
 function conView(){
+  if(V.con.mode!=='grade') return vconView();
   const g=conGrade();
-  return `<div class="bar"><h2>Контракты обмена</h2><span class="mute">10 предметов одного качества дают 1 предмет качеством выше. Из эпических хватит 5, результат нож или перчатки. Выпадает предмет из кейсов твоих вложений.</span></div>
+  return conModeBar()+`<div class="bar"><h2>Контракты обмена</h2><span class="mute">10 предметов одного качества дают 1 предмет качеством выше. Из эпических хватит 5, результат нож или перчатки. Выпадает предмет из кейсов твоих вложений.</span></div>
   <div class="cut card" id="coninfo"></div>
   <div class="bar" style="margin-top:14px"><select id="cgr" aria-label="Качество">${[0,1,2,3].map(x=>`<option value="${x}" ${g===x?'selected':''}>${GRADES[x].n} (нужно ${conNeed(x)})</option>`).join('')}</select>
   <button class="btn sm" data-act="conauto">Выбрать самые дешёвые</button><button class="btn sm" data-act="conclear">Очистить</button></div><div class="grid" id="conitems"></div>`;
 }
-function renderCon(){renderConInfo(); renderConItems()}
+function renderCon(){if(V.con.mode!=='grade'){renderVcInfo(); renderVcItems(); return} renderConInfo(); renderConItems()}
 function renderConInfo(){
   const box=$('#coninfo'); if(!box) return;
   const items=conItems(), g=conGrade(), need=conNeed(g), n=items.length;
@@ -1815,6 +1816,47 @@ function renderConItems(){
   const a=S.inv.filter(i=>i.g===g).sort((x,y)=>baseWear(x)-baseWear(y));
   box.innerHTML=a.map(i=>tile(i,{price:baseWear(i),act:'consel',sel:V.con.sel.includes(i.id),listed:!!listingOf(i.id)})).join('')||`<div class="empty">Нет предметов качества «${GRADES[g].n}». Открывай кейсы или покупай на рынке.</div>`;
 }
+
+/* ---- контракт на стоимость: любые скины, результат дороже или дешевле ---- */
+const VC_MIN=2, VC_MAX=10;
+const VC_B=[{p:.40,lo:.40,hi:.80},{p:.30,lo:.80,hi:1},{p:.20,lo:1,hi:1.4},{p:.08,lo:1.4,hi:2},{p:.02,lo:2,hi:4}];
+function conModeBar(){const m=V.con.mode==='grade'?'grade':'val'; return `<div class="chips" style="margin-bottom:10px"><button class="chipf ${m==='val'?'on':''}" data-act="conmode" data-m="val">Контракт на стоимость</button><button class="chipf ${m==='grade'?'on':''}" data-act="conmode" data-m="grade">Обмен качества</button></div>`}
+function vconView(){
+  return conModeBar()+`<div class="bar"><h2>Контракт на стоимость</h2><span class="mute">Кидай любые скины, от ${VC_MIN} до ${VC_MAX}. Важна только общая стоимость: на выходе один скин, который может оказаться дешевле или дороже вложенного.</span></div>
+  <div class="cut card" id="coninfo"></div>
+  <div class="bar" style="margin-top:14px"><button class="btn sm" data-act="conclear">Очистить</button></div><div class="grid" id="conitems"></div>`}
+function vcSum(items){return items.reduce((a,i)=>a+baseWear(i),0)}
+function renderVcInfo(){
+  const box=$('#coninfo'); if(!box) return; const items=conItems(), n=items.length, sum=vcSum(items), can=n>=VC_MIN&&n<=VC_MAX;
+  const ev=VC_B.reduce((a,b)=>a+b.p*(b.lo+b.hi)/2,0), up=VC_B.filter(b=>b.lo>=1).reduce((a,b)=>a+b.p,0);
+  const valuable=items.filter(i=>isHot(i)).length;
+  const right=n?`<div class="row"><span class="mute">Вложено (по износу)</span><b class="num">${money(sum)}</b></div>
+   <div class="row"><span class="mute">Шанс получить дороже вложенного</span><b class="num">${Math.round(up*100)}%</b></div>
+   <div class="row"><span class="mute">В среднем результат</span><b class="num">≈ ${Math.round(ev*100)}% от вложенного</b></div>
+   ${valuable?`<div class="tags"><span class="pill hot">Среди вложенных ${valuable} ценных предм. (редкий float, паттерн или наклейки). Контракт считает только цену по износу</span></div>`:''}
+   <div class="tw"><table class="gt"><tr><th>Цена результата</th><th>Шанс</th></tr>${VC_B.map(b=>`<tr><td class="num">${money(sum*b.lo)} – ${money(sum*b.hi)}</td><td class="num">${Math.round(b.p*100)}%</td></tr>`).join('')}</table></div>`
+   :'<div class="mute">Выбери предметы ниже. Чем больше вложишь, тем дороже может быть результат.</div>';
+  box.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px"><div><div class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em">Любые скины</div><div class="price" style="font-size:28px">${n} / ${VC_MAX}</div>
+  <div class="cslots">${Array.from({length:VC_MAX},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><div class="actions"><button class="btn pri" data-act="vcgo" ${can?'':'disabled'}>Заключить контракт</button></div></div><div style="min-width:0">${right}</div></div>`}
+function renderVcItems(){
+  const box=$('#conitems'); if(!box) return; const a=S.inv.slice().sort((x,y)=>baseWear(x)-baseWear(y));
+  box.innerHTML=a.map(i=>tile(i,{price:baseWear(i),act:'vcsel',sel:V.con.sel.includes(i.id),listed:!!listingOf(i.id)})).join('')||'<div class="empty">Инвентарь пуст. Открывай кейсы или покупай на рынке.</div>'}
+function vcPick(target){
+  const lo=target*.35, hi=target*3; let cand=[];
+  for(let i=0;i<SKINS.length;i++){const b=SKINS[i].base; if(b>=lo&&b<=hi) cand.push(i)}
+  if(!cand.length) cand=SKINS.map((x,i)=>i).sort((a,b)=>Math.abs(SKINS[a].base-target)-Math.abs(SKINS[b].base-target)).slice(0,20);
+  let best=null, bd=1e18;
+  for(let n=0;n<70;n++){const sid=pick(cand); let it=mkItem(sid), t=0; while(isHot(it)&&t++<6) it=mkItem(sid); if(isHot(it)) continue;
+    const d=Math.abs(Math.log(Math.max(.01,baseWear(it))/target)); if(d<bd){bd=d;best=it}}
+  return best||mkItem(pick(cand))}
+function vcGo(){
+  const items=conItems(), n=items.length; if(n<VC_MIN||n>VC_MAX){toast(`Нужно от ${VC_MIN} до ${VC_MAX} предметов`,'bad');return}
+  if(items.some(i=>listingOf(i.id))){toast('Сними выставленные предметы с рынка','bad');return}
+  const sum=vcSum(items); let u=rnd(), a=0, mul=VC_B[VC_B.length-1].hi, bk=VC_B[VC_B.length-1];
+  for(const b of VC_B){a+=b.p; if(u<a){bk=b;break}} mul=bk.lo+rnd()*(bk.hi-bk.lo);
+  const it=vcPick(sum*mul); items.forEach(i=>removeItem(i.id)); S.inv.push(it);
+  const got=baseWear(it); S.stats.con=(S.stats.con||0)+1; S.xp+=Math.round(sum*4); const fv=fair(it); if(fv>S.stats.bestV){S.stats.bestV=fv;S.stats.best=SKINS[it.sid].n+(it.st?' (ST)':'')}
+  V.con.sel=[]; saveSoon(); fanfare(got>=sum?Math.max(it.g,2):0); showResult(it,'con'); toast(`Вложено ${money(sum)}, получено ${money(got)}`,got>=sum?'good':'bad'); updTop(); renderView()}
 function conGo(){
   const items=conItems(), g=conGrade(), need=conNeed(g);
   if(items.length!==need){toast(`Нужно ${need} предметов`,'bad');return}
@@ -2238,6 +2280,11 @@ document.addEventListener('click',e=>{
       if(pool.length<need){toast(`Не хватает предметов: ${pool.length} из ${need}`,'bad');break}
       V.con.sel=pool.sort((x,y)=>baseWear(x)-baseWear(y)).slice(0,need).map(i=>i.id); renderCon(); break}
     case 'congo': conGo(); break;
+    case 'conmode': V.con.mode=el.dataset.m; V.con.sel=[]; renderView(); break;
+    case 'vcsel': {const c=V.con, i=c.sel.indexOf(id), it=getItem(id); if(!it) break;
+      if(i>=0){c.sel.splice(i,1)} else { if(listingOf(it.id)){toast('Сначала сними с рынка','bad');break} if(c.sel.length>=VC_MAX){toast('Контракт уже заполнен','bad');break} c.sel.push(id)}
+      renderCon(); break}
+    case 'vcgo': vcGo(); break;
     case 'stkdbl': break;
     case 'stktake': stkStop(); break;
     case 'plsub': V.pl=el.dataset.sub; renderPlay(); break;
@@ -2414,9 +2461,11 @@ async function promoUse(raw){
   const code=pr[0], cents=+pr[1], uses=+pr[2], chk=pr[3];
   if(!(cents>0)||!(uses>0)||promoCheck(code,cents,uses)!==chk) return {ok:false,t:'Неверный промокод'};
   if(fbOn()){
+    S.promoUsed=S.promoUsed||{};
+    if(S.promoUsed[key]) return {ok:false,t:'Ты уже активировал этот промокод'};
     try{
       const r=await fbClaim(key); if(!r.ok) return {ok:false,t:r.t};
-      addBal(r.cents/100); return {ok:true,t:'Промокод активирован: +'+money(r.cents/100)};
+      S.promoUsed[key]=1; saveSoon(); addBal(r.cents/100); return {ok:true,t:'Промокод активирован: +'+money(r.cents/100)};
     }catch(e){ return {ok:false,t:'Нет связи с сервером, попробуй позже'} }
   }
   S.promoUsed=S.promoUsed||{};
